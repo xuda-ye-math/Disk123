@@ -30,14 +30,12 @@ tables are used.
 
 \subsection{Standalone finite-certificate verification}
 
-The numerical supplement tabulates the complete data in human-readable form
-from which two integer arrays are reconstructed deterministically: the first
-consists of $41$ rows of $25$ integers, each beginning with the scaled knot
-index $5m = 100h$ ($0 \Le m \Le 40$) followed by the $18$ integers
-$10^5 f_{ij;k}(h)$ and the $6$ integers $10^5 \eta_{ij}(h)$; the second gives
-the $18$ scaled rational corner shares $10^5 V_i^*(j, k)$ of
-Table~\ref{tab:shares} followed by all $6{,}561$ entries of $10^5 W$ in
-lexicographic order of $(i, j, k, l, a, b, c, d)$.
+Table~\ref{tab:shares} and Appendix~\ref{app:tables} tabulate the complete
+rational certificate in human-readable form, from which two integer arrays are
+reconstructed deterministically: a $41 \times 25$ array of knot profiles and
+height coefficients, and a second array holding the $18$ corner shares followed
+by all $6{,}561$ directed transfers, using the ordering and scaling conventions
+of Appendix~\ref{app:tables}.
 
 A standalone Python and C++20 verifier checks all rational identities,
 symmetries, angle floors, short-gap knot bounds, closed-walk potentials,
@@ -51,11 +49,10 @@ report the search counts from this implementation.
 The entire proof, from the definitions of planar disk packings and Lebesgue
 measure to all main theorems, has been formalized in Lean~4 (\texttt{v4.34.1})
 with Mathlib (\texttt{v4.34.1}), in the spirit of the formal proof of the
-Kepler conjecture \citep{flyspeck}, removing dependence on floating-point
-libraries, C++ compilers, and custom verification scripts. The Lean package \texttt{disk123}
-comprises $689$ Lean source files ($106{,}827$ lines) organized into the
-libraries \texttt{Engine}, \texttt{Disk123}, \texttt{Certified}, and
-\texttt{Plans}.
+Kepler conjecture \citep{flyspeck}, requiring no external numerical oracle,
+standalone certificate verifier, or floating-point computation. The certified proof libraries of the Lean package \texttt{disk123}
+(\texttt{Engine}, \texttt{Disk123}, \texttt{Certified}, and \texttt{Plans})
+comprise $689$ Lean source files ($106{,}827$ lines).
 
 The public entry points \texttt{Disk123.Certified.euclidean} and
 \texttt{Disk123.Certified.strict\_limit} are stated using Mathlib definitions
@@ -90,3 +87,18 @@ propositional extensionality (\texttt{propext}), choice
 (\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
 Explicit axiom checks on the article-correspondence companion theorems return
 the same three axioms.
+
+\subsection*{Data availability}
+
+The paper sources, certified numerical tables, standalone C++20/Python
+finite-certificate verifier, modular Pseudo Proofs exposition, and complete
+Lean~4 formalization (\texttt{disk123}) are publicly available at
+\mbox{\url{https://github.com/xuda-ye-math/Disk123}}.
+
+\subsection*{Declaration of AI use}
+
+The original proof and Lean~4 formalization were obtained with GPT~6.3~Astra,
+and the manuscript revision and codebase reorganization were
+completed with Gemini~4~Neon. The author has reviewed all mathematical
+arguments, numerical data, and verification outputs, and holds full
+responsibility for this paper.

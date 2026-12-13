@@ -42,9 +42,9 @@ $$
 
 **Proof.**
 
-Suppose $\zeta_v < 1$. Then every face incident to $v$ has type $123$ or $233$, and every side of every such face has gap at most $\tau = 1/1000$.
+Suppose $\zeta_v < 1$. Then every face incident to $v$ has type $123$ or $233$, and every side of every such face has gap at most $h_0 = 1/1000$.
 
-Fix an incident face with corner radius $i = r_v$ and remaining radii $j, k$, put $x_0 = i + j$, $y_0 = j + k$, $z_0 = k + i$, and write $q_0 = \cos\theta_i^0 = (x_0^2 + z_0^2 - y_0^2) / (2 x_0 z_0)$. Direct evaluation verifies $x_0 - q_0 z_0 \ge 0$ and $z_0 - q_0 x_0 \ge 0$ at every corner of a $123$ or $233$ triangle. Denoting the three edge gaps by $h_1, h_2, h_3 \in [0, \tau]$ (with $h_2$ opposite corner $i$), the law of cosines rearranges to
+Fix an incident face with corner radius $i = r_v$ and remaining radii $j, k$, put $x_0 = i + j$, $y_0 = j + k$, $z_0 = k + i$, and write $q_0 = \cos\theta_i^0 = (x_0^2 + z_0^2 - y_0^2) / (2 x_0 z_0)$. Direct evaluation verifies $x_0 - q_0 z_0 \ge 0$ and $z_0 - q_0 x_0 \ge 0$ at every corner of a $123$ or $233$ triangle. Denoting the three edge gaps by $h_1, h_2, h_3 \in [0, h_0]$ (with $h_2$ opposite corner $i$), the law of cosines rearranges to
 
 $$
 \begin{aligned}
@@ -57,9 +57,9 @@ $$
 Because $0 \le h_1^2 + h_3^2 - 2 q_0 h_1 h_3 \le (h_1 + h_3)^2$, this yields the bracket
 
 $$
-q_0 - \frac{2 y_0 \tau + \tau^2}{2 x_0 z_0}
+q_0 - \frac{2 y_0 h_0 + h_0^2}{2 x_0 z_0}
 \le \cos\theta_i \le
-q_0 + \frac{2(1 - q_0)(x_0 + z_0)\tau + 4\tau^2}{2 x_0 z_0}.
+q_0 + \frac{2(1 - q_0)(x_0 + z_0) h_0 + 4 h_0^2}{2 x_0 z_0}.
 $$
 
 Dividing the endpoints in the following table by $20000$ and checking $\mathrm{cs}_7$ at each left endpoint and $\mathrm{cs}_6$ at each right endpoint via [sectors](../2_triangles/2_arithmetic.md#2_triangles/2_arithmetic::lem::sectors) (reproduced in `local.py`) certifies every listed angle enclosure for $20000 \theta_i$:
@@ -87,10 +87,10 @@ $$
 
 **Proof.**
 
-Define $\varpi_r(i) = 14 \mathbf{1}_{\{i = r\}} - i^2$ for $i \in \{1, 2, 3\}$. On every face of type $123$, the three corner values sum to $14 - (1 + 4 + 9) = 0$, so summing over all $123$ faces gives $\sum_v a_v \varpi_r(r_v) = 0$. Since $|\varpi_r(i)| \le 13$, applying [incidence](#4_optimum/2_stability::lem::incidence) yields
+On every face of type $123$, the three corner values of $14 \mathbf{1}_{\{r_v = r\}} - r_v^2$ sum to $14 - (1 + 4 + 9) = 0$, so summing over all $123$ faces gives $\sum_v a_v (14 \mathbf{1}_{\{r_v = r\}} - r_v^2) = 0$. Since $|14 \mathbf{1}_{\{r_v = r\}} - r_v^2| \le 13$, applying [incidence](#4_optimum/2_stability::lem::incidence) yields
 
 $$
-4|14 n_r - S| = \biggl|\sum_v (4 - a_v) \varpi_r(r_v)\biggr| \le 13 \cdot 21 \sum_v \zeta_v = 273 \zeta_*.
+4|14 n_r - S| = \biggl|\sum_v (4 - a_v)\bigl(14 \mathbf{1}_{\{r_v = r\}} - r_v^2\bigr)\biggr| \le 13 \cdot 21 \sum_v \zeta_v = 273 \zeta_*.
 $$
 
 Summing this bound over $r \in \{1, 2, 3\}$ and using $3 \cdot 273 / 4 = 204.75 < 205$ gives the second inequality. $\blacksquare$
@@ -221,19 +221,19 @@ $$
 
 **Proof.**
 
-Fix $r \in \{1, 2, 3\}$ and any tolerance $\epsilon_0 > 0$. We first observe that there exist $s_0 > 40$ and $\delta_0 > 0$ such that for every packing $P$ and every square $Q(c, s)$ of side $s \ge s_0$ with $\delta_P(Q(c, s)) \ge D - \delta_0$, one has $|N_r(P, Q(c, s)) / s^2 - 1/48| \le \epsilon_0$. Otherwise, there would exist counterexamples of sides $s_k \ge k$ with covered fractions at least $D - 1/k$; since [window](1_density.md#4_optimum/1_density::cor::window) bounds their covered fractions above by $D + 24 / s_k$, their covered fractions would tend to $D$, contradicting [frequencies](#4_optimum/2_stability::thm::frequencies).
+Fix $r \in \{1, 2, 3\}$ and any tolerance $\eta > 0$. We first observe that there exist $s_0 > 40$ and $\delta_0 > 0$ such that for every packing $P$ and every square $Q(c, s)$ of side $s \ge s_0$ with $\delta_P(Q(c, s)) \ge D - \delta_0$, one has $|N_r(P, Q(c, s)) / s^2 - 1/48| \le \eta$. Otherwise, there would exist counterexamples of sides $s_k \ge k$ with covered fractions at least $D - 1/k$; since [window](1_density.md#4_optimum/1_density::cor::window) bounds their covered fractions above by $D + 24 / s_k$, their covered fractions would tend to $D$, contradicting [frequencies](#4_optimum/2_stability::thm::frequencies).
 
 Discarding finitely many indices so that $s_m = \sqrt{R_m} > \max(40, s_0)$, let $\mathcal{Q}_m$ be the collection of closed tiles in an axis-aligned square grid of side $s_m$ intersecting $B(c_m, R_m)$. Their total area $|\mathcal{Q}_m| s_m^2$ lies between $\pi R_m^2$ and $\pi(R_m + \sqrt{2} s_m)^2$. Since $\bigcup \mathcal{Q}_m$ covers $B(c_m, R_m)$ and every tile has covered fraction at most $D + 24 / s_m$ by [window](1_density.md#4_optimum/1_density::cor::window), the average covered fraction over $\mathcal{Q}_m$ tends to $D$.
 
-Hence the fraction of tiles in $\mathcal{Q}_m$ with covered fraction below $D - \delta_0$ tends to $0$. On all remaining tiles, $N_r / s_m^2$ stays within $\epsilon_0$ of $1/48$, while even on exceptional tiles the disjoint open unit disks around centers bound $N_r / s_m^2$ by $(s_m + 2)^2 / (\pi s_m^2) = O(1)$.
+Hence the fraction of tiles in $\mathcal{Q}_m$ with covered fraction below $D - \delta_0$ tends to $0$. On all remaining tiles, $N_r / s_m^2$ stays within $\eta$ of $1/48$, while even on exceptional tiles the disjoint open unit disks around centers bound $N_r / s_m^2$ by $(s_m + 2)^2 / (\pi s_m^2) = O(1)$.
 
 Summing tile counts over $\mathcal{Q}_m$ overcounts centers on shared grid lines and includes centers outside $B(c_m, R_m)$. Within each tile, open unit disks around boundary centers lie in a strip of area $O(s_m)$, contributing $O(s_m)$ boundary centers per tile and $O(R_m^2 / s_m) = o(R_m^2)$ in total. Centers in $\bigcup \mathcal{Q}_m \setminus B(c_m, R_m)$ have their open unit disks inside the annulus $B(c_m, R_m + \sqrt{2} s_m + 1) \setminus B(c_m, R_m - 1)$ of area $O(R_m s_m) = o(R_m^2)$. Dividing by $\pi R_m^2$ therefore yields
 
 $$
-\limsup_{m \to \infty} \biggl|\frac{N_r(P_m, B(c_m, R_m))}{\pi R_m^2} - \frac{1}{48}\biggr| \le \epsilon_0.
+\limsup_{m \to \infty} \biggl|\frac{N_r(P_m, B(c_m, R_m))}{\pi R_m^2} - \frac{1}{48}\biggr| \le \eta.
 $$
 
-Letting $\epsilon_0 \to 0$ proves the corollary. (For any mixed sequence of squares and disks, applying [frequencies](#4_optimum/2_stability::thm::frequencies) and this corollary to each infinite subsequence of a fixed shape yields the same limit $1/48$.) $\blacksquare$
+Letting $\eta \to 0$ proves the corollary. (For any mixed sequence of squares and disks, applying [frequencies](#4_optimum/2_stability::thm::frequencies) and this corollary to each infinite subsequence of a fixed shape yields the same limit $1/48$.) $\blacksquare$
 
 ---
 

@@ -28,9 +28,9 @@ Every doubly periodic packing $P$ attaining upper density $D$ (in any family of 
 
 **Proof.**
 
-Let $v_1, v_2 \in \mathbb{R}^2$ be two linearly independent periods of $P$, let $\Omega = \{s v_1 + t v_2 : s, t \in [0, 1)\}$ be their half-open fundamental parallelogram, and set the periodic density $d_P = |\Omega \cap U(P)| / |\Omega|$ and padding $K_0 = 2(\|v_1\| + \|v_2\|)$.
+Let $u_1, u_2 \in \mathbb{R}^2$ be two linearly independent periods of $P$, let $\Omega = \{s u_1 + t u_2 : s, t \in [0, 1)\}$ be their half-open fundamental parallelogram, and set the periodic density $d_P = |\Omega \cap U(P)| / |\Omega|$ and padding $K_0 = 2(\|u_1\| + \|u_2\|)$.
 
-Tiling $\mathbb{R}^2$ by lattice translates $\Omega + m v_1 + n v_2$ ($m, n \in \mathbb{Z}$), each tile has diameter at most $K_0 / 2$ and covered fraction $d_P$. For any $c \in \mathbb{R}^2$ and $L > K_0$, the tiles wholly contained in $Q(c, L)$ cover its concentric subsquare of side $L - K_0$, while the tiles intersecting $Q(c, L)$ lie inside its concentric supersquare of side $L + K_0$, giving
+Tiling $\mathbb{R}^2$ by lattice translates $\Omega + m u_1 + n u_2$ ($m, n \in \mathbb{Z}$), each tile has diameter at most $K_0 / 2$ and covered fraction $d_P$. For any $c \in \mathbb{R}^2$ and $L > K_0$, the tiles wholly contained in $Q(c, L)$ cover its concentric subsquare of side $L - K_0$, while the tiles intersecting $Q(c, L)$ lie inside its concentric supersquare of side $L + K_0$, giving
 
 $$
 d_P (L - K_0)^2 \le |Q(c, L) \cap U(P)| \le d_P (L + K_0)^2.
@@ -44,7 +44,7 @@ $$
 \sum_v \widetilde{\zeta}_v \le 3M + 6000 \Gamma + 25b = o(L^2).
 $$
 
-Each lattice tile $\Omega + m v_1 + n v_2$ contains exactly one translate of $a$. Applying the inner-square covering bound to $[13, L - 13]^2$ shows that for $L > 26 + K_0$, at least $(L - 26 - K_0)^2 / |\Omega|$ copies of $a$ have centers inside $[13, L - 13]^2$. Every such copy lies wholly inside $[10, L - 10]^2$ and therefore survives trimming. Since there are $\Theta(L^2)$ such copies, the minimum of $\widetilde{\zeta}_v$ over them tends to $0$ as $L \to \infty$.
+Each lattice tile $\Omega + m u_1 + n u_2$ contains exactly one translate of $a$. Applying the inner-square covering bound to $[13, L - 13]^2$ shows that for $L > 26 + K_0$, at least $(L - 26 - K_0)^2 / |\Omega|$ copies of $a$ have centers inside $[13, L - 13]^2$. Every such copy lies wholly inside $[10, L - 10]^2$ and therefore survives trimming. Since there are $\Theta(L^2)$ such copies, the minimum of $\widetilde{\zeta}_v$ over them tends to $0$ as $L \to \infty$.
 
 By [finite](../1_plane/1_packing.md#1_plane/1_packing::lem::finite), all disks of $P$ whose centers lie within distance $10$ of the center of $a$ form a fixed finite set. Choose $\delta_0 \in (0, 1]$ strictly smaller than every strictly positive pairwise gap between disks in this finite set (setting $\delta_0 = 1$ if no positive gaps occur), and pick $L$ large enough that some copy $a'$ in $[13, L - 13]^2$ satisfies $\widetilde{\zeta}_{a'} < \delta_0$.
 

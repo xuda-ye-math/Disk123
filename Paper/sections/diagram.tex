@@ -5,9 +5,8 @@ least $1$, the open unit disks centered at the disk centers are pairwise
 disjoint. Consequently, every bounded subset of $\R^2$ contains only finitely
 many centers, and every bounded window intersects only finitely many disks of
 $P$. In particular, $P$ is countable, $U(P)$ is measurable, and since circle
-boundaries have planar measure zero, the covered area $|W \cap U(P)|$ in any
-bounded measurable window $W$ equals the sum of the areas $|W \cap B(p_i, r_i)|$
-over the disks meeting $W$.
+boundaries have measure zero, $|W \cap U(P)|$ in any bounded measurable window
+$W$ is the sum of $|W \cap B(p_i, r_i)|$ over disks meeting~$W$.
 
 A packing is \emph{saturated} if no disk of radius $1$ can be added without
 overlapping the interior of an existing disk; equivalently, every point
@@ -45,9 +44,12 @@ $\widetilde{\mathcal{V}}_i$ lies in the open disk of radius $5$ about $p_i$.
 By local finiteness and boundedness of the weights, the minimum
 $\min_j \varphi_j(q)$ is attained at every $q \in \R^2$. By saturation, this
 minimum is strictly negative, so any $q \in \mathcal{V}_i$ satisfies
-$\norm{q - p_i}^2 < w_i = (r_i + 1)^2$. The same argument gives
-$\norm{q - p_i}^2 < w_i + \xi_i < 17 < 25$ for every
-$q \in \widetilde{\mathcal{V}}_i$, proving both containment claims.
+$\norm{q - p_i}^2 < w_i = (r_i + 1)^2$. For every
+$q \in \widetilde{\mathcal{V}}_i$, the same argument gives
+\begin{equation*}
+ \norm{q - p_i}^2 < w_i + \xi_i < 17 < 25,
+\end{equation*}
+proving both containment claims.
 
 Fix $i$ and set $u = q - p_i$ and $d_j = p_j - p_i$. The defining inequality
 $\widetilde{\varphi}_i(q) \Le \widetilde{\varphi}_j(q)$ takes the linear form
@@ -68,8 +70,8 @@ guarantees a center at distance less than $5$ from $q$ with negative auxiliary
 power, whereas every center with $\norm{d_j} \Ge 10$ lies at distance greater
 than $5$ from $q$ and therefore has positive auxiliary power there. Hence the
 finite intersection coincides with $\widetilde{\mathcal{V}}_i$, and since
-$a_{ij} > 0$ for all $j \ne i$, the origin $u = 0$ lies strictly inside every
-defining half-plane. The proof for $\mathcal{V}_i$ is identical.
+$a_{ij} > 0$ for all $j \ne i$, the origin lies strictly inside each defining
+half-plane, and likewise for $\mathcal{V}_i$.
 \end{proof}
 
 \Needspace{6\baselineskip}
@@ -97,7 +99,7 @@ and linear terms in $q$ cancel in the identity
  = \widetilde{\varphi}_k(p_k) - (1 - t)\widetilde{\varphi}_i(p_k)
  - t\widetilde{\varphi}_j(p_k).
 \end{equation*}
-A common tie would force this constant to vanish, contradicting
+A common tie would make this constant vanish, contradicting
 $\widetilde{\varphi}_k(p_k) < \min\bigl(\widetilde{\varphi}_i(p_k), \widetilde{\varphi}_j(p_k)\bigr)$
 from Lemma~\ref{lem:cells}.
 
@@ -176,15 +178,15 @@ selected triangulation.
 \end{lemma}
 
 \begin{proof}
-Suppose $\norm{p_i - p_j} = r_i + r_j =: \ell$, and set
-$t = a_{ij} / (2\ell^2)$. From \eqref{eq:boundary} and
-$a_{ij} + a_{ji} = 2\ell^2$ we obtain $0 < t < 1$. At the point
+Suppose $\norm{p_i - p_j} = r_i + r_j$, and set
+$t = a_{ij} / \bigl(2(r_i + r_j)^2\bigr)$. From \eqref{eq:boundary} and
+$a_{ij} + a_{ji} = 2(r_i + r_j)^2$ we obtain $0 < t < 1$. At the point
 $q = (1 - t)p_i + t p_j$, the auxiliary powers of $p_i$ and $p_j$ coincide.
 For any other center $p_k$, the affine identity for power differences together
 with \eqref{eq:boundary} yields
 \begin{equation*}
  \widetilde{\varphi}_k(q) - \widetilde{\varphi}_i(q)
- = (1 - t)a_{ik} + t a_{jk} - 2t(1 - t)\ell^2
+ = (1 - t)a_{ik} + t a_{jk} - 2t(1 - t)(r_i + r_j)^2
  \Ge 1 + 2\bigl((1 - t)r_i - t r_j\bigr)^2 > 0,
 \end{equation*}
 showing that $q \in \widetilde{\mathcal{V}}_i \cap \widetilde{\mathcal{V}}_j$.
@@ -209,17 +211,17 @@ unoriented edges per period.
 
 \begin{proof}
 We first check that distinct triangles in $\R^2$ have disjoint interiors. Let
-$q$ be the auxiliary tie point of a triangle $T$, let $\lambda_T$ be the common
-auxiliary power at $q$, and define the affine function
+$q$ be the auxiliary tie point of a triangle $T$, and define the affine
+function
 \begin{equation*}
- \ell_T(x) = 2q \cdot x - \norm{q}^2 + \lambda_T.
+ f_T(x) = 2q \cdot x - \norm{q}^2 + \min_j \widetilde{\varphi}_j(q).
 \end{equation*}
-By \eqref{eq:cells}, we have $\ell_T(p_i) \Le \norm{p_i}^2 - \widetilde{w}_i$
+By \eqref{eq:cells}, we have $f_T(p_i) \Le \norm{p_i}^2 - \widetilde{w}_i$
 for every center $p_i$, with equality if and only if $p_i$ is one of the three
 vertices of $T$. For any distinct triangle $T'$, it follows that
-$\ell_{T'} \Le \ell_T$ at all three vertices of $T$, with strict inequality at
+$f_{T'} \Le f_T$ at all three vertices of $T$, with strict inequality at
 some vertex. Taking positive barycentric coordinates gives
-$\ell_{T'}(x) < \ell_T(x)$ throughout the interior of $T$; reversing the roles
+$f_{T'}(x) < f_T(x)$ throughout the interior of $T$; reversing the roles
 of $T$ and $T'$ proves that the open triangles are disjoint.
 
 Write $A(T_{\vec{e}})$ for the area of the face to the left of a dart
@@ -253,12 +255,14 @@ gives
  2A(T_{\vec{e}}) = L^2 [u_{\vec{e}}, u_{\phi(\vec{e})}]
    + g_{\vec{e}} + g_{\phi(\vec{e})} + g_{\phi^2(\vec{e})}.
 \end{equation*}
-Indeed, labeling the three vertices of one triangle cyclically by
-$j = 0, 1, 2$ and putting $s_j = p_{j+1} - p_j$, the constant and linear terms
-in $L$ in the sum of the three $g$-terms simplify via $u_2 = -u_0 - u_1$ to
+Indeed, indexing the three boundary darts of one triangle cyclically by
+$j \in \Z/3\Z$, writing $p_j$ for their initial-center representatives and
+$u_j$ for their crossing vectors, the constant and linear terms in $L$ in the
+sum of the three $g$-terms simplify via $u_2 = -u_0 - u_1$ to
 \begin{equation*}
- \sum_{j=0}^{2} [p_j, p_{j+1}] = [s_0, s_1], \qquad
- \sum_{j=0}^{2} [p_j + p_{j+1}, u_j] = [u_0, s_1] + [s_0, u_1].
+ \sum_{j=0}^{2} [p_j, p_{j+1}] = [p_1 - p_0, p_2 - p_1], \qquad
+ \sum_{j=0}^{2} [p_j + p_{j+1}, u_j]
+   = [u_0, p_2 - p_1] + [p_1 - p_0, u_1].
 \end{equation*}
 Because $g_{J\vec{e}} = -g_{\vec{e}}$, summing over all darts per period
 cancels the $g$-terms completely and leaves
@@ -268,15 +272,16 @@ cancels the $g$-terms completely and leaves
 \end{equation*}
 
 Each $3$-cycle of $\phi$ contributes three equal integers to $N_*$, so $3$
-divides $N_*$. For parity, define $\psi_*(x) = x_1 x_2$ on $\Z^2$; whenever
-$x + y + z = 0$ we have the identity
+divides $N_*$. For parity, whenever $x + y + z = 0$ in $\Z^2$ we have the
+identity
 \begin{equation*}
- [x, y] = 2x_1 y_2 + \psi_*(x) + \psi_*(y) - \psi_*(z).
+ [x, y] = 2x_1 y_2 + x_1 x_2 + y_1 y_2 - z_1 z_2.
 \end{equation*}
-Summing this over all darts gives $N_* \equiv \sum_{\vec{e}} \psi_*(u_{\vec{e}}) \pmod 2$.
-Since $\psi_*(-u_{\vec{e}}) = \psi_*(u_{\vec{e}})$, dart reversal pairs equal
-terms modulo $2$, so $N_*$ is even. Thus $6 \mid N_*$, and
-\eqref{eq:area-range} forces $N_* = 6$. Dividing the dart sum by $3$ gives
+Summing this over all darts gives
+$N_* \equiv \sum_{\vec{e}} u_{\vec{e}, 1} u_{\vec{e}, 2} \pmod 2$.
+Because $(-u_{\vec{e}})_1 (-u_{\vec{e}})_2 = u_{\vec{e}, 1} u_{\vec{e}, 2}$,
+dart reversal pairs equal terms modulo $2$, so $N_*$ is even. Thus $6 \mid N_*$,
+and \eqref{eq:area-range} forces $N_* = 6$. Dividing the dart sum by $3$ gives
 $\sum_T A(T) = L^2$. Finally, the total interior angle over all faces per
 period is both $\pi$ times the number of faces and $2\pi n$ by
 Lemma~\ref{lem:mesh}, giving $2n$ faces and hence $3n$ unoriented edges.
@@ -284,7 +289,8 @@ Lemma~\ref{lem:mesh}, giving $2n$ faces and hence $3n$ unoriented edges.
 
 Since edges have length less than $10$, the closed triangles form a locally
 finite family. Any point left uncovered would admit an open neighborhood
-disjoint from all triangles, contradicting Proposition~\ref{prop:area}, while the strict inequality $\ell_T(p_k) < \norm{p_k}^2 - \widetilde{w}_k$ from
+disjoint from all triangles, contradicting Proposition~\ref{prop:area}, while
+the strict inequality $f_T(p_k) < \norm{p_k}^2 - \widetilde{w}_k$ from
 the proof of Proposition~\ref{prop:area} for every non-vertex $p_k$, combined
 with the collinearity inequality from the proof of Lemma~\ref{lem:perturb},
 prevents any extra center from lying on an edge of $T$. Hence the selected triangles form a genuine triangulation of

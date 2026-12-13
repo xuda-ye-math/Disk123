@@ -1,4 +1,4 @@
-"""Recover the exact certificate from the printed data in supplement/*.tex.
+"""Recover the exact certificate from the printed data in tables/*.tex.
 
 Requires Python 3.10 or later. Run without options for a read-only check.
 With --export DIR it writes the two recovered files in a new directory.
@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 HOME = Path(__file__).resolve().parent
-TEX = HOME / 'supplement'
+TEX = HOME / 'tables'
 DIGITS = '123'
 PAIRS = [''.join(p) for p in combinations_with_replacement(DIGITS, 2)]
 TRIPLES = [''.join(p) for p in product(DIGITS, repeat=3)]

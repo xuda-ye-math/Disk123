@@ -9,10 +9,10 @@ from boundary trimming or unit-disk completion.
 \subsection{Uniform periodic limits and exact contacts}
 
 \begin{lemma}\label{lem:period-limit}
-Let $P$ be a packing with linearly independent periods $u, v \in \R^2$, let
-$\Omega = \{s u + t v : s, t \in [0, 1)\}$ be their half-open fundamental
+Let $P$ be a packing with linearly independent periods $u_1, u_2 \in \R^2$, let
+$\Omega = \{s u_1 + t u_2 : s, t \in [0, 1)\}$ be their half-open fundamental
 parallelogram, and set $d_P = |\Omega \cap U(P)| / |\Omega|$ and
-$K_0 = 2(\norm{u} + \norm{v})$. For every $c \in \R^2$ and every $L > K_0$,
+$K_0 = 2(\norm{u_1} + \norm{u_2})$. For every $c \in \R^2$ and every $L > K_0$,
 \begin{equation*}
  d_P (L - K_0)^2 \Le |Q(c, L) \cap U(P)| \Le d_P (L + K_0)^2.
 \end{equation*}
@@ -21,8 +21,8 @@ windows as $|W| \to \infty$.
 \end{lemma}
 
 \begin{proof}
-Tile $\R^2$ by the lattice translates $\Omega + m u + n v$ ($m, n \in \Z$).
-Each tile has diameter at most $\norm{u} + \norm{v} = K_0/2$ and covered
+Tile $\R^2$ by the lattice translates $\Omega + m u_1 + n u_2$ ($m, n \in \Z$).
+Each tile has diameter at most $\norm{u_1} + \norm{u_2} = K_0/2$ and covered
 fraction $d_P$. The tiles wholly contained in $Q(c, L)$ cover its concentric
 subsquare of side $L - K_0$, whereas the tiles intersecting $Q(c, L)$ are
 contained in its concentric supersquare of side $L + K_0$. Summing covered
@@ -55,9 +55,9 @@ gives
  \sum_v \widetilde{\zeta}_v \Le 3M + 6000\Gamma + 25b = o(L^2).
 \end{equation*}
 
-Fix two independent periods $v_1, v_2$ of $P$ and let $\Omega, K_0$ be as in
-Lemma~\ref{lem:period-limit}. Each half-open lattice tile contains exactly one center of the form
-$p_a + m v_1 + n v_2$ with $m, n \in \Z$. Applying the inner-square covering argument to $[13, L - 13]^2$ shows
+Fix two independent periods $u_1, u_2$ of $P$ and let $\Omega, K_0$ be as in
+Lemma~\ref{lem:period-limit}. Each tile holds one center
+$p_a + m u_1 + n u_2$ ($m, n \in \Z$). Applying the inner-square covering argument to $[13, L - 13]^2$ shows
 that, for $L > 26 + K_0$, at least $(L - 26 - K_0)^2 / |\Omega|$ copies of $a$
 have centers inside $[13, L - 13]^2$. Every such copy survives trimming, and
 the average of $\widetilde{\zeta}_v$ over these $\Theta(L^2)$ copies tends to
@@ -156,7 +156,7 @@ Because both endpoints carry disks of the same radius (either $2$ or $3$), this
 squared distance must be either $0$ or at least $16$. At $j = 4$, the balanced
 choice $k = 2$ gives $0$ since $\gamma_+ \gamma_- = -1$, while $k \in \{1, 3\}$
 gives $196/25 \in (0, 16)$. Choosing $\gamma_-$ four times would already yield
-$7744/625 \in (0, 16)$ at $j = 3$, whereas choosing $\gamma_+$ four times
+$7744/625 \in (0, 16)$ at $j = 3$. Choosing $\gamma_+$ four times
 followed by either $\gamma_+$ or $\gamma_-$ yields $224676/390625$ or
 $7744/625$ at $j = 5$, both in $(0, 16)$. Only $k = 2$ at $j = 4$ is possible,
 proving $\mathcal{R}^4 = 1$.
@@ -190,7 +190,7 @@ The permutations $\mathcal{H}$ and $\mathcal{T}$ commute and satisfy
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:turns}, $(\mathcal{R} J)^2 = J \mathcal{R}^{-1} J \mathcal{R}^{-1}$, so
+By \eqref{eq:turns} of Lemma~\ref{lem:turns}, $(\mathcal{R} J)^2 = J \mathcal{R}^{-1} J \mathcal{R}^{-1}$, so
 \begin{equation*}
  \mathcal{H} \mathcal{T} = \mathcal{R} (\mathcal{R} J)^2 \mathcal{R}
  = \mathcal{R} J \mathcal{R}^{-1} J = \mathcal{R} J \mathcal{R}^3 J
@@ -226,13 +226,14 @@ If all $U_m$ coincide, $e$ already satisfies the claim. Otherwise, two distinct
 vectors $U_{m_1} \ne U_{m_2}$ cannot be negatives of each other since both have
 determinant $+24$ with $V_0$; hence $U_{m_1}$ and $U_{m_2}$ are linearly
 independent, so the two equations $[U_{m_1}, V_n] = [U_{m_2}, V_n] = 24$ force
-all $V_n$ to be equal. Replacing $e$ by $\mathcal{R} e$ keeps the same radius-$3$ start, and since
-$\mathcal{R} \mathcal{T} = \mathcal{R}^2 J \mathcal{R} = \mathcal{H} \mathcal{R}$,
-we obtain
+all $V_n$ to be equal. Replacing $e$ by $\mathcal{R} e$ keeps the same radius-$3$ start, and
 \begin{equation*}
+ \mathcal{R} \mathcal{T} = \mathcal{R}^2 J \mathcal{R} = \mathcal{H} \mathcal{R},
+ \qquad
  x(\mathcal{H}^m \mathcal{R} e) = x(\mathcal{R} \mathcal{T}^m e) = V_m = V_0
- \qquad (m \in \Z).\qedhere
+ \qquad (m \in \Z),
 \end{equation*}
+so $\mathcal{R} e$ satisfies the claim.
 \end{proof}
 
 \Needspace{5\baselineskip}

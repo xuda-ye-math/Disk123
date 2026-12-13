@@ -2,7 +2,7 @@
 
 ## Overview
 
-Consider any packing of the Euclidean plane by closed disks whose radii are chosen independently from $\{1, 2, 3\}$ and whose interiors are pairwise disjoint, with no restriction on the proportions of the three sizes, no periodicity assumption, and no assumption that a density limit exists. This repository contains the paper and numerical supplement (`Paper/`), a self-contained modular [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) exposition with a standalone C++20/Python finite-certificate verifier (`Pseudo-Proofs/`), and an unconditional Lean 4 formalization (`Lean/`) establishing:
+Consider any packing of the Euclidean plane by closed disks whose radii are chosen independently from $\{1, 2, 3\}$ and whose interiors are pairwise disjoint, with no restriction on the proportions of the three sizes, no periodicity assumption, and no assumption that a density limit exists. This repository contains the self-contained paper (`Paper/`), a modular [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) exposition with a standalone C++20/Python finite-certificate verifier (`Pseudo-Proofs/`), and an unconditional Lean 4 formalization (`Lean/`) establishing:
 
 - **Sharp Maximum Upper Density and Strict Separation:** The maximum upper density in arbitrary moving square or round windows is
 
@@ -38,14 +38,13 @@ Disk123/
 ├── README.md                          # Project overview (this file)
 ├── Paper/
 │   ├── README.md                      # Paper typesetting and table-checking instructions
-│   ├── main.tex                       # Main paper LaTeX source
-│   ├── supplement.tex                 # Numerical supplement LaTeX source
+│   ├── main.tex                       # Main paper LaTeX source (with Appendices A and B)
 │   ├── references.bib                 # BibTeX bibliography
-│   ├── main.pdf                       # Compiled main paper PDF
-│   ├── sections/                      # 8 section files + Appendix A (arithmetic.tex)
-│   ├── supplement/                    # Numerical coefficient tables
+│   ├── main.pdf                       # Compiled paper PDF
+│   ├── sections/                      # 8 section files + Appendices A (arithmetic.tex) & B (tables.tex)
+│   ├── tables/                        # Certified numerical coefficient tables
 │   ├── figures/                       # Standalone TikZ vector figure sources
-│   └── check_tables.py                # Reconstructs and hashes tables from supplement/
+│   └── check_tables.py                # Reconstructs and hashes tables from tables/
 ├── Pseudo-Proofs/                     # Modular Pseudo Proofs exposition (16 modules + verifier)
 │   ├── README.md                      # Module dependency DAG, file overview, and reading order
 │   ├── 1_plane/                       # Packing conventions, row patterns, power diagram, exact area
@@ -78,11 +77,10 @@ From `Paper/` (see [`Paper/README.md`](Paper/README.md) for required LaTeX packa
 ```bash
 cd Paper
 latexmk -pdf main.tex
-latexmk -pdf supplement.tex
 python3 check_tables.py
 ```
 
-`check_tables.py` reconstructs both integer data arrays directly from the LaTeX tables in `Paper/supplement/`, verifies symmetries and SHA-256 digests, and compares them byte for byte with `Pseudo-Proofs/certificate/data/`.
+`check_tables.py` reconstructs both integer data arrays directly from the LaTeX tables in `Paper/tables/`, verifies symmetries and SHA-256 digests, and compares them byte for byte with `Pseudo-Proofs/certificate/data/`.
 
 ## Pseudo Proofs
 
@@ -152,14 +150,13 @@ Disk123/
 ├── README.md                          # 项目总览（本文件）
 ├── Paper/
 │   ├── README.md                      # 论文编译与附表核验说明
-│   ├── main.tex                       # 英文主稿 LaTeX 源码
-│   ├── supplement.tex                 # 数值附录 LaTeX 源码
+│   ├── main.tex                       # 英文主稿 LaTeX 源码（含附录 A、B）
 │   ├── references.bib                 # BibTeX 参考文献库
-│   ├── main.pdf                       # 编译后的主稿 PDF
-│   ├── sections/                      # 8 个章节文件 + 附录 A（arithmetic.tex）
-│   ├── supplement/                    # 数值系数表
+│   ├── main.pdf                       # 编译后的论文 PDF
+│   ├── sections/                      # 8 个章节文件 + 附录 A（arithmetic.tex）与附录 B（tables.tex）
+│   ├── tables/                        # 认证数值系数表
 │   ├── figures/                       # 独立 TikZ 矢量图源码
-│   └── check_tables.py                # 从 supplement/ 恢复并校验数据表哈希
+│   └── check_tables.py                # 从 tables/ 恢复并校验数据表哈希
 ├── Pseudo-Proofs/                     # Pseudo Proofs 模块化证明（16 个模块 + 有限证书）
 │   ├── README.md                      # 模块依赖 DAG、文件总览与拓扑阅读顺序
 │   ├── 1_plane/                       # 堆积约定、行构造、幂图与精确周期面积
@@ -192,11 +189,10 @@ Disk123/
 ```bash
 cd Paper
 latexmk -pdf main.tex
-latexmk -pdf supplement.tex
 python3 check_tables.py
 ```
 
-`check_tables.py` 会直接从 `Paper/supplement/` 的 LaTeX 表格恢复两份整数数据数组，验证对称性与 SHA-256 摘要，并与 `Pseudo-Proofs/certificate/data/` 逐字节比对。
+`check_tables.py` 会直接从 `Paper/tables/` 的 LaTeX 表格恢复两份整数数据数组，验证对称性与 SHA-256 摘要，并与 `Pseudo-Proofs/certificate/data/` 逐字节比对。
 
 ## Pseudo Proofs 结构化证明
 

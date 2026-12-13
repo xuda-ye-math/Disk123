@@ -95,18 +95,18 @@ Every supported triangle having at least one gap greater than $3/5$ satisfies $E
 
 **Proof.**
 
-On side $ij$, set $g_{ij} = i + j + 2$ and define
+On side $ij$, define
 
 $$
-\tau_{ij} = x\Bigl(Y + Z - X + w_i + w_j - 2 w_k - (i - j) g_{ij} \frac{Z - Y}{X}\Bigr), \qquad
-\upsilon_{ij} = \frac{(g_{ij}^2 - X)(X - (i - j)^2)}{4X}.
+\tau_{ij} = x\Bigl(Y + Z - X + w_i + w_j - 2 w_k - (i - j)(i + j + 2)\frac{Z - Y}{X}\Bigr), \qquad
+v_{ij} = \frac{((i + j + 2)^2 - X)(X - (i - j)^2)}{4X}.
 $$
 
-Since $w_i - w_j = (i - j) g_{ij}$ and $4X w_i - (X + w_i - w_j)^2 = 4X \upsilon_{ij}$, the two conditions in [supported](1_excess.md#2_triangles/1_excess::def::supported) rewrite as $8A H_{ij} = \tau_{ij}$ and
+Since $w_i - w_j = (i - j)(i + j + 2)$ and $4X w_i - (X + w_i - w_j)^2 = 4X v_{ij}$, the two conditions in [supported](1_excess.md#2_triangles/1_excess::def::supported) rewrite as $8A H_{ij} = \tau_{ij}$ and
 
 <a id="2_triangles/4_side_bound::ineq::height_filter"></a>`ineq::height_filter`
 $$
-H_{ij}^2 \le \upsilon_{ij}, \qquad \tau_{ij}^2 \le 64 A^2 \upsilon_{ij},
+H_{ij}^2 \le v_{ij}, \qquad \tau_{ij}^2 \le 64 A^2 v_{ij},
 $$
 
 where the second inequality provides a division-free feasibility filter valid even when the interval enclosure of $A$ contains zero.
@@ -119,7 +119,7 @@ $$
 \frac{(x + y + z)(-x + y + z)(x - y + z)(x + y - z)}{16},
 $$
 
-and compute enclosures for $\tau_{ij}$ and the nonnegative part of $\upsilon_{ij}$ on all three sides. If the lower endpoint of $\tau_{ij}^2 - 64 A^2 \upsilon_{ij}$ is strictly positive on any side, [height_filter](#2_triangles/4_side_bound::ineq::height_filter) rules out every supported triangle in the box and the box is discarded. Otherwise we enclose $H_{ij}$ inside $[-\sqrt{\sup \upsilon_{ij}}, \sqrt{\sup \upsilon_{ij}}]$, intersecting with the enclosure of $\tau_{ij} / (8A)$ whenever $\inf A > 0$ (discarding the box if the intersection is empty). No sign of $H_{ij}$ is assumed.
+and compute enclosures for $\tau_{ij}$ and the nonnegative part of $v_{ij}$ on all three sides. If the lower endpoint of $\tau_{ij}^2 - 64 A^2 v_{ij}$ is strictly positive on any side, [height_filter](#2_triangles/4_side_bound::ineq::height_filter) rules out every supported triangle in the box and the box is discarded. Otherwise we enclose $H_{ij}$ inside $[-\sqrt{\sup v_{ij}}, \sqrt{\sup v_{ij}}]$, intersecting with the enclosure of $\tau_{ij} / (8A)$ whenever $\inf A > 0$ (discarding the box if the intersection is empty). No sign of $H_{ij}$ is assumed.
 
 Next, we enclose $\Phi(T)$ by taking the interval hull of the linear interpolants of [profiles](1_excess.md#2_triangles/1_excess::def::profiles) on all knot segments meeting the box. Whenever $\inf A > 0$, we enclose $E(T)$ via [sectors](2_arithmetic.md#2_triangles/2_arithmetic::lem::sectors) and accept the box if the certified lower endpoint of $E(T)$ is at least the upper endpoint of $E_0(T) + \Phi(T)$. (In `verify_geometry.cpp`, accepted boxes are additionally required to pass a direct interval cosine check for the angle floors of [floors](1_excess.md#2_triangles/1_excess::def::floors); this extra check only refines the subdivision and does not enter the derivation of the excess inequality.) Any undecided box is bisected along a longest coordinate interval (breaking ties by first coordinate).
 

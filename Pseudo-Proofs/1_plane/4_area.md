@@ -18,13 +18,13 @@ Distinct selected triangles in $\mathbb{R}^2$ have disjoint interiors, including
 
 **Proof.**
 
-Let $q$ be the auxiliary tie point of a selected triangle $T$ and $\lambda_T$ the common auxiliary power at $q$. Define the affine function
+Let $q$ be the auxiliary tie point of a selected triangle $T$. Define the affine function
 
 $$
-\ell_T(x) = 2 q \cdot x - \|q\|^2 + \lambda_T.
+f_T(x) = 2 q \cdot x - \|q\|^2 + \min_j \widetilde{\varphi}_j(q).
 $$
 
-By [power](3_power.md#1_plane/3_power::def::power) and [perturb](3_power.md#1_plane/3_power::lem::perturb), we have $\ell_T(p_i) \le \|p_i\|^2 - \widetilde{w}_i$ for every lifted center $p_i$, with equality if and only if $p_i$ is one of the three vertices of $T$. For any distinct selected triangle $T'$, it follows that $\ell_{T'} \le \ell_T$ at all three vertices of $T$, with strict inequality at some vertex. Because every interior point $x$ of $T$ is a strictly positive barycentric combination of its three vertices, affinity forces $\ell_{T'}(x) < \ell_T(x)$ throughout the interior of $T$. Reversing the roles of $T$ and $T'$ shows that their open interiors cannot intersect. $\blacksquare$
+By [power](3_power.md#1_plane/3_power::def::power) and [perturb](3_power.md#1_plane/3_power::lem::perturb), we have $f_T(p_i) \le \|p_i\|^2 - \widetilde{w}_i$ for every lifted center $p_i$, with equality if and only if $p_i$ is one of the three vertices of $T$. For any distinct selected triangle $T'$, it follows that $f_{T'} \le f_T$ at all three vertices of $T$, with strict inequality at some vertex. Because every interior point $x$ of $T$ is a strictly positive barycentric combination of its three vertices, affinity forces $f_{T'}(x) < f_T(x)$ throughout the interior of $T$. Reversing the roles of $T$ and $T'$ shows that their open interiors cannot intersect. $\blacksquare$
 
 ---
 
@@ -93,13 +93,13 @@ $$
 
 Because $g_{J\vec{e}} = -g_{\vec{e}}$ and $\phi$ permutes the darts<sup>[mesh](3_power.md#1_plane/3_power::lem::mesh)</sup>, summing [triangle_area](#1_plane/4_area::eq::triangle_area) over all darts modulo $L\mathbb{Z}^2$ cancels the $g$-terms completely and gives $2 \sum_{\vec{e}} A(T_{\vec{e}}) = L^2 N_*$.
 
-Around each $3$-cycle of $\phi$, the three crossing vectors sum to zero, so the three determinants $[u_{\vec{e}}, u_{\phi(\vec{e})}]$ coincide; thus $3$ divides $N_*$. For parity, set $\psi_*(x) = x_1 x_2$ on $\mathbb{Z}^2$. Whenever $x + y + z = 0$, direct expansion gives
+Around each $3$-cycle of $\phi$, the three crossing vectors sum to zero, so the three determinants $[u_{\vec{e}}, u_{\phi(\vec{e})}]$ coincide; thus $3$ divides $N_*$. For parity, whenever $x + y + z = 0$ in $\mathbb{Z}^2$, direct expansion gives
 
 $$
-[x, y] = 2 x_1 y_2 + \psi_*(x) + \psi_*(y) - \psi_*(z).
+[x, y] = 2 x_1 y_2 + x_1 x_2 + y_1 y_2 - z_1 z_2.
 $$
 
-Applying this identity to $(u_{\vec{e}}, u_{\phi(\vec{e})}, u_{\phi^2(\vec{e})})$ and summing over all darts modulo $2$ yields $N_* \equiv \sum_{\vec{e}} \psi_*(u_{\vec{e}}) \pmod{2}$. Since $J$ pairs the darts without fixed points and $\psi_*(-u) = \psi_*(u)$, the sum is even. Hence $6$ divides $N_*$. $\blacksquare$
+Applying this identity to $(u_{\vec{e}}, u_{\phi(\vec{e})}, u_{\phi^2(\vec{e})})$ and summing over all darts modulo $2$ yields $N_* \equiv \sum_{\vec{e}} u_{\vec{e}, 1} u_{\vec{e}, 2} \pmod{2}$. Since $J$ pairs the darts without fixed points and $(-u)_1 (-u)_2 = u_1 u_2$, the sum is even. Hence $6$ divides $N_*$. $\blacksquare$
 
 ---
 
@@ -120,7 +120,7 @@ By [area_ceiling](#1_plane/4_area::lem::area_ceiling) and [winding](#1_plane/4_a
 
 To see that the selected triangles triangulate $\mathbb{R}^2$, observe that every selected edge has length strictly less than $10$<sup>[cells](3_power.md#1_plane/3_power::lem::cells)</sup>. Combined with local finiteness of centers<sup>[finite](1_packing.md#1_plane/1_packing::lem::finite)</sup>, this implies that the family of closed selected triangles is locally finite, so their union is closed in $\mathbb{R}^2$. Any uncovered point would therefore admit an open disk disjoint from all triangles; together with [disjoint](#1_plane/4_area::lem::disjoint), this would force $\sum_T A(T) < L^2$, a contradiction.
 
-Moreover, no non-vertex center $p_m$ can lie on an edge $p_i p_j$ of a selected triangle $T$. Writing $p_m = (1 - t) p_i + t p_j$ with $t \in (0, 1)$, the affine function $\ell_T$ from [disjoint](#1_plane/4_area::lem::disjoint) satisfies $\ell_T(p_m) < \|p_m\|^2 - \widetilde{w}_m$ and equals $\|p\|^2 - \widetilde{w}$ at $p_i$ and $p_j$, which implies
+Moreover, no non-vertex center $p_m$ can lie on an edge $p_i p_j$ of a selected triangle $T$. Writing $p_m = (1 - t) p_i + t p_j$ with $t \in (0, 1)$, the affine function $f_T$ from [disjoint](#1_plane/4_area::lem::disjoint) satisfies $f_T(p_m) < \|p_m\|^2 - \widetilde{w}_m$ and equals $\|p\|^2 - \widetilde{w}$ at $p_i$ and $p_j$, which implies
 
 $$
 (1 - t)(\|p_i\|^2 - \widetilde{w}_i) + t(\|p_j\|^2 - \widetilde{w}_j) < \|p_m\|^2 - \widetilde{w}_m.

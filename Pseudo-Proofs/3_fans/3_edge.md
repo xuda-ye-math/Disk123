@@ -76,16 +76,16 @@ for all $h \in [a_*, b_*] \cap (0, 2)$, omitting the first entry when $a_* = 0$.
 
 **Proof.**
 
-On a single linear-interpolation segment, $F_e(h) = p_0 h + q_0$, so $F_e(h) / h = p_0 + q_0 / h$ is monotone (and constant on the first segment since $F_e(0) = 0$); its infimum over $[a_*, b_*] \cap (0, 2)$ therefore equals the minimum of the continuous-extension endpoint values $F_e(a_*) / a_*$ and $F_e(b_*) / b_*$ (or $F_e(b_*) / b_*$ alone when $a_* = 0$). The normalized payment bound follows directly from the two arguments of the minimum in [payment](1_transfer.md#3_fans/1_transfer::def::payment).
+On a single linear-interpolation segment, $F_e$ is affine, so $F_e(h) / h$ is monotone (and constant on the first segment since $F_e(0) = 0$); its infimum over $[a_*, b_*] \cap (0, 2)$ therefore equals the minimum of the continuous-extension endpoint values $F_e(a_*) / a_*$ and $F_e(b_*) / b_*$ (or $F_e(b_*) / b_*$ alone when $a_* = 0$). The normalized payment bound follows directly from the two arguments of the minimum in [payment](1_transfer.md#3_fans/1_transfer::def::payment).
 
-To construct $G$, bound each summand $\varrho(h)$ of $g_{v, e}(h)$ from above by two methods and take the smaller result. Whenever $a_* > 0$, monotonicity<sup>[monotone](../2_triangles/5_angles.md#2_triangles/5_angles::lem::monotone)</sup> gives $\varrho(h) / h \le \varrho(b_*) / a_*$. Additionally, if $m_* \ge 0$ is a valid upper bound on the right derivative of $\varrho$ on $[a_*, b_*] \cap (0, 2)$, then continuity across the finitely many piecewise-formula transitions yields
+To construct $G$, bound each summand $\rho(h)$ of $g_{v, e}(h)$ from above by two methods and take the smaller result. Whenever $a_* > 0$, monotonicity<sup>[monotone](../2_triangles/5_angles.md#2_triangles/5_angles::lem::monotone)</sup> gives $\rho(h) / h \le \rho(b_*) / a_*$. Additionally, if $m_* \ge 0$ is a valid upper bound on the right derivative of $\rho$ on $[a_*, b_*] \cap (0, 2)$, then continuity across the finitely many piecewise-formula transitions yields
 
 <a id="3_fans/3_edge::ineq::affine"></a>`ineq::affine`
 $$
-\frac{\varrho(h)}{h} \le \frac{\varrho(a_*) + (h - a_*) m_*}{h}.
+\frac{\rho(h)}{h} \le \frac{\rho(a_*) + (h - a_*) m_*}{h}.
 $$
 
-The right side of [affine](#3_fans/3_edge::ineq::affine) is monotone in $h$, so its supremum over $[a_*, b_*] \cap (0, 2)$ equals the larger of its continuous-extension endpoint values at $a_*$ and $b_*$ (reducing to $m_*$ when $a_* = 0$, since $\varrho(0) = 0$).
+The right side of [affine](#3_fans/3_edge::ineq::affine) is monotone in $h$, so its supremum over $[a_*, b_*] \cap (0, 2)$ equals the larger of its continuous-extension endpoint values at $a_*$ and $b_*$ (reducing to $m_*$ when $a_* = 0$, since $\rho(0) = 0$).
 
 At $x = i + j + h$, $y = j + k$, $z = i + k$ with one-side triangle area $A$, [slopes](../2_triangles/5_angles.md#2_triangles/5_angles::eq::slopes) gives the derivatives of the nonconstant branches of $\rho^-$, $\rho^+$, and $\vartheta$ as
 
@@ -93,7 +93,7 @@ $$
 \frac{x^2 + y^2 - z^2}{4xA}, \qquad -\frac{x^2 + y^2 - z^2}{4xA}, \qquad \frac{x}{2A},
 $$
 
-respectively, while all remaining branches have derivative $0$ (and $\rho^+ \equiv 0$ outside $(i, j, k) = (3, 1, 3)$). Whenever the interval enclosure of $A$ on $[a_*, b_*]$ stays strictly positive (which always holds on the first segment), the positive part of an interval upper endpoint yields a valid slope bound $m_*$; if the area enclosure touches zero, monotonicity alone is used. Endpoint values of $\varrho$ are enclosed via [sectors](../2_triangles/2_arithmetic.md#2_triangles/2_arithmetic::lem::sectors) with cosines clipped to $[-1, 1]$. $\blacksquare$
+respectively, while all remaining branches have derivative $0$ (and $\rho^+ \equiv 0$ outside $(i, j, k) = (3, 1, 3)$). Whenever the interval enclosure of $A$ on $[a_*, b_*]$ stays strictly positive (which always holds on the first segment), the positive part of an interval upper endpoint yields a valid slope bound $m_*$; if the area enclosure touches zero, monotonicity alone is used. Endpoint values of $\rho$ are enclosed via [sectors](../2_triangles/2_arithmetic.md#2_triangles/2_arithmetic::lem::sectors) with cosines clipped to $[-1, 1]$. $\blacksquare$
 
 ---
 
@@ -133,7 +133,7 @@ At $h = 0$, every term vanishes by [monotone](../2_triangles/5_angles.md#2_trian
 3. **Interval bisection.**
    Using [intervals](../2_triangles/2_arithmetic.md#2_triangles/2_arithmetic::def::intervals), round the upper payment sum upward and the lower bound for $F_e(h) / h$ downward in units of $10^{-10}$, comparing their difference against $10^6$ units ($\varepsilon = 10^{-4}$). Whenever a comparison fails, bisect $[a_*, b_*]$ at its midpoint (where $F_e$ is the mean of the endpoint values) and test both closed halves recursively.
 
-   Grouping records by $(i, j, k, l)$, the verifier in `angles.hpp` and `verify_fans.cpp` visits $5{,}228$ subintervals and performs $264{,}848$ list-interval comparisons (of which $15{,}870$ invoke [joint](#3_fans/3_edge::eq::joint)), terminating at maximum bisection depth $5$ (against a failure limit of $13$). The smallest certified margin between the lower bound on $F_e(h) / h$ and the upper payment sum is $1{,}015{,}620 \times 10^{-10} > 10^{-4} = \varepsilon$. Applying [subdivision](../2_triangles/2_arithmetic.md#2_triangles/2_arithmetic::lem::subdivision) and multiplying by $h$ proves the theorem. $\blacksquare$
+   Grouping records by $(i, j, k, l)$, the verifier in `angles.hpp` and `verify_fans.cpp` visits $5{,}228$ subintervals and performs $264{,}848$ list-interval comparisons (of which $15{,}870$ invoke [joint](#3_fans/3_edge::eq::joint) and $263{,}644$ are accepted), terminating at maximum bisection depth $5$ (against a failure limit of $13$). Among the $263{,}644$ accepted comparisons, the minimum certified margin between the lower bound on $F_e(h) / h$ and the upper payment sum is $1{,}015{,}620 \times 10^{-10} > 10^{-4} = \varepsilon$. Applying [subdivision](../2_triangles/2_arithmetic.md#2_triangles/2_arithmetic::lem::subdivision) and multiplying by $h$ proves the theorem. $\blacksquare$
 
 ---
 

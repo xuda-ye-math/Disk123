@@ -1,0 +1,90 @@
+\clearpage
+\section{Certified numerical tables}\label{app:tables}
+
+This appendix records the complete integer tables that define the gap profiles
+$f_{ij;k}$, height coefficients $\eta_{ij}$, and directed edge transfers $W$
+used in Sections~\ref{sec:triangles} and~\ref{sec:fans}. Together with the $18$
+rational corner shares $10^5 V_i^*(j, k)$ in Table~\ref{tab:shares}, these
+tables determine both integer arrays consumed by the standalone verifier and by
+the Lean~4 kernel proof plans.
+
+\subsection{Gap-profile and height coefficients at the knots}
+
+Tables~\ref{tab:profiles-1} and~\ref{tab:profiles-2} specify the piecewise
+linear functions of a side gap $h \in [0, 2]$. In each column group headed by
+$ij$, the endpoint radii are $i$ and $j$ in either order, and the index $k$ in
+$f_{ij;k}$ is the opposite radius. Divide each entry by $10^5$ and interpolate
+linearly on each interval $[m/20, (m + 1)/20]$ for $0 \Le m < 40$. The height
+coefficient $\eta_{ij}$ is independent of $k$.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.04}
+\input{tables/profiles-1}
+\caption{Integers $10^5 f_{ij;k}(h)$ and $10^5 \eta_{ij}(h)$ at $h = m/20$
+for the endpoint pairs containing a unit disk.}
+\label{tab:profiles-1}
+\end{table}
+
+\clearpage
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.04}
+\input{tables/profiles-2}
+\caption{Integers $10^5 f_{ij;k}(h)$ and $10^5 \eta_{ij}(h)$ at $h = m/20$
+for the remaining endpoint pairs.}
+\label{tab:profiles-2}
+\end{table}
+
+\subsection{Edge transfer matrices}
+
+For an edge joining radii $i$ and $j$, let $k$ and $l$ denote the radii
+opposite it, and read $a, b, c, d$ across $ik, il, jk, jl$, respectively, as in
+Figure~\ref{fig:edge}. In Tables~\ref{tab:transfers-11}--\ref{tab:transfers-33}, for each unordered
+pair $k \Le l$, the two endpoint triples index a skew-symmetric matrix
+$A_{kl}(iab, jcd) = 10^5 W(i, j, k, l, a, b, c, d)$,
+with all indices ordered lexicographically as three-digit strings from $111$
+through $333$. Entries outside the printed upper triangles follow from \eqref{eq:transfer} via
+\begin{equation*}
+ A_{kl}(iab, jcd) = -A_{kl}(jcd, iab), \qquad
+ A_{kl}(iab, jcd) = A_{lk}(iba, jdc),
+\end{equation*}
+with zero diagonal entries. For example, at a unit disk with inner word $2323$
+and outer word $3333$, the two distinct entries are
+$A_{33}(122, 233) = 3442$ and $A_{22}(133, 333) = 6500$, each occurring twice,
+while each of the four corners contributes $-4971$ in the same units.
+
+To reconstruct the two integer arrays of Section~\ref{sec:verification}:
+the first has $41$ rows ($0 \Le m \Le 40$), each starting with $5m$,
+followed by the $18$ integers $10^5 f_{ij;k}(m/20)$ in pair order
+$11, 12, 13, 22, 23, 33$ ($k = 1, 2, 3$ within each pair) and the $6$ height
+coefficients $10^5 \eta_{ij}(m/20)$ in the same order; the second begins with
+the three rows of $10^5 V_i^*(j, k)$ from Table~\ref{tab:shares} (without row
+labels), followed by all $3^8 = 6{,}561$ entries of $10^5 W$ in lexicographic
+order of $(i, j, k, l, a, b, c, d)$, while the symbolic correction involving
+$\chi$ is tracked separately.
+
+\newcommand{\transfertable}[2]{%
+\clearpage
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.22}
+\input{tables/transfers-#1#2}
+\caption{Strict upper triangle of the skew-symmetric transfer matrix
+$A_{#1#2}(iab, jcd) = 10^5 W(i, j, #1, #2, a, b, c, d)$ for opposite radii
+$k = #1$ and $l = #2$. The two panels give consecutive groups of columns.}
+\label{tab:transfers-#1#2}
+\end{table}}
+
+\transfertable{1}{1}
+\transfertable{1}{2}
+\transfertable{1}{3}
+\transfertable{2}{2}
+\transfertable{2}{3}
+\transfertable{3}{3}

@@ -207,26 +207,29 @@ respectively. Consequently, at every vertex $v$,
 
 \begin{proof}
 Suppose $\zeta_v < 1$. Then every face incident to $v$ has type $123$ or $233$,
-and every edge of every such face has gap at most $\tau = 1/1000$. Retain the
+and every edge of every such face has gap at most $h_0 = 1/1000$. Retain the
 tight lengths $x_0, y_0, z_0$ from Section~\ref{sec:triangles} and put
 $q_0 = \cos\theta_i^0$ at the corner of radius $i$. Direct evaluation shows
 that $x_0 - q_0 z_0 \Ge 0$ and $z_0 - q_0 x_0 \Ge 0$ for every corner of a
-$123$ or $233$ triangle. With gaps $h_1, h_2, h_3 \in [0, \tau]$ ($h_2$ opposite corner $i$), the law of
+$123$ or $233$ triangle. With gaps $h_1, h_2, h_3 \in [0, h_0]$ ($h_2$ opposite corner $i$), the law of
 cosines gives
 \begin{align*}
  2(x_0 + h_1)(z_0 + h_3)(\cos\theta_i - q_0)
  &= 2(x_0 - q_0 z_0) h_1 + 2(z_0 - q_0 x_0) h_3 \\
  &\quad + h_1^2 + h_3^2 - 2 q_0 h_1 h_3 - 2 y_0 h_2 - h_2^2.
 \end{align*}
-Since $0 \Le h_1^2 + h_3^2 - 2 q_0 h_1 h_3 \Le (h_1 + h_3)^2$, we obtain the
-explicit bracket
+The quadratic terms in $h_1$ and $h_3$ satisfy
 \begin{equation*}
- q_0 - \frac{2 y_0 \tau + \tau^2}{2 x_0 z_0}
+ 0 \Le h_1^2 + h_3^2 - 2 q_0 h_1 h_3 \Le (h_1 + h_3)^2.
+\end{equation*}
+This yields the explicit bracket
+\begin{equation*}
+ q_0 - \frac{2 y_0 h_0 + h_0^2}{2 x_0 z_0}
  \Le \cos\theta_i \Le
- q_0 + \frac{2(1 - q_0)(x_0 + z_0)\tau + 4\tau^2}{2 x_0 z_0}.
+ q_0 + \frac{2(1 - q_0)(x_0 + z_0) h_0 + 4 h_0^2}{2 x_0 z_0}.
 \end{equation*}
 
-\begin{table}[htbp]
+\begin{table}[hbp]
 \centering
 \small
 \begin{tabular}{@{}ccc@{}}
@@ -251,8 +254,8 @@ $125664$. Since $11 \cdot 12845 > 125664$, at most $10$ faces can meet $v$.
 Testing all pairs of nonnegative counts summing to at most $10$, with the $233$
 count fixed at $0$ when $i = 1$, against the condition that the sum of lower
 endpoints is at most $125663$ and the sum of upper endpoints is at least
-$125664$ leaves uniquely $(4, 0)$, $(4, 2)$, and $(4, 4)$ for $i = 1, 2, 3$. When $\zeta_v \Ge 1$, \eqref{eq:incidence} follows immediately from
-$0 \Le a_v \Le 25$.
+$125664$ leaves uniquely $(4, 0)$, $(4, 2)$, and $(4, 4)$ for $i = 1, 2, 3$. For $\zeta_v \Ge 1$,
+\eqref{eq:incidence} follows from $0 \Le a_v \Le 25$.
 \end{proof}
 
 Writing $n_r$ for the number of centers of radius $r$ per period and
@@ -267,15 +270,17 @@ For every $r \in \{1, 2, 3\}$,
 \end{lemma}
 
 \begin{proof}
-Define $\varpi_r(i) = 14\,\ind_{\{i=r\}} - i^2$ for $i \in \{1, 2, 3\}$. On every $123$ face, the three corner values sum to $14 - (1 + 4 + 9) = 0$, so
-summing over all $123$ faces gives $\sum_v a_v \varpi_r(r_v) = 0$. Since
-$|\varpi_r(i)| \Le 13$, \eqref{eq:incidence} gives
+On every $123$ face, the three corner values of $14\,\ind_{\{r_v = r\}} - r_v^2$
+sum to $14 - (1 + 4 + 9) = 0$, so summing over all $123$ faces gives
+$\sum_v a_v (14\,\ind_{\{r_v = r\}} - r_v^2) = 0$. Since
+$|14\,\ind_{\{r_v = r\}} - r_v^2| \Le 13$, Lemma~\ref{lem:incidence} and
+\eqref{eq:incidence} yield
 \begin{equation*}
- 4|14 n_r - S| = \biggl|\sum_v (4 - a_v) \varpi_r(r_v)\biggr|
+ 4|14 n_r - S| = \biggl|\sum_v (4 - a_v)\bigl(14\,\ind_{\{r_v = r\}} - r_v^2\bigr)\biggr|
  \Le 13 \cdot 21 \sum_v \zeta_v = 273 \zeta_*.
 \end{equation*}
-Summing the first inequality over $r \in \{1, 2, 3\}$ and using
-$3 \cdot 273 / 4 = 204.75 < 205$ yields the second bound.
+Summing over $r \in \{1, 2, 3\}$ and using
+$3 \cdot 273 / 4 = 204.75 < 205$ gives the second bound.
 \end{proof}
 
 \begin{lemma}\label{lem:reverse}
@@ -360,13 +365,13 @@ then gives $n_r / L_m^2 \to 1/48$ for each $r \in \{1, 2, 3\}$. Since
 $N_r(P_m, Q(c_m, L_m))$ differs from $n_r$ by at most $b + 24L_m/\pi$ by
 Lemma~\ref{lem:completion}, it follows that $N_r(P_m, Q(c_m, L_m))/L_m^2 \to 1/48$.
 
-Next, fix $r \in \{1, 2, 3\}$ and any tolerance $\epsilon_0 > 0$. We claim that
+Next, fix $r \in \{1, 2, 3\}$ and any tolerance $\eta > 0$. We claim that
 there exist $s_0 > 40$ and $\delta_0 > 0$ such that for every packing $P$ and
 every square $Q(c, s)$ of side $s \Ge s_0$ with
 $\delta_P(Q(c, s)) \Ge D - \delta_0$, we have
-$|N_r(P, Q(c, s))/s^2 - 1/48| \Le \epsilon_0$. Otherwise, there would exist a
+$|N_r(P, Q(c, s))/s^2 - 1/48| \Le \eta$. Otherwise, there would exist a
 sequence of packings and squares of sides $s_k \Ge k$ with covered fractions at
-least $D - 1/k$ whose normalized center counts stay more than $\epsilon_0$ away
+least $D - 1/k$ whose normalized center counts stay more than $\eta$ away
 from $1/48$; since \eqref{eq:window-defect} bounds their covered fractions
 above by $D + 24/s_k$, their covered fractions would tend to $D$, contradicting
 the square case already proved.
@@ -383,7 +388,7 @@ $B(c_m, R_m)$ and every tile has covered fraction at most $D + 24/s_m$ by
 converges to $D$. Consequently, the fraction of tiles in $\mathcal{Q}_m$ whose
 covered fraction falls below $D - \delta_0$ tends to $0$. On all remaining
 tiles, once $s_m \Ge s_0$, the center count per unit area differs from $1/48$
-by at most $\epsilon_0$, while even on exceptional tiles the disjoint open unit
+by at most $\eta$, while even on exceptional tiles the disjoint open unit
 disks bound the count per unit area by $(s_m + 2)^2 / (\pi s_m^2) = O(1)$.
 
 Summing tile counts over $\mathcal{Q}_m$ overcounts centers lying on shared
@@ -396,9 +401,9 @@ $B(c_m, R_m + \sqrt{2} s_m + 1) \setminus B(c_m, R_m - 1)$, whose area is
 $O(R_m s_m) = o(R_m^2)$. Dividing by $\pi R_m^2$ therefore gives
 \begin{equation*}
  \limsup_{m \to \infty} \biggl|\frac{N_r(P_m, B(c_m, R_m))}{\pi R_m^2}
-   - \frac{1}{48}\biggr| \Le \epsilon_0.
+   - \frac{1}{48}\biggr| \Le \eta.
 \end{equation*}
-Letting $\epsilon_0 \to 0$ proves the theorem for round windows. Each infinite
+Letting $\eta \to 0$ proves the theorem for round windows. Each infinite
 subsequence of a fixed shape converges to $1/48$, so the theorem holds for
 arbitrary sequences combining both shapes.
 \end{proof}

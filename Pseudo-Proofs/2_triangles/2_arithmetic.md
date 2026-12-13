@@ -49,7 +49,7 @@ $$
 \arctan t = \frac{\pi}{4} - \arctan\frac{1 - t}{1 + t}.
 $$
 
-The first identity certifies bounds on $\pi$, while the second extends arctangent enclosures to $t \in (1/2, 1]$ and builds a certified table at the knots $t_j = j / 1024$ ($0 \le j \le 1024$). For general $x \in [0, 1]$, put $t = \lfloor 1024 x \rfloor / 1024$ and $z = (x - t) / (1 + x t) \in [0, 1 / 1024]$. Then $z^5 / 5 < 2^{-36}$ and the tangent addition formula yields
+The first identity certifies bounds on $\pi$, while the second extends arctangent enclosures to $t \in (1/2, 1]$ and builds a certified table at the knots $j / 1024$ ($0 \le j \le 1024$). For general $x \in [0, 1]$, put $t = \lfloor 1024 x \rfloor / 1024$ and $z = (x - t) / (1 + x t) \in [0, 1 / 1024]$. Then $z^5 / 5 < 2^{-36}$ and the tangent addition formula yields
 
 $$
 \arctan x = \arctan t + \arctan z, \qquad

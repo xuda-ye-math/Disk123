@@ -25,11 +25,11 @@ define the \emph{excess} of $T$ by
 For an arbitrary triangle, an individual disk sector need not lie entirely
 inside $T$, yet summing this identity over all faces in a period of the
 triangulation of Section~\ref{sec:diagram} collects a full $2\pi$ angle around
-every center by Lemma~\ref{lem:mesh}. Combined with Proposition~\ref{prop:area}, this yields
+every center by Lemma~\ref{lem:mesh}. Combined with Proposition~\ref{prop:area}
+(summing over all centers per period), this yields
 \begin{equation}\label{eq:sum-excess}
- \sum_T E(T) = DL^2 - \pi S, \qquad S = \sum_v r_v^2,
+ \sum_T E(T) = DL^2 - \pi S, \qquad S = \sum_v r_v^2.
 \end{equation}
-where the sum on the right ranges over all centers per period.
 
 A triangle is called \emph{tight} when all three gaps vanish; we attach a
 subscript or superscript $0$ to tight quantities. Heron's formula and the law
@@ -96,12 +96,12 @@ For each unordered endpoint pair $ij$ and opposite radius $k$, we introduce
 nonnegative piecewise linear functions $f_{ij;k}$ and $\eta_{ij}$ on $[0, 2]$,
 where $\eta_{ij}$ depends only on the endpoint pair $ij$ and therefore agrees
 on the two faces meeting along an edge of type $ij$. Their values at the $41$ knots $h = m/20$ ($0 \Le m \Le 40$) are tabulated as
-scaled integers $10^5 f_{ij;k}$ and $10^5 \eta_{ij}$ in the first two tables of
-the numerical supplement. The six endpoint pairs are ordered as
+scaled integers $10^5 f_{ij;k}$ and $10^5 \eta_{ij}$ in
+Tables~\ref{tab:profiles-1} and~\ref{tab:profiles-2} of
+Appendix~\ref{app:tables}. The six endpoint pairs are ordered as
 $11, 12, 13, 22, 23, 33$, with linear interpolation between consecutive knots.
 Every $f_{ij;k}$ vanishes at $h = 0$, and every $\eta_{ij}$ vanishes
-identically on $[0, 3/5]$. Figure~\ref{fig:profiles} displays two
-representative sets of these profiles.
+identically on $[0, 3/5]$. Figure~\ref{fig:profiles} displays two representative profile sets.
 
 \input{figures/profiles}
 
@@ -186,11 +186,13 @@ Hence the expression decreases when we replace $X$ and $Y$ by their minimum
 values $(i + j)^2$ and $(j + k)^2$. The resulting function is concave in $Z$
 and affine in $D$; evaluating it at the endpoints
 $Z \in \{(i + k)^2, (i + k + 3/5)^2\}$ and $D \in \{9/10, 1\}$ over all $27$
-ordered triples produces $108$ rational numbers whose minimum is
-$47151/6250 > 0$.
+ordered triples yields $108$ rationals with minimum \mbox{$47151/6250 > 0$}.
 
 For \eqref{eq:pure} along the $x$-axis, set $Y = (j + k)^2$, $Z = (k + i)^2$,
-and $X = (i + j)^2 + t$, where $0 \Le t \Le (6 + 3/5)^2 - 6^2 < 8$.
+and $X = (i + j)^2 + t$, where
+\begin{equation*}
+ 0 \Le t \Le \bigl(6 + \tfrac{3}{5}\bigr)^2 - 6^2 < 8.
+\end{equation*}
 Substituting $16A^2 = 4YZ - (Y + Z - X)^2$, twice the numerator of
 \eqref{eq:pure} is a quartic
 \begin{equation*}
@@ -249,19 +251,18 @@ $f_{ki;j}(h_{ki})$. Summing the three increments yields the claim.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:face}]
-By Lemma~\ref{lem:short}, it remains to verify \eqref{eq:face} when at least
-one gap exceeds $3/5$. On side $ij$, write $g_{ij} = i + j + 2$ and set
+By Lemma~\ref{lem:short}, assume some gap exceeds $3/5$. On side $ij$, set
 \begin{equation*}
  \tau_{ij} = x\bigl(Y + Z - X + w_i + w_j - 2w_k
-   - (i - j) g_{ij} (Z - Y)/X\bigr), \qquad
- \upsilon_{ij} = \frac{(g_{ij}^2 - X)(X - (i - j)^2)}{4X}.
+   - (i - j)(i + j + 2)(Z - Y)/X\bigr), \qquad
+ v_{ij} = \frac{\bigl((i + j + 2)^2 - X\bigr)\bigl(X - (i - j)^2\bigr)}{4X}.
 \end{equation*}
-Since $w_i - w_j = (i - j)g_{ij}$, the support conditions \eqref{eq:support}
-and \eqref{eq:radius} rewrite as
+Since $w_i - w_j = (i - j)(i + j + 2)$, the support conditions
+\eqref{eq:support} and \eqref{eq:radius} rewrite as
 \begin{equation}\label{eq:filter}
  8A H_{ij} = \tau_{ij}, \qquad
- H_{ij}^2 \Le \upsilon_{ij}, \qquad
- \tau_{ij}^2 \Le 64 A^2 \upsilon_{ij},
+ H_{ij}^2 \Le v_{ij}, \qquad
+ \tau_{ij}^2 \Le 64 A^2 v_{ij},
 \end{equation}
 where the third relation avoids division by $A$ and stays valid even when the
 area enclosure contains zero.
@@ -279,23 +280,22 @@ intervals strictly violate that ordering. Any box lying wholly in $[0, 3/5]^3$
 is accepted immediately by Lemma~\ref{lem:short}.
 
 On each remaining box, we enclose $A^2$ via Heron's product (restricted to
-$[0, \infty)$) and compute enclosures for $\tau_{ij}$ and $\upsilon_{ij}$ on
-every side. If the lower endpoint of $\tau_{ij}^2 - 64 A^2 \upsilon_{ij}$ is
+$[0, \infty)$) and compute enclosures for $\tau_{ij}$ and $v_{ij}$ on
+every side. If the lower endpoint of $\tau_{ij}^2 - 64 A^2 v_{ij}$ is
 strictly positive on any side, the box contains no supported triangle by
 \eqref{eq:filter} and is discarded. Otherwise we enclose $H_{ij}$ inside
-$[-\sqrt{\sup \upsilon_{ij}}, \sqrt{\sup \upsilon_{ij}}]$, intersecting with
+$[-\sqrt{\sup v_{ij}}, \sqrt{\sup v_{ij}}]$, intersecting with
 the enclosure of $\tau_{ij} / (8A)$ whenever $\inf A > 0$ (discarding the box
 if the intersection is empty). We then enclose $\Phi(T)$ using the interval
 hull of the linear interpolants on each knot segment intersecting the box. If $\inf A = 0$, the box is not accepted and passes directly to bisection; when
 $\inf A > 0$, we enclose the angles with nonzero coefficients in the sector
-identity below via the argument formula of Appendix~\ref{app:arithmetic}. To
-tighten the sector sum, we rewrite
+identity below via the argument formula of Appendix~\ref{app:arithmetic}. Since
+$i \Le j \Le k$, we tighten the sector sum by rewriting
 \begin{equation*}
  i^2\theta_i + j^2\theta_j + k^2\theta_k
- = r_{\min}^2 \pi + (i^2 - r_{\min}^2)\theta_i
-   + (j^2 - r_{\min}^2)\theta_j + (k^2 - r_{\min}^2)\theta_k,
+ = i^2 \pi + (j^2 - i^2)\theta_j + (k^2 - i^2)\theta_k.
 \end{equation*}
-where $r_{\min} = \min(i, j, k)$. A box is accepted if the certified lower endpoint for $E(T)$ is at least the
+A box is accepted if the certified lower endpoint for $E(T)$ is at least the
 upper endpoint for $E_0(T) + \Phi(T)$; otherwise it is bisected along a longest
 interval (breaking ties by first coordinate). In the standalone verifier
 reporting Table~\ref{tab:boxes}, every box accepted by this general interval
@@ -534,8 +534,8 @@ to $z_0$ and $x$ becomes $x' \in [x_0, x]$. By \eqref{eq:angle-derivative}, the
 function $s \mapsto \theta(s, y, z_0)$ on $[x_0, x']$ attains its maximum at
 $x_0$ unless $x_0^2 + y^2 < z_0^2$, which by the proof of
 Lemma~\ref{lem:monotone} occurs only for $(i, j, k) = (3, 1, 3)$. In that case
-$x_0 < \sqrt{z_0^2 - y^2} \Le \sqrt{20}$, and the maximum is attained at
-$s_* = \min\bigl(x', \sqrt{z_0^2 - y^2}\bigr)$. On the rectangle $[x_0, s_*] \times [y_0, y]$, the area of the triangle with
+$x_0 < (z_0^2 - y^2)^{1/2} \Le \sqrt{20}$, and the maximum is attained at
+$s_* = \min\bigl(x', (z_0^2 - y^2)^{1/2}\bigr)$. On the rectangle $[x_0, s_*] \times [y_0, y]$, the area of the triangle with
 sides $(s, t, z_0)$ satisfies
 \begin{equation*}
  A_s = \frac{s(t^2 + z_0^2 - s^2)}{8A} > 0, \qquad

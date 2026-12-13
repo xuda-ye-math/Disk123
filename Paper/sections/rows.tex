@@ -2,14 +2,13 @@
 
 Throughout the paper, a \emph{period} of a packing $P$ is a translation vector
 in $\R^2$ preserving $P$ together with the radii of its disks, and we write
-$[x, y] = x_1 y_2 - x_2 y_1$ for the two-dimensional determinant of vectors
-$x, y \in \R^2$. A packing is \emph{doubly periodic} if its group of periods
-contains two linearly independent vectors; the absolute determinant $|[u, v]|$
-of any such pair is a \emph{period area}.
+$[x, y] = x_1 y_2 - x_2 y_1$ for the determinant of $x, y \in \R^2$. Thus a
+doubly periodic packing has two linearly independent periods $u, v$, whose
+period area is $|[u, v]|$.
 
 To construct the family of optimal packings appearing in
 Theorem~\ref{thm:periodic}, choose an arbitrary two-sided sign sequence
-$\sigma = (\sigma_n)_{n \in \Z}$ with $\sigma_n \in \{-1, 1\}$, and define
+$(\sigma_n)_{n \in \Z}$ with $\sigma_n \in \{-1, 1\}$, and define
 integers $o_n$ recursively by $o_0 = 0$ and $o_{n+1} - o_n = 25 + 7\sigma_n$.
 In fivefold coordinates $(5x, 5y)$, place for each $(m, n) \in \Z^2$ one disk
 of each radius at the positions
@@ -21,17 +20,10 @@ of each radius at the positions
  \end{aligned}
 \end{equation}
 We refer to this configuration, together with all of its translates and
-rotations in $\R^2$, as a \emph{row pattern}. Figure~\ref{fig:rows} illustrates two members of this family: in panel~(a), a
-constant sign sequence recovers the rectangular packing of
-Figure~\ref{fig:cells}(a) rotated so that the alternating rows of large and
-medium disks are horizontal; in panel~(b), an alternating sign sequence yields a rectangular period of width
-$10$ and height $48/5$, doubling the fundamental period area to $96$. Up to translation, flipping a sign $\sigma_n$ shifts the rows above strip $n$
-laterally and relocates the small disks in that strip, preserving the packing
-inequalities and contact counts. In every row pattern, the rhombi of tangent
-radius-$2$ and radius-$3$ disks split into four $123$ triangles or two $233$
-triangles, so each pattern is triangulated.
-
-\input{figures/rows}
+rotations in $\R^2$, as a \emph{row pattern}; Figure~\ref{fig:rows} depicts the
+cases $\sigma_n \equiv 1$ and $\sigma_n = (-1)^n$. In every row pattern, the
+rhombi of tangent radius-$2$ and radius-$3$ disks split into four $123$
+triangles or two $233$ triangles, so each pattern is triangulated.
 
 \begin{proposition}\label{prop:rows}
 Every row pattern is a valid packing whose covered fraction converges to $D$ in
@@ -76,7 +68,7 @@ $\R^2$ by the half-open rectangles
 \end{equation*}
 moving the tiling rigidly with the row pattern. Each tile has area $48$,
 diameter $\sqrt{10^2 + (24/5)^2} < 12$, and contains exactly one center of each
-radius. Every tile intersecting the boundary of a square $Q(c, L)$ or a disk
+radius, with combined disk area $(1 + 4 + 9)\pi = 14\pi$. Every tile intersecting the boundary of a square $Q(c, L)$ or a disk
 $B(c, R)$ is contained in a strip of width $12$ on either side of that boundary,
 whose area is $O(L)$ or $O(R)$ uniformly in $c$. Similarly, replacing each disk
 by a point mass of weight $\pi r^2$ at its center alters the covered area only

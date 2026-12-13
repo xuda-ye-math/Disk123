@@ -32,8 +32,9 @@ $0 \Le l \Le u \Le 2$), we verify
 \begin{equation*}
  \mathrm{cs}_7(l) \Ge r \Ge \mathrm{cs}_6(u).
 \end{equation*}
-In the small rational checks, every certified angle bracket on the
-$10^{-6}$-radian grid has width at most $2 \cdot 10^{-6}$ radians, and we use
+In the short-gap knot checks of Lemma~\ref{lem:short}, every certified angle
+bracket on the $10^{-6}$-radian grid has width at most $2 \cdot 10^{-6}$
+radians, and we use
 the enclosure $3.141592 < \pi < 3.141593$, certified in rational arithmetic via
 Machin's identity $\pi = 16\arctan(1/5) - 4\arctan(1/239)$.
 
@@ -44,8 +45,9 @@ derivative with respect to $q$ has the sign of $p$, so the extremes over any
 axis-aligned rectangle are attained at two corners. Reflection and
 complementation reduce every corner evaluation to $\arctan t$ for
 $t \in [0, 1]$; the same routine encloses $\arccos t$ via
-$p = t$ and $q = \sqrt{1 - t^2}$, handling $t = \pm 1$ directly.
+$p = t$ and $q = (1 - t^2)^{1/2}$, handling $t = \pm 1$ directly.
 
+\Needspace{20\baselineskip}
 For rational $t = a/b$ with integers $a, b$ satisfying $0 \Le 2a \Le b \Le 2048$
 and $b > 0$, the first $24$ terms of the alternating series for $\arctan t$ give
 a lower bound, and adding $t^{49}/49$ gives an upper bound; successive powers
@@ -60,7 +62,7 @@ $128$-bit integers. We use the tangent identities
 \end{equation*}
 The first identity certifies the bounds on $\pi$, while the second extends
 arctangent enclosures to $(1/2, 1]$ and builds a certified table at knots
-$t_j = j / 1024$ ($0 \Le j \Le 1024$). For general $x \in [0, 1]$, setting
+$j / 1024$ ($0 \Le j \Le 1024$). For general $x \in [0, 1]$, setting
 $t = \lfloor 1024 x \rfloor / 1024$ and $z = (x - t) / (1 + xt) \in [0, 1/1024]$
 gives
 \begin{equation*}

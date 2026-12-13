@@ -25,15 +25,7 @@ and $V_i(j, k) = V_i^*(j, k)$ for all remaining pairs.
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}crrrrrr@{}}
-\toprule
-$i$ & 11 & 12 & 13 & 22 & 23 & 33\\
-\midrule
-1 & 538 & $-1232$ & $-1852$ & $-1530$ & $-4971$ & $-8942$\\
-2 & 2589 & 949 & 4256 & 2166 & 298 & $-5222$\\
-3 & $-653$ & 715 & 475 & 5114 & 2611 & 4627\\
-\bottomrule
-\end{tabular}
+\input{tables/shares}
 \caption{Rational parts $10^5 V_i^*(j, k)$ of the corner shares by central
 radius $i$ and unordered pair $jk$.}
 \label{tab:shares}
@@ -45,12 +37,12 @@ the same letters for vertices and their radii, keeping distinct vertices
 separate even when their radii agree. Let $k$ and $l$ be the two radii opposite
 $e$, and let $a, b, c, d$ be the radii opposite the four bounding sides
 $ik, il, jk, jl$, respectively, as illustrated in Figure~\ref{fig:edge}. We credit a rational transfer $W(i, j, k, l, a, b, c, d)$
-to endpoint $i$ and $-W(i, j, k, l, a, b, c, d)$ to endpoint $j$. The numerical
-supplement tabulates $10^5 W$ as six skew-symmetric matrices (one per unordered
-pair $kl$), with row index $iab$ and column index $jcd$, from which all $3^8$
-entries are recovered via the symmetries below.
+to endpoint $i$ and $-W(i, j, k, l, a, b, c, d)$ to endpoint $j$.
+Appendix~\ref{app:tables} tabulates $10^5 W$ as six skew-symmetric matrices
+(one per unordered pair $kl$), with row index $iab$ and column index $jcd$,
+from which all $3^8$ entries are recovered via the symmetries below.
 
-\Needspace{13\baselineskip}
+\Needspace{9\baselineskip}
 \begin{lemma}\label{lem:shares}
 For every triangle $T$ of radii $i, j, k$,
 \begin{equation}\label{eq:shares}
@@ -70,9 +62,7 @@ they sum to $-5222 + 2 \cdot 2611 = 0$, leaving $-2\chi = E_0(233)$. On each of
 the eight exceptional types, all three shares are rational; comparing their sum
 against the certified lower bound for $E_0(ijk)$ computed at $m = 0$ in
 Lemma~\ref{lem:short} yields a minimum margin of
-\begin{equation*}
- \frac{73719311}{600000000000} > \frac{1}{10000} = \varepsilon.
-\end{equation*}
+$73719311/600000000000 > 1/10000 = \varepsilon$.
 Both symmetries in \eqref{eq:transfer} are verified directly over all
 $3^8 = 6{,}561$ tuples.
 \end{proof}
@@ -81,7 +71,7 @@ $3^8 = 6{,}561$ tuples.
 
 Around any vertex $v$ of radius $i$ and degree $\ell \Ge 3$ in the
 triangulation, record two cyclic words $w = (w_0, \ldots, w_{\ell-1})$ and
-$u = (u_0, \ldots, u_{\ell-1})$ with indices taken modulo $\ell$, where $w_z$ is
+$u = (u_0, \ldots, u_{\ell-1})$ with indices modulo $\ell$, where $w_z$ is
 the radius of the $z$th neighbor in cyclic order and $u_z$ is the radius across
 the outer edge joining neighbors $z$ and $z + 1$. We call $(i, w, u)$ a \emph{fan}, and consider abstract fans with arbitrary
 cyclic words over $\{1, 2, 3\}$; an abstract fan is \emph{admissible} if
@@ -106,7 +96,7 @@ of the fan at $v$ by
 By the first identity in \eqref{eq:transfer}, reversing the cyclic orientation
 of the fan preserves both $\Psi_v$ and $\Delta_v$. By the second identity, the
 two opposite transfers along every edge cancel when summed over all vertices in
-a period, so summing \eqref{eq:shares} yields
+a period, so summing \eqref{eq:shares} of Lemma~\ref{lem:shares} yields
 \begin{equation}\label{eq:balances}
  \sum_T E_0(T) \Ge \varepsilon M + \sum_v \Psi_v.
 \end{equation}
@@ -184,15 +174,17 @@ Dividing that inequality by $|\Delta_v|$ shows that the nonnegative ratios
 $g_{v,e}(h_e)/|\Delta_v|$ sum to at least $1$. Truncating each ratio at $1$
 preserves the sum being at least $1$, since either no term is truncated or a
 single truncated term already contributes $1$. Multiplying by $L_v$ gives
-$\sum_e \psi_{v,e}(h_e) \Ge L_v \Ge -\Psi_v$, which establishes the second
-bound.
+\begin{equation*}
+ \sum_e \psi_{v,e}(h_e) \Ge L_v \Ge -\Psi_v,
+\end{equation*}
+establishing the second bound.
 \end{proof}
 
 \subsection{Zero-defect balances, tail bounds, and outer-word minimization}
 
 Controlling the vertex payments in \eqref{eq:payment} requires showing that
 every fan with $\Delta_v = 0$ already satisfies $\Psi_v \Ge 0$, and then
-obtaining tight upper bounds on $L_v$ and $L_v/|\Delta_v|$ over all admissible
+tightly bounding $L_v$ and $L_v/|\Delta_v|$ over all admissible
 fans with $\Delta_v \ne 0$ and $\Psi_v < 0$.
 
 Fix a central radius $i \in \{1, 2, 3\}$. Consider the directed graph on the
@@ -243,7 +235,7 @@ $\theta_i^0(j, k)$ by central radius $i$ and unordered neighbor pair $jk$.}
 \end{table}
 
 Using $3.141592 < \pi < 3.141593$, the condition $|\Delta_v| \Le 10^{-7}$
-forces $m = (m_{jk})$ to obey
+forces the multiplicities $(m_{jk})$ to obey
 \begin{equation*}
  \sum_{jk} b_{i,jk} m_{jk} \Le 6283186.1, \qquad
  \sum_{jk} (b_{i,jk} + 1) m_{jk} \Ge 6283183.9.
@@ -521,22 +513,23 @@ giving the second:
 To verify the shared-edge bound uniformly across all $h \in (0, 2)$, we divide
 by $h$ and work on closed subintervals $[a_*, b_*] \subset [0, 2]$ contained
 within a single linear-interpolation segment of $F_e$, evaluating all
-normalized bounds over $h \in [a_*, b_*] \cap (0, 2)$. On such a subinterval, $F_e(h)/h$ has the form $p_0 + q_0 / h$, so its infimum
+normalized bounds over $h \in [a_*, b_*] \cap (0, 2)$. On such a subinterval,
+$F_e$ is affine, so $F_e(h)/h$ is monotone and its infimum
 over $[a_*, b_*] \cap (0, 2)$ equals the smaller endpoint value of its
-continuous extension on $[a_*, b_*]$, or the value at $b_*$ alone when
-$a_* = 0$ since $F_e(0) = 0$. For a recorded upper pair $(l_*, r_*)$ from \eqref{eq:pair} and
+continuous extension on $[a_*, b_*]$ (or the value at $b_*$ alone when
+$a_* = 0$, since $F_e(0) = 0$). For a recorded upper pair $(l_*, r_*)$ from \eqref{eq:pair} and
 an upper bound $G$ on $g_{v,e}(h)/h$ over $[a_*, b_*] \cap (0, 2)$, equation
 \eqref{eq:payment} implies
 \begin{equation}\label{eq:normalized}
  \frac{\psi_{v,e}(h)}{h} \Le \min\bigl(l_* / a_*,\; r_* G\bigr),
 \end{equation}
-omitting the first entry when $a_* = 0$. To construct $G$, bound $\varrho(h)/h$ for each summand $\varrho$ of $g_{v,e}$
+omitting the first entry when $a_* = 0$. To construct $G$, bound $\rho(h)/h$ for each summand $\rho$ of $g_{v,e}$
 from above by two methods and take the smaller result: when $a_* > 0$, monotonicity (Lemma~\ref{lem:monotone}) gives
-$\varrho(h)/h \Le \varrho(b_*)/a_*$; additionally, because each $\varrho$ is
+$\rho(h)/h \Le \rho(b_*)/a_*$; additionally, because each $\rho$ is
 continuous and piecewise smooth on $[0, 2)$, if $m_* \Ge 0$ bounds its right
 derivative from above on $[a_*, b_*] \cap (0, 2)$, then integration gives
 \begin{equation*}
- \frac{\varrho(h)}{h} \Le \frac{\varrho(a_*) + (h - a_*) m_*}{h},
+ \frac{\rho(h)}{h} \Le \frac{\rho(a_*) + (h - a_*) m_*}{h},
 \end{equation*}
 whose supremum over $[a_*, b_*] \cap (0, 2)$ equals the larger endpoint value
 of its continuous extension on $[a_*, b_*]$ (reducing to $m_*$ when $a_* = 0$).
@@ -550,7 +543,7 @@ $z = i + k$ are
 \end{equation*}
 respectively, while all remaining branches are constant. Taking the positive
 part of an interval upper endpoint yields a valid slope bound $m_*$ whenever
-the area enclosure stays strictly positive; otherwise we use $\varrho(b_*)/a_*$
+the area enclosure stays strictly positive; otherwise we use $\rho(b_*)/a_*$
 alone, since $a_* > 0$ wherever $A$ can vanish.
 
 \begin{proposition}\label{prop:edge}
@@ -599,8 +592,6 @@ halves are tested recursively.
 
 Grouping lists by $(i, j, k, l)$, the verification visits $5{,}228$
 subintervals and performs $264{,}848$ list-interval comparisons (of which
-$15{,}870$ invoke the shared-label coupling), terminating at maximum bisection depth~$5$. The smallest certified margin between the lower bound on $F_e(h)/h$ and the
-upper payment sum is \mbox{$1{,}015{,}620 \times 10^{-10}$}, strictly exceeding
-$\varepsilon = 10^{-4}$.
+$15{,}870$ invoke the shared-label coupling), terminating at maximum bisection depth~$5$. Among the $263{,}644$ accepted comparisons, the minimum certified margin between the lower bound on $F_e(h)/h$ and the payment sum is \mbox{$1{,}015{,}620 \times 10^{-10}$}, above $\varepsilon = 10^{-4}$.
 Multiplying by $h$ proves \eqref{eq:edge}.
 \end{proof}
