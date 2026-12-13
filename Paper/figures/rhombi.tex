@@ -1,0 +1,33 @@
+\begin{figure}[htbp]
+\centering
+\newcommand{\rhombuspanel}[4]{%
+\begin{tikzpicture}[scale=.473,color=ink,font=\small,line join=round]
+  \begin{scope}
+    \clip (-5.35,-5.45) rectangle (5.35,5.45);
+    \foreach \side in {-1,1}{
+      \draw[fill=#1,line width=.4pt] (0,{4*\side}) circle[radius=#2cm];
+      \draw[fill=#3,line width=.4pt] ({3*\side},0) circle[radius=#4cm];
+    }
+    \ifnum#2=3
+      \draw[fill=smallfill,line width=.4pt] (0,0) circle[radius=1cm];
+      \draw[semithick] (0,-4) -- (0,4);
+    \fi
+    \draw[semithick] (-3,0) -- (3,0);
+    \draw[very thick] (0,-4) -- (3,0) -- (0,4) -- (-3,0) -- cycle;
+    \foreach \side in {-1,1}{
+      \node[circle,fill=white,draw=ink,inner sep=1.7pt] at (0,{4*\side}) {$#2$};
+      \node[circle,fill=white,draw=ink,inner sep=1.7pt] at ({3*\side},0) {$#4$};
+    }
+    \ifnum#2=3
+      \node[circle,fill=white,draw=ink,inner sep=1.7pt] at (0,0) {$1$};
+    \fi
+  \end{scope}
+  \draw[ink!55,line width=.35pt] (-5.35,-5.45) rectangle (5.35,5.45);
+\end{tikzpicture}}
+\rhombuspanel{largefill}{3}{mediumfill}{2}\hspace{1.35cm}%
+\rhombuspanel{mediumfill}{2}{largefill}{3}
+\caption{Contact triangles in the two rhombi. Numbers indicate radii.
+The horizontal diagonal has length six and the vertical diagonal has
+length eight.}
+\label{fig:rhombi}
+\end{figure}

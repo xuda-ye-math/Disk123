@@ -1,0 +1,280 @@
+\section{Introduction}\label{sec:intro}
+
+A $6 \times 8$ rectangle produces a periodic packing of the Euclidean plane by
+disks of radii $1$, $2$, and $3$: place the disks of radius $3$ at the four
+corners, a disk of radius $2$ at the center, and disks of radius $1$ at the
+midpoints of the two long sides, then repeat the rectangle by translation
+(Figure~\ref{fig:cells}(a)). The minimum center-to-center distances between
+unlike sizes are $3$, $4$, and $5$, while equal-sized centers lie at distance
+at least $6$, so the interiors of the disks are pairwise disjoint. Each
+rectangular period contains the area of exactly one disk of each radius, giving
+covered fraction
+\begin{equation}\label{eq:value}
+ D = \frac{(1 + 4 + 9)\pi}{6 \cdot 8} = \frac{7\pi}{24}.
+\end{equation}
+This packing appears in \citet[Fig.~20]{connelly}. It is natural to ask
+whether one can achieve a higher density in the plane by altering the contact
+structure, by changing the relative proportions of the three sizes, or by
+abandoning periodicity altogether.
+
+\input{figures/cells}
+
+To formulate the question precisely, define a \emph{packing} $P$ to be a set of
+closed disks in $\R^2$ with pairwise disjoint interiors whose radii belong to
+$\{1, 2, 3\}$; some sizes may be omitted. Write $|W|$ for planar Lebesgue
+measure and $U(P)$ for the union of the disks in $P$. For any bounded
+measurable window $W \subset \R^2$ of positive area, write $N_r(P, W)$ for the
+number of centers of radius $r$ of $P$ lying in $W$, and define the covered
+fraction by
+\begin{equation*}
+ \delta_P(W) = \frac{|W \cap U(P)|}{|W|}.
+\end{equation*}
+We measure density through two families of growing windows: axis-aligned
+squares $Q(c, L) = c + [0, L]^2$ of side length $L > 0$, and closed disks
+$B(c, R)$ of center $c$ and radius $R > 0$. The upper density in either family
+is the upper limit of $\delta_P(W)$ as $L \to \infty$ or $R \to \infty$, where
+the base point $c$ is allowed to depend arbitrarily on the window size.
+
+\begin{theorem}\label{thm:density}
+For either window shape and every choice of window positions $c$ as a function
+of window size, the maximum upper density over all packings with radii in
+$\{1, 2, 3\}$ is $D = 7\pi/24$. The same value is the maximum among ordinary
+limits. Moreover, there exists a single packing using all three radii whose
+closed disks are pairwise disjoint and whose covered fraction converges to $D$
+in every such family of moving square or round windows.
+\end{theorem}
+
+The final assertion shows that forbidding boundary tangencies does not lower
+the supremum, although contacts are unavoidable in any doubly periodic
+maximizer. In the rectangular example, each period contains equal numbers of
+disks of the three radii. Our second theorem shows that approaching the
+maximum density forces these asymptotic proportions.
+
+\begin{theorem}\label{thm:frequencies}
+Let $W_m$ be squares or closed disks with $|W_m| \to \infty$, and let $P_m$ be
+packings with $\delta_{P_m}(W_m) \to D$. Then for each radius $r \in \{1, 2, 3\}$,
+\begin{equation*}
+ \lim_{m \to \infty} \frac{N_r(P_m, W_m)}{|W_m|} = \frac{1}{48}.
+\end{equation*}
+\end{theorem}
+
+When a fixed packing has upper density $D$, Theorem~\ref{thm:frequencies}
+controls the frequencies along any subsequence of windows realizing that upper
+limit. When the packing is doubly periodic, meaning that it is invariant under
+translations by two linearly independent vectors, the covered fraction
+converges to a common limit in every family of growing windows. The absolute
+determinant of a pair of independent translation periods is called a
+\emph{period area}. In the doubly periodic setting, the maximizers admit a complete description by
+sequences of shifts between parallel rows. As formalized in
+Section~\ref{sec:rows}, the \emph{row patterns} are built from parallel rows of
+alternating disks of radii $3$ and $2$ separated vertically by $24/5$: between
+rows $n$ and $n + 1$, a sign $\sigma_n \in \{-1, 1\}$ shifts each radius-$3$
+center laterally by $7\sigma_n/5$ relative to the radius-$2$ center below it,
+and one disk of radius $1$ fills each resulting gap.
+
+\begin{theorem}\label{thm:periodic}
+A doubly periodic packing attains upper density $7\pi/24$ if and only if, up to
+translation and rotation, it is a row pattern whose sign sequence
+$(\sigma_n)_{n \in \Z}$ is periodic. If $p$ is the least positive period of
+$(\sigma_n)$, then the period areas of the packing are precisely the positive
+integer multiples of $48p$, and every positive integer $p$ occurs. In
+particular, no doubly periodic packing of pairwise disjoint closed disks
+attains $7\pi/24$.
+\end{theorem}
+
+\subsection{Related density problems}
+
+A disk packing is called \emph{triangulated}, or \emph{compact}, if the
+segments joining centers of tangent disks triangulate the plane. For a single
+radius, Thue's theorem establishes the maximum density $\pi/\sqrt{12}$,
+attained by the triangular lattice \citep{thue,fejes}. For two radii,
+\citet{kennedy} showed that exactly nine radius ratios admit a triangulated
+packing using both sizes. Following earlier proofs for six of these ratios by \citet{heppes} and for a
+seventh by \citet{kennedy2004},
+\citet{bf} gave a unified proof for all nine cases showing that a triangulated
+packing maximizes the density among all packings. Imposing fixed relative frequencies yields a distinct optimization problem; for
+instance, at radius ratio $\sqrt{2} - 1$, \citet[Theorem~1]{prescribed}
+determined the maximum density for every prescribed proportion using expanding
+origin-centered squares. Starting from any saturated triangulated packing on a torus,
+\citet[Conjecture~12.1]{connelly} conjectured that no packing on a torus with
+the same radii whose disk counts are a common positive integer multiple of
+those in the triangulated packing achieves a strictly higher density.
+Because Theorem~\ref{thm:density} imposes no count constraints at all, it
+confirms this comparison for the $6 \times 8$ rectangular packing.
+
+For three radii normalized to $1 > r > s$, \citet{fhs} classified all $164$
+pairs $(r, s)$ admitting a triangulated packing that uses all three sizes. The radii $\{1, 2, 3\}$ correspond to $(r, s) = (2/3, 1/3)$, listed as case~82
+of type~$L$ in Appendix~A of their preprint. Appendix~B describes type~$L$ as
+laminated (with a single periodic direction, up to finitely many exceptions);
+for case~82 this periodicity description requires qualification, since
+Theorem~\ref{thm:periodic} yields doubly periodic realizations of arbitrarily
+large fundamental period area.
+Around a small disk the cyclic neighbor radii alternate as $1, r, 1, r$,
+forcing four right angles; around a medium disk the cyclic list is
+$1, 1, s, 1, 1, s$ in the rectangular packing of Figure~\ref{fig:cells}(a),
+and $1, 1, 1, s, 1, s$ in the laminated variant listed in \citet{fhs}, with
+the same angle multiplicities in both cases. If
+$\beta$ denotes the angle at the medium center in a right triangle of radii
+$(1, r, s)$, then the six angles around a medium center consist of four copies
+of $\beta$ and two angles between adjacent large neighbors, yielding
+\begin{equation*}
+ 2\beta + 2\arcsin\frac{1}{1 + r} = \pi, \qquad \cos\beta = \frac{r + s}{1 + r}.
+\end{equation*}
+Hence $r + s = 1$, and the right-angle identity
+$(1 + s)^2 + (r + s)^2 = (1 + r)^2$, equivalently $(1 + s)(r + s) = 2r$, gives
+$r = 2/3$ and $s = 1/3$. For a similar ternary pattern observed in colloidal assemblies of nanodisks and
+nanorods, see \citet{paik} and \citet[Fig.~9]{survey}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Pairs & Outcome reported for allowed radii $\{1, r, s\}$ \\
+\midrule
+16 & A triangulated packing with all three sizes attains the maximum.\\
+16 & A triangulated packing with two sizes attains the maximum.\\
+45 & A packing strictly exceeds the density of every triangulated packing.\\
+87 & The comparison was left undecided by the method.\\
+\bottomrule
+\end{tabular}
+\caption{Classification of the $164$ normalized radius pairs $(r, s)$ from
+\citet{fp} by the outcome of the density comparison for triangulated packings.}
+\label{tab:families}
+\end{table}
+
+Of the remaining $87$ pairs in Table~\ref{tab:families}, $15$ admit no
+saturated triangulated packing using all three sizes, and the density
+comparison remained undecided for the other $72$ saturated cases, including
+case~82. For this same pair,
+\citet[Section~5.2]{socg} reported an empty feasible polyhedron in their
+numerical search for vertex potentials, noting that rational approximation of linear constraints could exclude valid
+solutions.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+Allowed radii & Supremal density or containing interval & Reference \\
+\midrule
+One radius & $\pi/\sqrt{12}$ & Thue's theorem \citep{thue,fejes}\\
+$\{1, 2\}$ or $\{2, 3\}$ & $\pi/\sqrt{12}$ & \citet[Corollary~2]{binary}\\
+$\{1, 3\}$ &
+$\displaystyle \biggl[\frac{30\pi}{\sqrt{3}(1 + 3\sqrt{5})^2},
+                  \frac{45000\pi}{45000\pi + 1} D\biggr]$ &
+Construction below and Corollary~\ref{cor:binary}\\
+$\{1, 2, 3\}$ & $7\pi/24$ & Theorem~\ref{thm:density}\\
+\bottomrule
+\end{tabularx}
+\caption{Supremal density or containing interval for subsets of $\{1, 2, 3\}$.
+A single entry in the middle column denotes the exact maximum.}
+\label{tab:subsets}
+\end{table}
+
+For comparison, Table~\ref{tab:subsets} records the density problem obtained by
+forbidding one or two of the three sizes. For the pairs $\{1, 2\}$ and $\{2, 3\}$, the ratios $1/2$ and $2/3$ lie in the
+ranges $[0.4917, 0.5145]$ and $[0.6468, 1)$, respectively, where the binary
+bound cited in Table~\ref{tab:subsets} shows that no packing beats the
+single-size hexagonal bound $\pi/\sqrt{12}$. Note that upper
+bounds proved for periodic packings pass immediately to arbitrary moving
+windows: repeating the disks contained in any square of side $L$ by $L\Z^2$
+loses at most a boundary strip of width $6$, and covering a disk of radius $R$
+by squares of side $\sqrt{R}$ transfers the bound to round windows.
+
+By contrast, for $\{1, 3\}$ a deformation of a triangulated packing reaches
+within $5 \times 10^{-4}$ of $D$. Following \citet[Fig.~4]{binary}, place
+disks of radius $3$ on a triangular lattice of spacing $a = 1 + 3\sqrt{5}$, and
+inside each elementary equilateral triangle place three unit disks whose
+centers form a concentric inverted equilateral triangle of side $2$, with one
+vertex pointing toward each side midpoint (Figure~\ref{fig:cells}(b)). The
+distance $t$ from each unit center to the nearest side satisfies
+\begin{equation*}
+ t = \frac{a - 4}{2\sqrt{3}} > 1, \qquad \frac{a^2}{4} + t^2 = 16,
+\end{equation*}
+so each unit disk stays inside the triangle and touches the two large disks on
+that side. Its distance to the opposite large center is $\sqrt{3}a/2 - t > 4$, each pair
+of large centers is separated by at least $a > 6$, and each large disk lies
+inside the union of its six incident triangles because their altitude exceeds
+$3$. Thus all disks have disjoint interiors. Each
+lattice cell of area $\sqrt{3}a^2/2$ holds one large disk and six unit disks,
+yielding the lower endpoint in Table~\ref{tab:subsets}, which is strictly less
+than the upper endpoint established later in Corollary~\ref{cor:binary}.
+
+\subsection{Overview of the proof}
+
+In the rectangular packing of Figure~\ref{fig:cells}(a), joining centers of
+tangent disks divides each period into four right triangles of side lengths
+$(3, 4, 5)$ (of type $123$) and two isosceles triangles of side lengths
+$(5, 5, 6)$ (of type $233$). We call a triangle \emph{tight} if its three disks
+are pairwise tangent. For any triangle $T$ of disk centers, define its excess
+area $E(T)$ by subtracting the areas of the three disk sectors at its corners
+from $D$ times the area of $T$. On a tight $123$ triangle this excess
+is strictly negative, while on a tight $233$ triangle it is positive and has
+exactly twice the magnitude.
+Consequently, the pointwise inequality $E(T) \Ge 0$ fails on individual faces
+even in an optimal packing; positive surplus from $233$ triangles must be
+redistributed to compensate for the negative excess of $123$ triangles.
+
+Building on the classical triangulation-based area comparison of \citet{ftm},
+the excess and localizing-potential framework of \citet[Section~2]{kennedy2004},
+and the computer-assisted refinements of \citet{bf} and \citet{fp},
+we work with a weighted power diagram tailored to the three radii. Given an
+arbitrary packing and a large square $Q(c, L)$, we discard disks crossing the
+boundary, at a cost of at most $24L$ in covered area, repeat the interior
+disks periodically by $L\Z^2$, and insert orbits of unit disks until the
+periodic packing becomes saturated. On this saturated periodic packing we
+construct the power diagram with weights $(r + 1)^2$, breaking quadruple ties
+by an arbitrarily small periodic perturbation so that the dual is a
+triangulation of the period torus whose triangle areas sum exactly to $L^2$.
+
+Each edge $e$ of the triangulation has a nonnegative gap $h_e$ measuring the
+excess of its length over the sum of its endpoint radii. We compare every triangle $T$ with the tight triangle of the same radii,
+bounding the gain in excess from below by a sum of piecewise linear functions
+of the three edge gaps together with signed-height terms whose sum across any
+shared edge is nonnegative. This bounds the global excess sum below by the sum of tight excesses plus an
+edge-supply sum over all unoriented edges.
+
+To control the tight excesses without losing exact cancellation on $123$ and
+$233$ triangles, we split each tight excess symbolically among its three
+corners and introduce antisymmetric transfers along every edge depending on
+eight surrounding radii. A negative balance at a center can occur only when the
+tight contact angles around that center fail to fill a complete turn $2\pi$.
+Because the actual face angles do sum to $2\pi$, some incident or opposite
+edges must open, and explicit angular variation estimates measure how much of
+the discrepancy each opening can correct.
+
+Assigning each vertex a proportional payment on those edges reduces the global
+inequality to a shared-edge bound: the four vertices whose angles respond to a
+single edge $e$ must have total payment bounded above by the edge supply minus
+$\varepsilon h_e$, where $\varepsilon = 10^{-4}$. Because the four fans sharing
+$e$ overlap on four pairs of neighboring radii, maximizing over the four fans
+independently fails on certain configurations, whereas enforcing these shared
+labels closes every edge uniformly across all $h \in [0, 2)$.
+
+Summing the local bounds over the period torus yields the quantitative
+stability inequality $DL^2 - \pi S \Ge \varepsilon(M + \Gamma)$, where $S$ is
+the sum of squared radii per period, $M$ counts faces outside $\{123, 233\}$,
+and $\Gamma$ is the total edge gap. Combined with a bounded contact-removing
+displacement for strict packings, this gives Theorem~\ref{thm:density}; it
+yields Corollary~\ref{cor:binary} directly, and together with local incidence
+counts it yields Theorem~\ref{thm:frequencies}. A reverse upper bound on $DL^2 - \pi S$ further gives a two-sided equality
+criterion along large square windows.
+
+\Needspace{4\baselineskip}
+For doubly periodic maximizers, averaging the local defect over lattice
+translates yields a defect-free copy of every disk, recovering all contacts and
+rhombi of tangent radius-$2$ and radius-$3$ disks for Theorem~\ref{thm:periodic}.
+
+\Needspace{6\baselineskip}
+Sections~\ref{sec:rows} and~\ref{sec:diagram} develop the row constructions and
+the perturbed power-diagram triangulation. Sections~\ref{sec:triangles}
+and~\ref{sec:fans} establish the local triangle, angular, and shared-edge
+bounds. Section~\ref{sec:density} proves Theorems~\ref{thm:density}
+and~\ref{thm:frequencies} and Corollary~\ref{cor:binary}, while
+Section~\ref{sec:periods} proves Theorem~\ref{thm:periodic}.
+Section~\ref{sec:verification} describes the coefficient search, standalone
+certificate check, and Lean~4 formalization, and Appendix~\ref{app:arithmetic}
+records the certified interval arithmetic and integer overflow bounds.

@@ -1,0 +1,161 @@
+\section{Row patterns and periodic constructions}\label{sec:rows}
+
+Throughout the paper, a \emph{period} of a packing $P$ is a translation vector
+in $\R^2$ preserving $P$ together with the radii of its disks, and we write
+$[x, y] = x_1 y_2 - x_2 y_1$ for the two-dimensional determinant of vectors
+$x, y \in \R^2$. A packing is \emph{doubly periodic} if its group of periods
+contains two linearly independent vectors; the absolute determinant $|[u, v]|$
+of any such pair is a \emph{period area}.
+
+To construct the family of optimal packings appearing in
+Theorem~\ref{thm:periodic}, choose an arbitrary two-sided sign sequence
+$\sigma = (\sigma_n)_{n \in \Z}$ with $\sigma_n \in \{-1, 1\}$, and define
+integers $o_n$ recursively by $o_0 = 0$ and $o_{n+1} - o_n = 25 + 7\sigma_n$.
+In fivefold coordinates $(5x, 5y)$, place for each $(m, n) \in \Z^2$ one disk
+of each radius at the positions
+\begin{equation}\label{eq:rows}
+ \begin{aligned}
+  \text{radius } 3 &: \quad (50m + o_n,\; 24n), \\
+  \text{radius } 2 &: \quad (50m + o_n + 25,\; 24n), \\
+  \text{radius } 1 &: \quad (50m + o_n + 16\sigma_n,\; 24n + 12).
+ \end{aligned}
+\end{equation}
+We refer to this configuration, together with all of its translates and
+rotations in $\R^2$, as a \emph{row pattern}. Figure~\ref{fig:rows} illustrates two members of this family: in panel~(a), a
+constant sign sequence recovers the rectangular packing of
+Figure~\ref{fig:cells}(a) rotated so that the alternating rows of large and
+medium disks are horizontal; in panel~(b), an alternating sign sequence yields a rectangular period of width
+$10$ and height $48/5$, doubling the fundamental period area to $96$. Up to translation, flipping a sign $\sigma_n$ shifts the rows above strip $n$
+laterally and relocates the small disks in that strip, preserving the packing
+inequalities and contact counts. In every row pattern, the rhombi of tangent
+radius-$2$ and radius-$3$ disks split into four $123$ triangles or two $233$
+triangles, so each pattern is triangulated.
+
+\input{figures/rows}
+
+\begin{proposition}\label{prop:rows}
+Every row pattern is a valid packing whose covered fraction converges to $D$ in
+all moving square and round windows. Along every such family of windows, the
+center count per unit area of each radius $r \in \{1, 2, 3\}$ converges to
+$1/48$. Moreover, no additional unit disk can be inserted into a row pattern.
+\end{proposition}
+
+\begin{proof}
+We check pairwise separation in fivefold coordinates, where the permitted radii
+are $5$, $10$, and $15$. Along a single horizontal line $5y = 24n$, centers of
+equal radius are spaced by multiples of $50$, while large and medium centers
+are separated by at least $25 = 15 + 10$. Between two consecutive rows of
+larger disks, the vertical separation is $24$. Since $o_{n+1} - o_n \equiv 25 \pm 7 \pmod{50}$, reducing modulo $50$ gives
+horizontal separations at least $18$ between equal radii and at least $7$
+between distinct radii, yielding Euclidean distances
+\begin{equation*}
+ \sqrt{18^2 + 24^2} = 30 = 15 + 15, \qquad
+ \sqrt{7^2 + 24^2} = 25 = 15 + 10.
+\end{equation*}
+A unit-disk center at $5y = 24n + 12$ lies at vertical distance $12$ from both
+adjacent rows of larger disks. Relative to row $n$, its horizontal offset is $16\sigma_n$, so its distances to
+the nearest large and medium centers are
+\begin{equation*}
+ \sqrt{16^2 + 12^2} = 20 = 15 + 5, \qquad
+ \sqrt{9^2 + 12^2} = 15 = 10 + 5.
+\end{equation*}
+Relative to row $n + 1$, its horizontal offset is
+$16\sigma_n - (25 + 7\sigma_n) = 9\sigma_n - 25$, which is $-16\sigma_n$ modulo
+$50$ from a large center and $9\sigma_n$ from a medium center, yielding the
+same distances $20$ and $15$. Along a single line of small disks, centers
+are spaced by multiples of $50 > 10$. Vertical separation alone suffices
+between distinct lines of small disks (at least $24 > 10$), between a small
+disk and any nonadjacent larger row (at least $36 > 20$), and between larger
+rows separated by two or more steps (at least $48 > 30$).
+
+For the density and frequency limits, return to ordinary coordinates and tile
+$\R^2$ by the half-open rectangles
+\begin{equation*}
+ [10m, 10m + 10) \times \bigl[\tfrac{24}{5}n, \tfrac{24}{5}(n + 1)\bigr)
+ \qquad (m, n \in \Z),
+\end{equation*}
+moving the tiling rigidly with the row pattern. Each tile has area $48$,
+diameter $\sqrt{10^2 + (24/5)^2} < 12$, and contains exactly one center of each
+radius. Every tile intersecting the boundary of a square $Q(c, L)$ or a disk
+$B(c, R)$ is contained in a strip of width $12$ on either side of that boundary,
+whose area is $O(L)$ or $O(R)$ uniformly in $c$. Similarly, replacing each disk
+by a point mass of weight $\pi r^2$ at its center alters the covered area only
+for disks whose centers lie within distance $3$ of the window boundary, hence
+within tiles lying at distance at most $15$ from that boundary. Dividing by
+$|Q(c, L)| = L^2$ or $|B(c, R)| = \pi R^2$ and using \eqref{eq:value} yields
+both the limiting covered fraction $D$ and the limiting center density $1/48$
+for every radius.
+
+Finally, suppose for contradiction that a new unit disk can be added to the row
+pattern, and work again in fivefold coordinates. Choose a row of large centers
+vertically nearest to the proposed center (taking the upper row in case of a
+tie), and on that row choose a horizontally nearest large center. In
+coordinates $(x, y)$ relative to this large center, the proposed center must
+satisfy
+\begin{equation*}
+ |x| \Le 25, \qquad -12 \Le y < 12, \qquad
+ x^2 + y^2 \Ge 400, \qquad (25 - |x|)^2 + y^2 \Ge 225,
+\end{equation*}
+where the last two inequalities express separation from the chosen large center
+and from the adjacent medium center at $(\pm 25, 0)$. Since $y^2 \Le 144$, the
+third inequality forces $|x| \Ge \sqrt{256} = 16$, while the fourth forces
+$25 - |x| \Ge \sqrt{81} = 9$, so $|x| = 16$ and $y = -12$. If the strip
+immediately below has shift sign $s$, then by \eqref{eq:rows} the point
+$(-16s, -12)$ is already occupied by a small center. The horizontal offset of
+the opposite point $(16s, -12)$ from the large centers on the row below (at
+$y = -24$) is congruent to $16s - (-25 - 7s) = 25 + 23s \equiv -2s \pmod{50}$;
+choosing the nearest such center gives $2^2 + 12^2 = 148 < 400$,
+contradicting separation.
+\end{proof}
+
+\begin{proposition}\label{prop:periods}
+The period areas of the row pattern \eqref{eq:rows} form the set
+\begin{equation}\label{eq:areas}
+ \bigl\{48p : p \in \Z,\; p > 0,\; \sigma_{n+p} = \sigma_n
+ \text{ for all } n \in \Z\bigr\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Undo the rigid motion and work in fivefold coordinates. Any translation period
+$(a, b)$ must map the set of large centers onto itself. Because the large
+centers lie on the horizontal lines $y = 24n$, we have $b = 24q$ for some
+integer $q$, and invariance along every row is equivalent to the congruences
+\begin{equation*}
+ a \equiv o_{n+q} - o_n \pmod{50} \qquad (n \in \Z).
+\end{equation*}
+In particular $a$ is an integer. Subtracting the congruence at $n$ from the one
+at $n + 1$ yields $7(\sigma_{n+q} - \sigma_n) \equiv 0 \pmod{50}$; since
+$\sigma_{n+q} - \sigma_n \in \{-2, 0, 2\}$, this forces
+$\sigma_{n+q} = \sigma_n$ for all $n \in \Z$. Conversely, whenever
+$\sigma_{n+q} = \sigma_n$ for all $n$, the difference $o_{n+q} - o_n$ is
+independent of $n$, and translating by $(o_q - o_0, 24q)$ preserves all three
+families of centers in \eqref{eq:rows}.
+
+The admissible vertical shifts $q$ therefore form a subgroup of $\Z$. If this
+subgroup is trivial, every period is horizontal and the packing is not doubly
+periodic, so the set of period areas is empty. Otherwise let $p > 0$ be its
+generator. The full period lattice in fivefold coordinates is generated by
+$(50, 0)$ and $(o_p - o_0, 24p)$, whose determinant is $1200p$. Dividing by
+$25$ to return to ordinary coordinates gives the fundamental period area $48p$.
+The absolute determinants of pairs of independent periods are precisely the
+positive integer multiples of $48p$, which coincides with \eqref{eq:areas}.
+\end{proof}
+
+Every positive integer $p$ occurs as the least positive period of a sign
+sequence, giving fundamental period area $48p$: a constant sign sequence has
+$p = 1$, and for any $p > 1$ setting $\sigma_n = -1$ precisely when $p \mid n$
+gives least positive period $p$. Choosing $\sigma_n = -1$ at a single index
+$n = 0$ produces a row pattern with only horizontal periods. To
+connect \eqref{eq:rows} directly with Figure~\ref{fig:cells}(a), observe that
+for $\sigma_n \equiv 1$ the periods $(-18, 24)$ and $(32, 24)$ in fivefold
+coordinates are orthogonal of lengths $30$ and $40$ (that is, $6$ and $8$ in
+ordinary units), their half-sum $(7, 24)$ is a medium center, and $(16, 12)$ is
+a small center.
+
+Double periodicity is essential to Theorem~\ref{thm:periodic}. Deleting a
+single disk from any row pattern reduces $|W \cap U(P)|$ by at most $9\pi$ in
+every window $W$, so the limiting density remains $D$ in all moving square and
+round windows. A unit disk can be inserted at the deleted center, so
+Proposition~\ref{prop:rows} excludes this packing from the row patterns; exact
+contacts therefore fail to classify maximizers without periodicity.

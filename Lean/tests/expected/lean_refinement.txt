@@ -1,0 +1,8 @@
+def Disk123.Power.Frame.NoFour : {V : Type} → Frame V → (V → ℝ) → Prop :=
+fun {V} m w =>
+  ∀ (i j k l : V) (p : Point),
+    i ≠ j → i ≠ k → j ≠ k → l ≠ i → l ≠ j → l ≠ k → m.powerCell w i p → m.Tie w i j p → m.Tie w i k p → ¬m.Tie w i l p
+def Disk123.Power.Frame.Simple : {V : Type} → Frame V → (V → ℝ) → Prop :=
+fun {V} m w => ∀ (i j k l : V), m.Face w i j k → l ≠ i → l ≠ j → l ≠ k → ¬m.Tie w i l (m.tiePoint w i j k)
+'Disk123.Power.Frame.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk123.Power.Frame.regular_exists_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

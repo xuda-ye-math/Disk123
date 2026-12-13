@@ -1,0 +1,98 @@
+\section{Certified rational and interval arithmetic}\label{app:arithmetic}
+
+This appendix records the directed-rounding interval arithmetic, elementary
+function enclosures, and integer overflow bounds supporting the finite checks
+in Sections~\ref{sec:triangles} and~\ref{sec:fans}.
+
+\subsection{Interval operations and elementary enclosures}
+
+Every closed interval $[l, u]$ represents the set of real numbers between its
+endpoints. Addition, subtraction, multiplication, squaring, and division are
+implemented with outward rounding (rounding lower endpoints down and upper
+endpoints up): products take the minimum and maximum of the four endpoint
+products, squares include $0$ whenever $l \Le 0 \Le u$, and division requires a
+strictly positive denominator interval. Whenever a quantity is known
+analytically to be nonnegative, its interval is intersected with $[0, \infty)$.
+
+\Needspace{6\baselineskip}
+Small tabular comparisons use exact rational arithmetic, while the geometric
+box subdivisions use dyadic rationals at scale $2^{-36}$. \begingroup\postdisplaypenalty=10000
+For any nonnegative
+dyadic endpoint $m \cdot 2^{-36}$, if an integer $q \Ge 0$ satisfies
+\begin{equation*}
+ q^2 \Le 2^{36} m < (q + 1)^2,
+\end{equation*}
+then $\sqrt{m \cdot 2^{-36}} \in [q \cdot 2^{-36}, (q + 1) \cdot 2^{-36}]$,
+verified solely by integer squaring.\endgroup
+
+For angles $t \in [0, 2]$, the alternating cosine Taylor bounds
+\eqref{eq:cosine} give $\mathrm{cs}_9(t) + 2^{-36} \Ge \cos t$ since
+$2^{20} / 20! < 2^{-36}$. To bracket an angle in $[0, 2]$ of rational cosine $r$ inside $[l, u]$ (with
+$0 \Le l \Le u \Le 2$), we verify
+\begin{equation*}
+ \mathrm{cs}_7(l) \Ge r \Ge \mathrm{cs}_6(u).
+\end{equation*}
+In the small rational checks, every certified angle bracket on the
+$10^{-6}$-radian grid has width at most $2 \cdot 10^{-6}$ radians, and we use
+the enclosure $3.141592 < \pi < 3.141593$, certified in rational arithmetic via
+Machin's identity $\pi = 16\arctan(1/5) - 4\arctan(1/239)$.
+
+In the geometric subdivisions, the angle opposite side $x$ is enclosed as
+$\arg(y^2 + z^2 - x^2 + 4A\ii)$. For $\arg(p + q\ii)$ on the upper half-plane
+$q > 0$, the partial derivative with respect to $p$ is negative and the partial
+derivative with respect to $q$ has the sign of $p$, so the extremes over any
+axis-aligned rectangle are attained at two corners. Reflection and
+complementation reduce every corner evaluation to $\arctan t$ for
+$t \in [0, 1]$; the same routine encloses $\arccos t$ via
+$p = t$ and $q = \sqrt{1 - t^2}$, handling $t = \pm 1$ directly.
+
+For rational $t = a/b$ with integers $a, b$ satisfying $0 \Le 2a \Le b \Le 2048$
+and $b > 0$, the first $24$ terms of the alternating series for $\arctan t$ give
+a lower bound, and adding $t^{49}/49$ gives an upper bound; successive powers
+are enclosed by multiplying by $a^2$ and dividing by $b^2$ with outward rounding
+at scale $2^{-56}$. Since $t \Le 1/2$, every upper scaled power is at most $2^{55} + 1$, and
+$a \Le 1024$ keeps every intermediate numerator at most
+$(2^{55} + 1)2^{20} < 2^{76}$, so the $24$-term sum fits inside signed
+$128$-bit integers. We use the tangent identities
+\begin{equation*}
+ \frac{\pi}{4} = \arctan\frac{1}{2} + \arctan\frac{1}{3}, \qquad
+ \arctan t = \frac{\pi}{4} - \arctan\frac{1 - t}{1 + t}.
+\end{equation*}
+The first identity certifies the bounds on $\pi$, while the second extends
+arctangent enclosures to $(1/2, 1]$ and builds a certified table at knots
+$t_j = j / 1024$ ($0 \Le j \Le 1024$). For general $x \in [0, 1]$, setting
+$t = \lfloor 1024 x \rfloor / 1024$ and $z = (x - t) / (1 + xt) \in [0, 1/1024]$
+gives
+\begin{equation*}
+ \arctan x = \arctan t + \arctan z, \qquad
+ z - \frac{z^3}{3} \Le \arctan z \Le z - \frac{z^3}{3} + 2^{-36},
+\end{equation*}
+which is applied to each endpoint.
+
+Every subdivision search begins from a closed box (or closed segment) and
+bisects undecided regions into two closed halves. Each leaf must either certify
+infeasibility, lie inside a region already proved, or certify the target
+inequality across the entire leaf. Induction on the resulting finite binary
+tree guarantees complete coverage, including all subdivision boundaries.
+
+\subsection{Integer precision and overflow bounds}
+
+In the standalone C++20 implementation, fixed-point endpoints are stored in
+signed $64$-bit integers and intermediate products before rescaling use signed
+$128$-bit integers. Geometric interval operations enforce an explicit magnitude
+bound of $2^{61}$ on every stored endpoint, ruling out $64$-bit overflow.
+
+For the Bellman--Ford potential check in Lemma~\ref{lem:tail}, at most
+$243 \cdot 2187$ relaxation updates can decrease a vertex potential, and each
+arc weight has unscaled magnitude at most $5$; at integer scale $10^{10}$, every
+vertex potential stays well within signed $64$-bit range. Similarly, in the
+min-plus matrix products of Lemma~\ref{lem:matrices}, every admissible word has
+length at most $25$ (enforced with a conservative upper bound of $30$ steps in
+the verifier) and total unscaled rational cost of magnitude at most $60$. At
+scale $10^{10}$, the sentinel value $2^{58}$ representing $+\infty$ for
+inconsistent boundary prescriptions remains strictly larger than every finite
+path cost after all additions, preventing both overflow and false finiteness.
+In the final shared-edge comparison of Proposition~\ref{prop:edge}, the
+verifier asserts that each individual payment bound lies strictly below
+$2^{58}$, so every sum of four bounds stays strictly below $2^{60}$ in signed
+$64$-bit range.

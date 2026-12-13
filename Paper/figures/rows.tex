@@ -1,0 +1,44 @@
+% Distances are in fifths throughout both panels.
+\begin{figure}[tbp]
+\centering
+\newcommand{\rowview}[4]{%
+\begin{tikzpicture}[scale=.068,color=ink,line width=.36pt,line join=round]
+  \begin{scope}
+    \clip (-57,-19) rectangle (57,67);
+    \begin{scope}[shift={(#2,0)}]
+      \foreach \n/\o/\s in {#1}{
+        \foreach \m in {-3,...,3}{
+          \begin{scope}[shift={({50*\m+(\o)},{24*\n})}]
+            \draw[fill=largefill] (0,0) circle[radius=15cm];
+            \draw[fill=mediumfill] (25,0) circle[radius=10cm];
+            \draw[fill=smallfill] ({16*\s},12) circle[radius=5cm];
+          \end{scope}
+        }
+      }
+      \foreach \n/\o/\s in {#1}{
+        \foreach \m in {-5,...,5}{
+          \begin{scope}[shift={({25*\m+(\o)},{24*\n})}]
+            \draw[draw=ink!85,line width=.52pt]
+              (25,0) -- (0,0) -- ({7*\s},24);
+            \fill[ink] (0,0) circle[radius=.53cm];
+          \end{scope}
+        }
+      }
+      \draw[accent,line width=1.1pt,dash pattern=on 3pt off 2pt,
+        preaction={draw=white,line width=2pt}] #3 -- cycle;
+    \end{scope}
+  \end{scope}
+  \draw[draw=ink!60] (-57,-19) rectangle (57,67);
+  \node[font=\small,text=ink] at (0,-26) {#4};
+\end{tikzpicture}}
+\rowview{-2/-14/1,-1/18/1,0/0/1,1/-18/1,2/14/1,3/-4/1}
+  {-7}{(0,0) -- (32,24) -- (14,48) -- (-18,24)}
+  {(a) Constant signs}\hfill
+\rowview{-2/0/1,-1/-18/-1,0/0/1,1/-18/-1,2/0/1,3/-18/-1}
+  {-25}{(0,0) -- (50,0) -- (50,48) -- (0,48)}
+  {(b) Alternating signs}
+\caption{Two row patterns in the same orientation. Solid segments join
+touching disks of radii two and three. The dashed outlines indicate
+period rectangles.}
+\label{fig:rows}
+\end{figure}

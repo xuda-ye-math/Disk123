@@ -1,0 +1,248 @@
+Disk123.Certified.maximum : IsGreatest {δ | ∃ P, Disk123.IsPacking P ∧ Disk123.density P = δ} (7 * Real.pi / 24)
+Disk123.Certified.upper {P : Set Disk123.Disk} (p : Disk123.IsPacking P) : Disk123.density P ≤ 7 * Real.pi / 24
+Disk123.Certified.stability {V : Type} [Fintype V] {m : Disk123.Table.Atlas V} (h : Disk123.Power.Generated m) :
+  Real.pi * ∑ v, Disk123.Table.R (m.letter v) ^ 2 + (∑ d, (m.cell d).irregular) / 30000 + (∑ d, m.gap d) / 20000 ≤
+    Disk123.optimum * ((∑ d, (m.cell d).A) / 3)
+'Disk123.Certified.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk123.Certified.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk123.Certified.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk123.Certified.long_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk123.Certified.edge_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk123.Catalog.all_requests' depends on axioms: [propext]
+'Disk123.Catalog.all_bands' depends on axioms: [propext]
+'Disk123.rectangular_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Disk123.IsPacking (P : Set Disk123.Disk) : Prop
+number of parameters: 1
+fields:
+  Disk123.IsPacking.size : ∀ a ∈ P, Disk123.radius a.r
+  Disk123.IsPacking.apart : ∀ a ∈ P, ∀ b ∈ P, a ≠ b → (a.r + b.r) ^ 2 ≤ Disk123.distSq a b 0 0
+constructor:
+  Disk123.IsPacking.mk {P : Set Disk123.Disk} (size : ∀ a ∈ P, Disk123.radius a.r)
+    (apart : ∀ a ∈ P, ∀ b ∈ P, a ≠ b → (a.r + b.r) ^ 2 ≤ Disk123.distSq a b 0 0) : Disk123.IsPacking P
+def Disk123.radius : ℝ → Prop :=
+fun i => i = 1 ∨ i = 2 ∨ i = 3
+def Disk123.distSq : Disk123.Disk → Disk123.Disk → ℝ → ℝ → ℝ :=
+fun a b dx dy => (a.x - b.x + dx) ^ 2 + (a.y - b.y + dy) ^ 2
+structure Disk123.Disk : Type
+number of parameters: 0
+fields:
+  Disk123.Disk.x : ℝ
+  Disk123.Disk.y : ℝ
+  Disk123.Disk.r : ℝ
+constructor:
+  Disk123.Disk.mk (x y r : ℝ) : Disk123.Disk
+def Disk123.diskSet : Disk123.Disk → Set ℂ :=
+fun a => Metric.closedBall (Disk123.center a) a.r
+def Disk123.density : Set Disk123.Disk → ℝ :=
+fun P => Filter.limsup (Disk123.fraction P 0) Filter.atTop
+def Disk123.fraction : Set Disk123.Disk → ℂ → ℝ → ℝ :=
+fun P c L => MeasureTheory.volume.real (Disk123.square c L ∩ Disk123.covered P) / L ^ 2
+Disk123.Certified.window {P : Set Disk123.Disk} (p : Disk123.IsPacking P) (c : ℂ) {L : ℝ} (h : 40 < L) :
+  MeasureTheory.volume.real (Disk123.square c L ∩ Disk123.covered P) ≤ 7 * Real.pi / 24 * (L + 12) ^ 2
+'Disk123.Certified.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.moving {P : Set Disk123.Disk} (p : Disk123.IsPacking P) (loc : ℝ → ℂ) :
+  Filter.limsup (fun L => Disk123.fraction P (loc L) L) Filter.atTop ≤ 7 * Real.pi / 24
+'Disk123.Certified.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.round (loc : ℝ → ℂ) :
+  IsGreatest
+    {δ | ∃ P, Disk123.IsPacking P ∧ Filter.limsup (fun r => Disk123.roundFraction P (loc r) r) Filter.atTop = δ}
+    (7 * Real.pi / 24)
+'Disk123.Certified.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.roundFraction : Set Disk123.Disk → ℂ → ℝ → ℝ :=
+fun P c r => MeasureTheory.volume.real (Metric.closedBall c r ∩ Disk123.covered P) / (Real.pi * r ^ 2)
+Disk123.Certified.frequencies.{u_1} {ι : Type u_1} {F : Filter ι} (P : ι → Set Disk123.Disk) (c : ι → ℂ) (L : ι → ℝ)
+  (g : ∀ (n : ι), Disk123.IsPacking (P n)) (large : Filter.Tendsto L F Filter.atTop)
+  (dense : Filter.Tendsto (fun n => Disk123.fraction (P n) (c n) (L n)) F (nhds (7 * Real.pi / 24))) {r : ℝ}
+  (hr : Disk123.radius r) :
+  Filter.Tendsto (fun n => ↑(Disk123.centerCount (P n) (c n) (L n) r) / L n ^ 2) F (nhds (1 / 48))
+'Disk123.Certified.frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.centerCount : Set Disk123.Disk → ℂ → ℝ → ℝ → ℕ :=
+fun P c L r => {a | a ∈ P ∧ Disk123.center a ∈ Disk123.square c L ∧ a.r = r}.ncard
+Disk123.Certified.perfect {P : Set Disk123.Disk} (g : Disk123.IsPacking P) (per : (Disk123.areas P).Nonempty)
+  (d : Disk123.density P = 7 * Real.pi / 24) : Disk123.Rigidity.Perfect P
+'Disk123.Certified.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.Rigidity.Perfect : Set Disk123.Disk → Prop :=
+fun P =>
+  ∀ a ∈ P,
+    (∃ b ∈ P, ∃ c ∈ P, Disk123.Rigidity.Corner a b c) ∧
+      ∀ b ∈ P, Disk123.Rigidity.touch a b → ∃ c ∈ P, Disk123.Rigidity.Corner a b c
+Disk123.Certified.classification {P : Set Disk123.Disk} (g : Disk123.IsPacking P) (per : (Disk123.areas P).Nonempty)
+  (d : Disk123.density P = 7 * Real.pi / 24) : ∃ f u, P = f.on u.pattern
+'Disk123.Certified.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.areas : Set Disk123.Disk → Set ℝ :=
+fun P => {A | 0 < A ∧ ∃ v w, Disk123.Translation P v ∧ Disk123.Translation P w ∧ A = |Disk123.det2 v w|}
+def Disk123.Translation : Set Disk123.Disk → Disk123.Vector2 → Prop :=
+fun P v => Disk123.Carries P v ∧ Disk123.Carries P (-v)
+def Disk123.Carries : Set Disk123.Disk → Disk123.Vector2 → Prop :=
+fun P v => ∀ a ∈ P, Disk123.slide v a ∈ P
+structure Disk123.Motion : Type
+number of parameters: 0
+fields:
+  Disk123.Motion.offset : ℂ
+  Disk123.Motion.phase : ℂ
+  Disk123.Motion.unit : ‖self.phase‖ = 1
+constructor:
+  Disk123.Motion.mk (offset phase : ℂ) (unit : ‖phase‖ = 1) : Disk123.Motion
+def Disk123.Motion.act : Disk123.Motion → ℂ → ℂ :=
+fun f p => f.offset + f.phase * p
+def Disk123.Motion.on : Disk123.Motion → Set Disk123.Disk → Set Disk123.Disk :=
+fun f P => f.disk '' P
+structure Disk123.Rows : Type
+number of parameters: 0
+fields:
+  Disk123.Rows.origin : ℤ → ℤ
+  Disk123.Rows.step : ∀ (n : ℤ), self.origin (n + 1) = self.origin n + 18 ∨ self.origin (n + 1) = self.origin n + 32
+constructor:
+  Disk123.Rows.mk (origin : ℤ → ℤ) (step : ∀ (n : ℤ), origin (n + 1) = origin n + 18 ∨ origin (n + 1) = origin n + 32) :
+    Disk123.Rows
+def Disk123.Rows.pattern : Disk123.Rows → Set Disk123.Disk :=
+fun u => {d | ∃ m n k, u.disk m n k = d}
+def Disk123.Rows.disk : Disk123.Rows → ℤ → ℤ → Fin 3 → Disk123.Disk :=
+fun u m n k => { x := ↑(u.X m n k) / 5, y := ↑(Disk123.Rows.Y n k) / 5, r := ↑(Disk123.kindR k) }
+def Disk123.Rows.X : Disk123.Rows → ℤ → ℤ → Fin 3 → ℤ :=
+fun u m n k => 50 * m + u.origin n + u.offset n k
+def Disk123.Rows.Y : ℤ → Fin 3 → ℤ :=
+fun n k => 24 * n + Disk123.Rows.height k
+def Disk123.Rows.offset : Disk123.Rows → ℤ → Fin 3 → ℤ :=
+fun u n k => if k = 0 then if u.origin (n + 1) = u.origin n + 32 then 16 else -16 else if k = 1 then 25 else 0
+Disk123.Certified.periodic_iff {P : Set Disk123.Disk} (per : (Disk123.areas P).Nonempty) :
+  Disk123.IsPacking P ∧ Disk123.density P = 7 * Real.pi / 24 ↔ ∃ f u, P = f.on u.pattern
+'Disk123.Certified.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk123.Motion.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.bounds {P : Set Disk123.Disk} {g : Disk123.IsPacking P} {L : ℝ} (t : Disk123.Trim.Record g L) :
+  Real.pi * t.b + (t.M + t.Gamma) / 10000 - 24 * L ≤
+      Disk123.optimum * L ^ 2 - MeasureTheory.volume.real (Disk123.square 0 L ∩ Disk123.covered P) ∧
+    Disk123.optimum * L ^ 2 - MeasureTheory.volume.real (Disk123.square 0 L ∩ Disk123.covered P) ≤
+      Real.pi * t.b + 6000000 * (t.M + t.Gamma)
+'Disk123.Certified.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.criterion {P : Set Disk123.Disk} {g : Disk123.IsPacking P} (c : Disk123.Trim.Choices g) :
+  Disk123.density P = 7 * Real.pi / 24 ↔ Filter.liminf (Disk123.Trim.score c) Filter.atTop = 0
+'Disk123.Certified.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.along.{u_1} {P : Set Disk123.Disk} {g : Disk123.IsPacking P} (c : Disk123.Trim.Choices g)
+  {ι : Type u_1} {F : Filter ι} {L : ι → ℝ} (large : Filter.Tendsto L F Filter.atTop) :
+  Filter.Tendsto (fun n => Disk123.fraction P 0 (L n)) F (nhds (7 * Real.pi / 24)) ↔
+    Filter.Tendsto (fun n => Disk123.Trim.score c (L n)) F (nhds 0)
+'Disk123.Certified.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Trim.choices_exist {P : Set Disk123.Disk} (g : Disk123.IsPacking P) : Nonempty (Disk123.Trim.Choices g)
+'Disk123.Trim.choices_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.Trim.score : {P : Set Disk123.Disk} → {g : Disk123.IsPacking P} → Disk123.Trim.Choices g → ℝ → ℝ :=
+fun {P} {g} c L => if h : 40 < L then (c L h).defect / L ^ 2 else 0
+def Disk123.Trim.Record.defect : {P : Set Disk123.Disk} →
+  {L : ℝ} → {g : Disk123.IsPacking P} → Disk123.Trim.Record g L → ℝ :=
+fun {P} {L} {g} t => t.b + t.M + t.Gamma
+def Disk123.Trim.Record.b : {P : Set Disk123.Disk} →
+  {L : ℝ} → {g : Disk123.IsPacking P} → Disk123.Trim.Record g L → ℝ :=
+fun {P} {L} {g} t => ↑(t.s \ Disk123.Trim.core g L).card
+def Disk123.Trim.Record.M : {P : Set Disk123.Disk} →
+  {L : ℝ} → {g : Disk123.IsPacking P} → Disk123.Trim.Record g L → ℝ :=
+fun {P} {L} {g} t => (∑ d, (t.mesh.cell d).irregular) / 3
+def Disk123.Trim.Record.Gamma : {P : Set Disk123.Disk} →
+  {L : ℝ} → {g : Disk123.IsPacking P} → Disk123.Trim.Record g L → ℝ :=
+fun {P} {L} {g} t => (∑ d, t.mesh.gap d) / 2
+Disk123.Certified.interior_maximum :
+  IsGreatest
+    {δ |
+      ∃ P,
+        (∀ a ∈ P, Disk123.radius a.r) ∧
+          (P.PairwiseDisjoint fun a => interior (Disk123.diskSet a)) ∧ Disk123.density P = δ}
+    (7 * Real.pi / 24)
+'Disk123.Certified.interior_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.separated_maximum :
+  IsGreatest {δ | ∃ P, Disk123.Separated P ∧ Disk123.density P = δ} (7 * Real.pi / 24)
+'Disk123.Certified.separated_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.separated_periodic_lt {P : Set Disk123.Disk} (p : Disk123.Separated P)
+  (per : (Disk123.areas P).Nonempty) : Disk123.density P < 7 * Real.pi / 24
+'Disk123.Certified.separated_periodic_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.isPacking_iff {P : Set Disk123.Disk} :
+  Disk123.IsPacking P ↔ (∀ a ∈ P, Disk123.radius a.r) ∧ P.PairwiseDisjoint fun a => interior (Disk123.diskSet a)
+'Disk123.isPacking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Spread.separated {P : Set Disk123.Disk} (g : Disk123.IsPacking P) : Disk123.Separated (Disk123.Spread.send '' P)
+'Disk123.Spread.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Spread.spectrum :
+  {δ | ∃ P, Disk123.Separated P ∧ Disk123.density P = δ} = {δ | ∃ P, Disk123.IsPacking P ∧ Disk123.density P = δ}
+'Disk123.Spread.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Spread.limit (u : Disk123.Rows) (loc : ℝ → ℂ) :
+  Filter.Tendsto (fun L => Disk123.fraction (Disk123.Spread.send '' u.pattern) (loc L) L) Filter.atTop
+    (nhds (7 * Real.pi / 24))
+'Disk123.Spread.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.Separated : Set Disk123.Disk → Prop :=
+fun P => (∀ a ∈ P, Disk123.radius a.r) ∧ P.PairwiseDisjoint Disk123.diskSet
+def Disk123.Spread.send : Disk123.Disk → Disk123.Disk :=
+fun a => { x := Disk123.Spread.move1 a.x, y := Disk123.Spread.move1 a.y, r := a.r }
+def Disk123.Spread.move1 : ℝ → ℝ :=
+fun x => x + Real.arctan x
+Disk123.Certified.area_list {P : Set Disk123.Disk} (g : Disk123.IsPacking P) (d : Disk123.density P = 7 * Real.pi / 24)
+  (per : (Disk123.areas P).Nonempty) :
+  ∃ f u, P = f.on u.pattern ∧ ∀ (A : ℝ), A ∈ Disk123.areas P ↔ ∃ p, 0 < p ∧ u.IsPeriod p ∧ A = 48 * ↑p
+'Disk123.Certified.area_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Certified.least_spectrum (A : ℝ) :
+  (∃ P, Disk123.IsPacking P ∧ Disk123.density P = 7 * Real.pi / 24 ∧ IsLeast (Disk123.areas P) A) ↔
+    ∃ p, 0 < p ∧ A = 48 * ↑p
+'Disk123.Certified.least_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Rows.period_areas (u : Disk123.Rows) {A : ℝ} :
+  A ∈ Disk123.areas u.pattern ↔ ∃ p, 0 < p ∧ u.IsPeriod p ∧ A = 48 * ↑p
+'Disk123.Rows.period_areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Rows.least_equiv (u : Disk123.Rows) {p : ℤ} :
+  IsLeast (Disk123.areas u.pattern) (48 * ↑p) ↔ IsLeast {q | 0 < q ∧ u.IsPeriod q} p
+'Disk123.Rows.least_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Motion.period_areas (f : Disk123.Motion) (P : Set Disk123.Disk) : Disk123.areas (f.on P) = Disk123.areas P
+'Disk123.Motion.period_areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Rows.seam_optimal :
+  Disk123.IsPacking Disk123.Rows.seam.pattern ∧
+    Disk123.density Disk123.Rows.seam.pattern = 7 * Real.pi / 24 ∧ Disk123.areas Disk123.Rows.seam.pattern = ∅
+'Disk123.Rows.seam_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Rows.primitive (p : ℤ) (hp : 0 < p) : IsLeast (Disk123.areas (Disk123.Rows.repeatRows p hp).pattern) (48 * ↑p)
+'Disk123.Rows.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Rows.infinitely_many :
+  {A | ∃ P, Disk123.IsPacking P ∧ Disk123.density P = 7 * Real.pi / 24 ∧ IsLeast (Disk123.areas P) A}.Infinite
+'Disk123.Rows.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.Rows.IsPeriod : Disk123.Rows → ℤ → Prop :=
+fun u p => ∀ (n : ℤ), u.origin (n + p + 1) - u.origin (n + p) = u.origin (n + 1) - u.origin n
+def Disk123.Translation : Set Disk123.Disk → Disk123.Vector2 → Prop :=
+fun P v => Disk123.Carries P v ∧ Disk123.Carries P (-v)
+def Disk123.areas : Set Disk123.Disk → Set ℝ :=
+fun P => {A | 0 < A ∧ ∃ v w, Disk123.Translation P v ∧ Disk123.Translation P w ∧ A = |Disk123.det2 v w|}
+Disk123.Certified.euclidean :
+  IsGreatest
+    {δ |
+      ∃ P,
+        (∀ d ∈ P, d.2 ∈ {1, 2, 3}) ∧
+          (P.PairwiseDisjoint fun d => interior (Metric.closedBall d.1 d.2)) ∧
+            Filter.limsup
+                (fun R =>
+                  MeasureTheory.volume.real (Metric.closedBall 0 R ∩ ⋃ d ∈ P, Metric.closedBall d.1 d.2) /
+                    (Real.pi * R ^ 2))
+                Filter.atTop =
+              δ}
+    (7 * Real.pi / 24)
+'Disk123.Certified.euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Plain.condition (P : Set (ℂ × ℝ)) :
+  Disk123.IsPacking (⇑Disk123.Plain.code '' P) ↔
+    (∀ d ∈ P, d.2 ∈ {1, 2, 3}) ∧ P.PairwiseDisjoint fun d => interior (Metric.closedBall d.1 d.2)
+'Disk123.Plain.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Plain.union (P : Set (ℂ × ℝ)) : Disk123.covered (⇑Disk123.Plain.code '' P) = ⋃ d ∈ P, Metric.closedBall d.1 d.2
+'Disk123.Plain.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Disk123.center : Disk123.Disk → ℂ :=
+fun a => { re := a.x, im := a.y }
+def Disk123.covered : Set Disk123.Disk → Set ℂ :=
+fun P => ⋃ a ∈ P, Disk123.diskSet a
+def Disk123.square : ℂ → ℝ → Set ℂ :=
+fun c L => {z | c.re ≤ z.re ∧ z.re ≤ c.re + L ∧ c.im ≤ z.im ∧ z.im ≤ c.im + L}
+Disk123.Certified.strict_limit :
+  IsGreatest
+    {δ |
+      ∃ P,
+        Prod.snd '' P = {1, 2, 3} ∧
+          (P.PairwiseDisjoint fun d => Metric.closedBall d.1 d.2) ∧
+            ∀ (loc : ℝ → ℂ),
+              Filter.Tendsto
+                (fun R =>
+                  MeasureTheory.volume.real (Metric.closedBall (loc R) R ∩ ⋃ d ∈ P, Metric.closedBall d.1 d.2) /
+                    (Real.pi * R ^ 2))
+                Filter.atTop (nhds δ)}
+    (7 * Real.pi / 24)
+'Disk123.Certified.strict_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk123.Spread.round_limit (cert : Disk123.SaturatedUpper) (u : Disk123.Rows) (loc : ℝ → ℂ) :
+  Filter.Tendsto (fun r => Disk123.roundFraction (Disk123.Spread.send '' u.pattern) (loc r) r) Filter.atTop
+    (nhds (7 * Real.pi / 24))
+'Disk123.Spread.round_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,559 @@
+\section{Local triangle excess and angular bounds}\label{sec:triangles}
+
+Comparing each triangle in the triangulation of Section~\ref{sec:diagram} with
+its tight counterpart requires two local estimates: a lower bound on the excess
+area in terms of single-gap functions and signed heights, and upper bounds on
+how much each interior angle can vary as its sides open beyond contact.
+
+\subsection{Excess area, support conditions, and gap profiles}
+
+Consider a triangle $T$ whose vertices carry radii $i, j, k \in \{1, 2, 3\}$ in
+a specified order; we also use $i, j, k$ to refer to the corresponding corners,
+keeping the three positions distinct when radii coincide. Write $x, y, z$ for
+the side lengths along sides $ij, jk, ki$ (opposite corners $k, i, j$), and
+define the edge gaps by
+\begin{equation*}
+ h_{ij} = x - i - j, \qquad h_{jk} = y - j - k, \qquad h_{ki} = z - k - i.
+\end{equation*}
+Whenever all three gaps lie in $[0, 2)$, the strict triangle inequality holds
+automatically: for instance, $x + z - y \Ge 2i - h_{jk} > 0$. Writing $A$ for
+the area of $T$ and $\theta_i, \theta_j, \theta_k$ for its interior angles, we
+define the \emph{excess} of $T$ by
+\begin{equation}\label{eq:excess}
+ E(T) = DA - \tfrac{1}{2}\bigl(i^2\theta_i + j^2\theta_j + k^2\theta_k\bigr).
+\end{equation}
+For an arbitrary triangle, an individual disk sector need not lie entirely
+inside $T$, yet summing this identity over all faces in a period of the
+triangulation of Section~\ref{sec:diagram} collects a full $2\pi$ angle around
+every center by Lemma~\ref{lem:mesh}. Combined with Proposition~\ref{prop:area}, this yields
+\begin{equation}\label{eq:sum-excess}
+ \sum_T E(T) = DL^2 - \pi S, \qquad S = \sum_v r_v^2,
+\end{equation}
+where the sum on the right ranges over all centers per period.
+
+A triangle is called \emph{tight} when all three gaps vanish; we attach a
+subscript or superscript $0$ to tight quantities. Heron's formula and the law
+of cosines give
+\begin{equation}\label{eq:tight}
+ A_0 = \sqrt{ijk(i + j + k)}, \qquad
+ \cos\theta_i^0(j, k) = 1 - \frac{2jk}{(i + j)(i + k)}.
+\end{equation}
+We denote an unordered triple of radii by its three digits in nondecreasing
+order. Setting $\alpha = \arctan(4/3)$, the tight angles of a $123$ triangle in
+increasing order of radius are $\pi/2, \alpha, \pi/2 - \alpha$, while those of
+a $233$ triangle are $\pi - 2\alpha, \alpha, \alpha$. Evaluating
+\eqref{eq:excess} gives the exact relation
+\begin{equation}\label{eq:cancellation}
+ E_0(123) = \chi, \qquad E_0(233) = -2\chi, \qquad
+ \chi = \tfrac{5}{2}\alpha - \tfrac{3\pi}{4} < 0,
+\end{equation}
+where negativity follows from
+\begin{equation*}
+ \cos^2\frac{3\pi}{10} = \frac{5 - \sqrt{5}}{8} < \frac{9}{25} = \cos^2\alpha.
+\end{equation*}
+
+Every unordered radius type other than $123$ and $233$ is called
+\emph{exceptional}, and we write $I(T) \in \{0, 1\}$ for its indicator. Our
+main periodic estimate, established in Section~\ref{sec:density}, is
+\begin{equation}\label{eq:target}
+ DL^2 - \pi S \Ge \varepsilon(M + \Gamma), \qquad
+ M = \sum_T I(T), \qquad \Gamma = \sum_e h_e, \qquad
+ \varepsilon = \frac{1}{10000},
+\end{equation}
+where $M$ counts exceptional faces once per period and $\Gamma$ sums the gaps
+of unoriented edges once per period. The two terms on the right penalize
+distinct deviations from optimal contact geometry: a nonexceptional face may
+still carry positive gaps, while a tight face may have an exceptional type.
+
+\Needspace{10\baselineskip}
+To express the geometric constraints inherited from the power diagram on a
+single triangle, put $X = x^2$, $Y = y^2$, $Z = z^2$ and retain the base power
+weights $w_i = (i + 1)^2$, $w_j = (j + 1)^2$, $w_k = (k + 1)^2$. Let $\omega_T$
+be the unique point at which the three power functions with weights
+$w_i, w_j, w_k$ agree, and write $H_{ij}$ for its signed height relative to
+side $ij$. We call a triangle \emph{supported} if its three gaps belong to
+$[0, 2)$ and its signed heights satisfy the following pair of relations
+together with their cyclic permutations across the other two sides:
+\begin{align}
+ 8 A x H_{ij} &= 2X(Z + w_i - w_k) - (X + w_i - w_j)(X + Z - Y),
+ \label{eq:support}\\
+ (2x H_{ij})^2 &\Le 4 X w_i - (X + w_i - w_j)^2.
+ \label{eq:radius}
+\end{align}
+Every face of the triangulation of Section~\ref{sec:diagram} is supported. Indeed, placing
+the vertices of $T$ at $(0, 0)$, $(x, 0)$, and $(q_1, q_2)$ with $q_2 > 0$ and
+its original tie point at $(p_1, H_{ij})$, subtracting the power equalities in
+\eqref{eq:cells} gives
+\begin{equation*}
+ 2x p_1 = X + w_i - w_j, \quad 2x q_1 = X + Z - Y, \quad
+ 2(p_1 q_1 + H_{ij} q_2) = Z + w_i - w_k, \quad x q_2 = 2A.
+\end{equation*}
+Eliminating $p_1, q_1, q_2$ yields \eqref{eq:support}, and the negativity of
+the power at the tie point (Lemma~\ref{lem:cells}) gives
+$p_1^2 + H_{ij}^2 \Le w_i$, which rearranges to \eqref{eq:radius}.
+
+For each unordered endpoint pair $ij$ and opposite radius $k$, we introduce
+nonnegative piecewise linear functions $f_{ij;k}$ and $\eta_{ij}$ on $[0, 2]$,
+where $\eta_{ij}$ depends only on the endpoint pair $ij$ and therefore agrees
+on the two faces meeting along an edge of type $ij$. Their values at the $41$ knots $h = m/20$ ($0 \Le m \Le 40$) are tabulated as
+scaled integers $10^5 f_{ij;k}$ and $10^5 \eta_{ij}$ in the first two tables of
+the numerical supplement. The six endpoint pairs are ordered as
+$11, 12, 13, 22, 23, 33$, with linear interpolation between consecutive knots.
+Every $f_{ij;k}$ vanishes at $h = 0$, and every $\eta_{ij}$ vanishes
+identically on $[0, 3/5]$. Figure~\ref{fig:profiles} displays two
+representative sets of these profiles.
+
+\input{figures/profiles}
+
+On a triangle $T$, define the target comparison functional
+\begin{equation}\label{eq:Phi}
+ \Phi(T) = \sum_{ij \subset T}
+ \bigl(f_{ij;k}(h_{ij}) + \eta_{ij}(h_{ij}) H_{ij}\bigr),
+\end{equation}
+summed over the three sides with their respective opposite radii. For an
+unoriented edge $e$ with endpoints $i, j$ and opposite radii $k, l$, define the
+total edge supply
+\begin{equation}\label{eq:F}
+ F_e(h) = f_{ij;k}(h) + f_{ij;l}(h).
+\end{equation}
+Because Lemma~\ref{lem:height} ensures $H_{T,e} + H_{T',e} \Ge 0$ and
+$\eta_{ij} \Ge 0$, summing the local inequality $E(T) - E_0(T) \Ge \Phi(T)$
+over all triangles drops the signed-height terms and leaves the edge supply
+$\sum_e F_e(h_e)$ available to offset negative tight excesses.
+
+\subsection{Short-gap concavity and the triangle bound}
+
+\begin{proposition}\label{prop:face}
+Every supported triangle satisfies
+\begin{equation}\label{eq:face}
+ E(T) - E_0(T) \Ge \Phi(T).
+\end{equation}
+\end{proposition}
+
+Because both sides vanish at the tight corner
+$(h_{ij}, h_{jk}, h_{ki}) = (0, 0, 0)$, a direct box subdivision cannot certify
+the inequality near contact. We therefore split the gap cube $[0, 2)^3$ into a
+short-gap cube $[0, 3/5]^3$, which we handle analytically by second-derivative
+signs and one-dimensional knot checks, and the complementary region where at
+least one gap exceeds $3/5$, which is verified by interval subdivision using
+the support constraints \eqref{eq:support}--\eqref{eq:radius}. Appendix~\ref{app:arithmetic} records the certified rational and interval
+arithmetic for all finite checks.
+
+We begin with the partial derivatives of $E$ with respect to the side lengths
+$x, y, z$. Throughout this subsection, lowercase subscripts denote partial
+derivatives with respect to side lengths and uppercase subscripts denote
+partial derivatives with respect to squared side lengths $X, Y, Z$. Set
+\begin{equation}\label{eq:numerator}
+ \mathcal{N} = DX(Y + Z - X) + (i^2 + j^2 - 2k^2)X + (i^2 - j^2)(Y - Z).
+\end{equation}
+Differentiating Heron's identity $16A^2 = 4YZ - (Y + Z - X)^2$ gives
+$A_x = x(Y + Z - X) / (8A)$, and differentiating the law of cosines gives
+\begin{equation}\label{eq:angle-derivative}
+ (\theta_k)_x = \frac{x}{2A}, \qquad
+ (\theta_i)_x = -\frac{X + Y - Z}{4xA}, \qquad
+ (\theta_j)_x = -\frac{X + Z - Y}{4xA}.
+\end{equation}
+Substituting these into \eqref{eq:excess} yields $E_x = \mathcal{N} / (8Ax)$.
+Applying the quotient rule with $\mathcal{N}_x = 2x \mathcal{N}_X$ and
+$\mathcal{N}_y = 2y \mathcal{N}_Y$, we obtain
+\begin{align}
+ E_{xy} &= \frac{y}{64 x A^3}
+   \bigl(16A^2 \mathcal{N}_Y - \mathcal{N}(X + Z - Y)\bigr), \label{eq:mixed}\\
+ E_{xx} &= \frac{8A^2(2X \mathcal{N}_X - \mathcal{N}) - \mathcal{N} X(Y + Z - X)}
+   {64 x^2 A^3}. \label{eq:pure}
+\end{align}
+
+\begin{lemma}\label{lem:curvature}
+Throughout the cube of gaps $[0, 3/5]^3$, every mixed second partial
+derivative of $E$ with respect to two distinct gaps is nonnegative. Along each
+coordinate axis of $[0, 3/5]^3$, the pure second derivative of $E$ in the
+varying gap is nonpositive.
+\end{lemma}
+
+\begin{proof}
+It suffices to verify $E_{xy} \Ge 0$ on $[0, 3/5]^3$ and $E_{xx} \Le 0$ along
+the $x$-axis for all $27$ ordered triples $(i, j, k) \in \{1, 2, 3\}^3$. For \eqref{eq:mixed}, dividing the
+bracketed factor by $2X$ and substituting \eqref{eq:numerator} yields
+\begin{equation*}
+ DZ(X + Y - Z) + (k^2 - i^2)(X - Y) + (i^2 + k^2 - 2j^2)Z.
+\end{equation*}
+The coefficients of $X$ and $Y$ in this expression are both strictly positive,
+since $D > 9/10$ implies
+\begin{equation*}
+ DZ - |k^2 - i^2| \Ge (i + k)\bigl(\tfrac{9}{10}(i + k) - |k - i|\bigr) > 0.
+\end{equation*}
+Hence the expression decreases when we replace $X$ and $Y$ by their minimum
+values $(i + j)^2$ and $(j + k)^2$. The resulting function is concave in $Z$
+and affine in $D$; evaluating it at the endpoints
+$Z \in \{(i + k)^2, (i + k + 3/5)^2\}$ and $D \in \{9/10, 1\}$ over all $27$
+ordered triples produces $108$ rational numbers whose minimum is
+$47151/6250 > 0$.
+
+For \eqref{eq:pure} along the $x$-axis, set $Y = (j + k)^2$, $Z = (k + i)^2$,
+and $X = (i + j)^2 + t$, where $0 \Le t \Le (6 + 3/5)^2 - 6^2 < 8$.
+Substituting $16A^2 = 4YZ - (Y + Z - X)^2$, twice the numerator of
+\eqref{eq:pure} is a quartic
+\begin{equation*}
+ c_0 + c_1 t + c_2 t^2 + c_3 t^3 + D t^4,
+\end{equation*}
+whose coefficients $c_0, c_1, c_2, c_3$ depend affinely on $D$. Because
+$D t^4 \Le 64 t^2$ for $t \in [0, 8]$ and $D \Le 1$, the polynomial is bounded
+above by $c_0 + c_1 t + (c_2 + 64 + c_3 t) t^2$. Evaluating
+$c_0, c_1, c_2 + 64, c_2 + 64 + 8c_3$ at both $D = 9/10$ and $D = 1$ across all
+$27$ triples gives a maximum of $-336/5 < 0$. Because $c_0$, $c_1$, and
+$c_2 + 64 + c_3 t$ depend affinely on $D$ and the last term is affine in $t$,
+the numerator is strictly negative throughout $[0, 8]$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:short}
+Inequality \eqref{eq:face} holds for every triangle with gaps in $[0, 3/5]$,
+independently of signed heights.
+\end{lemma}
+
+\begin{proof}
+Since all height coefficients $\eta_{ij}$ vanish on $[0, 3/5]$, we need only
+show that
+\begin{equation*}
+ E(T) - E_0(T) \Ge f_{ij;k}(h_{ij}) + f_{jk;i}(h_{jk}) + f_{ki;j}(h_{ki}).
+\end{equation*}
+Consider first a single-axis perturbation where $h_{jk} = h_{ki} = 0$ and
+$h_{ij} = m/20$ ($0 \Le m \Le 12$). For angles $t \in [0, 2]$, the truncated
+cosine Taylor polynomials
+\begin{equation}\label{eq:cosine}
+ \mathrm{cs}_N(t) = \sum_{r=0}^{N} \frac{(-1)^r t^{2r}}{(2r)!}, \qquad
+ \mathrm{cs}_{2s+1}(t) \Le \cos t \Le \mathrm{cs}_{2s}(t)
+ \qquad (s \Ge 1),
+\end{equation}
+provide alternating rational bounds because the terms decrease in magnitude
+from the quadratic term onward. Using $\mathrm{cs}_6$ and $\mathrm{cs}_7$
+together with angle endpoints on the $10^{-6}$-radian grid, rational area
+brackets at precision $10^{-6}$, and $3.141592 < \pi < 3.141593$
+(Appendix~\ref{app:arithmetic}), we obtain certified lower and upper enclosures
+for $E(T)$ at every knot $0 \Le m \Le 12$ (and in particular for $E_0(T)$ at
+$m = 0$). Over all $27$ ordered triples and all $12$ positive knots $1 \Le m \Le 12$, the
+minimum of the certified lower bounds on $E(T) - E_0(T) - f_{ij;k}(m/20)$ is
+$2395631651 / 24000000000000 > 0$, while exact equality holds at $m = 0$.
+
+By Lemma~\ref{lem:curvature}, the restriction of $E$ to the $h_{ij}$-axis is
+concave on $[0, 3/5]$, so it lies above the chords joining its consecutive knot
+values, and the certified knot margins place each chord above the corresponding
+linear segment of $E_0 + f_{ij;k}(h_{ij})$. Now start from the tight triangle
+and increase the three gaps sequentially: first $h_{ij}$, then $h_{jk}$, and
+finally $h_{ki}$. During the second stage, integrating $E_{xy} \Ge 0$ from
+Lemma~\ref{lem:curvature} shows that the partial derivative $E_y$ at any
+$(h_{ij}, s, 0)$ is at least its value along the $y$-axis $(0, s, 0)$, so the
+increment in $E$ is at least $f_{jk;i}(h_{jk})$. The analogous integration of
+$E_{xz}, E_{yz} \Ge 0$ during the third stage gives an increment of at least
+$f_{ki;j}(h_{ki})$. Summing the three increments yields the claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:face}]
+By Lemma~\ref{lem:short}, it remains to verify \eqref{eq:face} when at least
+one gap exceeds $3/5$. On side $ij$, write $g_{ij} = i + j + 2$ and set
+\begin{equation*}
+ \tau_{ij} = x\bigl(Y + Z - X + w_i + w_j - 2w_k
+   - (i - j) g_{ij} (Z - Y)/X\bigr), \qquad
+ \upsilon_{ij} = \frac{(g_{ij}^2 - X)(X - (i - j)^2)}{4X}.
+\end{equation*}
+Since $w_i - w_j = (i - j)g_{ij}$, the support conditions \eqref{eq:support}
+and \eqref{eq:radius} rewrite as
+\begin{equation}\label{eq:filter}
+ 8A H_{ij} = \tau_{ij}, \qquad
+ H_{ij}^2 \Le \upsilon_{ij}, \qquad
+ \tau_{ij}^2 \Le 64 A^2 \upsilon_{ij},
+\end{equation}
+where the third relation avoids division by $A$ and stays valid even when the
+area enclosure contains zero.
+
+For each of the ten unordered radius types $i \Le j \Le k$, we parametrize the
+gap cube $[0, 2]^3$ by the gaps $(h_{jk}, h_{ki}, h_{ij})$ opposite the three
+vertices in nondecreasing radius order and partition it recursively into closed
+subboxes using the directed-rounding dyadic interval arithmetic of
+Appendix~\ref{app:arithmetic}. Whenever two
+vertices share the same radius, the expressions in \eqref{eq:filter} and the
+profiles in \eqref{eq:Phi} are symmetric under exchanging those two vertices
+and their opposite gaps; we therefore restrict without loss of generality to
+nondecreasing opposite gaps for equal radii, discarding any box whose
+intervals strictly violate that ordering. Any box lying wholly in $[0, 3/5]^3$
+is accepted immediately by Lemma~\ref{lem:short}.
+
+On each remaining box, we enclose $A^2$ via Heron's product (restricted to
+$[0, \infty)$) and compute enclosures for $\tau_{ij}$ and $\upsilon_{ij}$ on
+every side. If the lower endpoint of $\tau_{ij}^2 - 64 A^2 \upsilon_{ij}$ is
+strictly positive on any side, the box contains no supported triangle by
+\eqref{eq:filter} and is discarded. Otherwise we enclose $H_{ij}$ inside
+$[-\sqrt{\sup \upsilon_{ij}}, \sqrt{\sup \upsilon_{ij}}]$, intersecting with
+the enclosure of $\tau_{ij} / (8A)$ whenever $\inf A > 0$ (discarding the box
+if the intersection is empty). We then enclose $\Phi(T)$ using the interval
+hull of the linear interpolants on each knot segment intersecting the box. If $\inf A = 0$, the box is not accepted and passes directly to bisection; when
+$\inf A > 0$, we enclose the angles with nonzero coefficients in the sector
+identity below via the argument formula of Appendix~\ref{app:arithmetic}. To
+tighten the sector sum, we rewrite
+\begin{equation*}
+ i^2\theta_i + j^2\theta_j + k^2\theta_k
+ = r_{\min}^2 \pi + (i^2 - r_{\min}^2)\theta_i
+   + (j^2 - r_{\min}^2)\theta_j + (k^2 - r_{\min}^2)\theta_k,
+\end{equation*}
+where $r_{\min} = \min(i, j, k)$. A box is accepted if the certified lower endpoint for $E(T)$ is at least the
+upper endpoint for $E_0(T) + \Phi(T)$; otherwise it is bisected along a longest
+interval (breaking ties by first coordinate). In the standalone verifier
+reporting Table~\ref{tab:boxes}, every box accepted by this general interval
+comparison is additionally required to pass an interval cosine test for the
+angle floors of Table~\ref{tab:floor} below; this extra check can only refine
+the subdivision and does not enter the derivation of \eqref{eq:face}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}crr@{\hspace{3em}}crr@{}}
+\toprule
+Type & Boxes & Depth & Type & Boxes & Depth\\
+\midrule
+111 & 71,791  & 39 & 133 & 776,721 & 46\\
+112 & 219,991 & 42 & 222 & 8,621   & 25\\
+113 & 535,177 & 43 & 223 & 17,811  & 26\\
+122 & 448,337 & 43 & 233 & 20,733  & 26\\
+123 & 4,591,225 & 44 & 333 & 7,185 & 25\\
+\bottomrule
+\end{tabular}
+\caption{Subdivision statistics for the gap cube $[0, 2]^3$ by unordered
+triangle type. Box counts include both internal nodes and leaves; depth is
+measured from the initial cube at depth zero.}
+\label{tab:boxes}
+\end{table}
+
+As summarized in Table~\ref{tab:boxes}, this finite binary subdivision
+terminates across all ten types with maximum depth $46$, leaving every leaf
+either infeasible or certified. Induction
+on the finite subdivision tree establishes \eqref{eq:face} for every supported
+triangle.
+\end{proof}
+
+\begin{corollary}\label{cor:geometry}
+For the triangulation of Section~\ref{sec:diagram},
+\begin{equation*}
+ \sum_T E(T) \Ge \sum_T E_0(T) + \sum_e F_e(h_e).
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Sum \eqref{eq:face} over all faces in one period. Each unoriented edge $e$ with
+endpoint radii $i, j$ contributes
+$\eta_{ij}(h_e)(H_{T,e} + H_{T',e}) \Ge 0$ by Lemma~\ref{lem:height}, while its
+two gap-profile terms combine into $F_e(h_e)$ by \eqref{eq:F}.
+\end{proof}
+
+\subsection{Angle floors and variation bounds}
+
+To quantify how positive edge gaps adjust the angles around a vertex, we first
+establish uniform positive lower bounds on the interior angles of supported
+triangles.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Quantity & $i$ & 11 & 12 & 13 & 22 & 23 & 33\\
+\midrule
+$1000 c_i$ & 1 & 520 & 520 & 520 & 870 & 960 & 1130\\
+           & 2 & 335 & 335 & 335 & 720 & 760 & 960\\
+           & 3 & 250 & 250 & 250 & 580 & 630 & 840\\
+\midrule
+$10^4 \kappa$ & 1 & 8678 & 8678 & 8678 & 6448 & 5735 & 4266\\
+              & 2 & 9444 & 9444 & 9444 & 7518 & 7248 & 5735\\
+              & 3 & 9689 & 9689 & 9689 & 8364 & 8080 & 6674\\
+\midrule
+$100 \lambda$ & 1 & 25 & 25 & 25 & 12 & 7 & 7\\
+              & 2 & 25 & 25 & 25 & 10 & 0 & 6\\
+              & 3 & 25 & 25 & 25 & 5 & 0 & 6\\
+\bottomrule
+\end{tabular}
+\caption{Lower angle bounds $c_i(j, k)$ in radians and rational verification
+parameters $\kappa, \lambda$ by central radius $i$ and unordered opposite pair
+$jk$.}
+\label{tab:floor}
+\end{table}
+
+\begin{lemma}\label{lem:floor}
+For every supported triangle and every tight triangle, the angle $\theta_i$ at
+radius $i$ opposite radii $j, k$ satisfies $\theta_i \Ge c_i(j, k)$ with
+$c_i(j, k)$ given in Table~\ref{tab:floor}.
+\end{lemma}
+
+\begin{proof}
+With $X, Y, Z$ and $w_i, w_j, w_k$ as in \eqref{eq:support}, set
+$p = w_i + w_j - X$, $q = w_i + w_k - Z$, $t = w_j + w_k - Y$, and define the
+Cayley--Menger-type polynomial
+\begin{equation*}
+ \mathcal{G} = 4 w_i w_j w_k + pqt - w_i t^2 - w_j q^2 - w_k p^2.
+\end{equation*}
+Direct algebraic expansion yields the identity
+\begin{align*}
+ 4X\mathcal{G}
+ &= \bigl(4XZ - (X + Z - Y)^2\bigr)\bigl(4X w_i - (X + w_i - w_j)^2\bigr) \\
+ &\quad - \bigl(2X(Z + w_i - w_k) - (X + w_i - w_j)(X + Z - Y)\bigr)^2.
+\end{align*}
+On any supported triangle, the first factor equals $16A^2$, the second is at
+least $4X H_{ij}^2$ by \eqref{eq:radius}, and the subtracted square equals
+$64 A^2 X H_{ij}^2$ by \eqref{eq:support}, so $\mathcal{G} \Ge 0$.
+
+For each of the $18$ entries in Table~\ref{tab:floor}, the cosine Taylor lower
+bound $\mathrm{cs}_5$ of \eqref{eq:cosine} verifies
+$0 < \kappa \Le \cos c_i(j, k)$. By the law of cosines it therefore suffices to
+prove
+\begin{equation}\label{eq:floor-test}
+ X + Z - Y \Le 2\kappa xz.
+\end{equation}
+Direct substitution checks this inequality on every tight triangle.
+
+Suppose first that $Y \Ge (j + k)^2 + 7$. Because $x^2 + z^2 - 2\kappa xz$ is
+convex in $x$ and $z$ separately, its maximum over
+$[i + j, i + j + 2] \times [i + k, i + k + 2]$ is attained at one of the four
+corners. Evaluating the four corners for every ordered triple yields values at
+most $(j + k)^2 + 7$, settling this regime. For the single triple
+$(i, j, k) = (1, 3, 3)$, the same corner check gives
+$x^2 + z^2 - 2\kappa xz \Le 36 = (j + k)^2$ on $[4, 5] \times [4, 6]$ and its
+transpose, covering all cases where either $x \Le 5$ or $z \Le 5$.
+
+It remains to verify \eqref{eq:floor-test} on the box
+\begin{equation*}
+ \bigl[u_0^2, (i + j + 2)^2\bigr] \times
+ \bigl[(j + k)^2, (j + k)^2 + 7\bigr] \times
+ \bigl[v_0^2, (i + k + 2)^2\bigr],
+\end{equation*}
+where $u_0 = i + j$ and $v_0 = i + k$, except that $u_0 = v_0 = 5$ for
+$(1, 3, 3)$. Consider the polynomial
+$4\kappa^2 XZ - (X + Z - Y)^2 - \lambda \mathcal{G}$, which has degree at most
+$2$ in each of $X, Y, Z$. Recall that a quadratic $f$ on $[a, b]$ expands in
+the nonnegative Bernstein basis $(1 - s)^2, 2s(1 - s), s^2$ with
+$s = (u - a)/(b - a)$ and coefficients
+$f(a)$, $2f((a + b)/2) - (f(a) + f(b))/2$, and $f(b)$. Applying this
+transformation successively in $X, Y, Z$ produces $27$ rational Bernstein
+coefficients for each of the $27$ ordered triples; the minimum of all
+$27 \cdot 27$ coefficients is $76921/390625 > 0$. Since
+$\lambda \mathcal{G} \Ge 0$, this forces $(X + Z - Y)^2 \Le 4\kappa^2 XZ$ and
+hence \eqref{eq:floor-test}.
+\end{proof}
+
+We now define one-dimensional angular response functions measuring the maximum
+angle variation caused by opening a single gap $h \in [0, 2]$. Put
+$x_0 = i + j$, $y_0 = j + k$, and $z_0 = k + i$. In the triangle of side
+lengths $(x_0 + h, y_0, z_0)$, let $t(h)$ and $u(h)$ denote the interior angles
+at vertices $i$ and $k$, respectively, taking one-sided limits at $h = 2$.
+Writing $[a]_+ = \max(0, a)$, define the responses $\rho^\pm_{ij;k}$ and
+$\vartheta_{ij;k}$ by
+\begin{align}
+ \rho^-_{ij;k}(h)
+   &= \bigl[t(0) - \max\bigl(t(h), c_i(j, k)\bigr)\bigr]_+, \label{eq:minus}\\
+ \rho^+_{ij;k}(h)
+   &= \begin{cases}
+        t\bigl(\min(h, \sqrt{20} - 4)\bigr) - t(0),
+          & \text{if } (i, j, k) = (3, 1, 3),\\
+        0, & \text{otherwise},
+      \end{cases} \label{eq:plus}\\
+ \vartheta_{ij;k}(h)
+   &= \min\bigl(u(h), \pi - c_i(j, k) - c_j(i, k)\bigr) - u(0). \label{eq:opp}
+\end{align}
+Here the first subscript of $\rho^\pm_{ij;k}$ identifies the endpoint whose
+angle is being measured, whereas $\vartheta_{ij;k}$ measures the angle at the
+opposite vertex $k$ and is symmetric in $i$ and $j$.
+
+\begin{lemma}\label{lem:monotone}
+Each function in \eqref{eq:minus}--\eqref{eq:opp} vanishes at $0$ and is
+nonnegative and nondecreasing on $[0, 2]$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:angle-derivative}, $u(h)$ is strictly increasing on $[0, 2)$,
+while $t(h)$ either decreases monotonically on $[0, 2)$ or first increases and
+then decreases. An initial increase requires
+$(i + j)^2 + (j + k)^2 < (i + k)^2$, or equivalently $j(i + j + k) < ik$. This
+fails whenever $j \Ge 2$, and for $j = 1$ it reduces to $(i - 1)(k - 1) > 2$,
+which uniquely selects $(i, j, k) = (3, 1, 3)$. In that exceptional case $t(h)$
+attains its maximum at $x_0 + h = \sqrt{20}$, where $\rho^+_{31;3}$ is
+truncated, and $\rho^-_{31;3}$ becomes positive only along the subsequent
+decreasing branch. For $\vartheta_{ij;k}$, Lemma~\ref{lem:floor} applied to the
+tight triangle gives $u(0) \Le \pi - c_i(j, k) - c_j(i, k)$, so the truncation
+lies at or above $u(0)$. Finally, the law of cosines ensures continuous
+one-sided limits at $h = 2$ even when the triangle degenerates.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:angles}
+At vertex $i$ of any supported triangle $T$,
+\begin{align}
+ \theta_i^0 - \theta_i
+   &\Le \rho^-_{ij;k}(h_{ij}) + \rho^-_{ik;j}(h_{ki}), \label{eq:decrease}\\
+ \theta_i - \theta_i^0
+   &\Le \vartheta_{jk;i}(h_{jk}) + \rho^+_{ij;k}(h_{ij})
+        + \rho^+_{ik;j}(h_{ki}). \label{eq:increase}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $\theta(x, y, z)$ for the angle at vertex $i$. To establish
+\eqref{eq:decrease}, first restore the opposite side $y$ to $y_0$; by
+\eqref{eq:angle-derivative} this can only decrease $\theta$, and every triangle
+in the resulting rectangle $[x_0, x] \times \{y_0\} \times [z_0, z]$ remains
+nondegenerate. Differentiating \eqref{eq:angle-derivative} at fixed $y$ yields
+\begin{equation*}
+ \theta_{xz} = \frac{z}{2xA} + \frac{z(x^2 + y^2 - z^2)^2}{32 x A^3} > 0.
+\end{equation*}
+Integrating $\theta_{xz} > 0$ over $[x_0, x] \times [z_0, z]$ at $y = y_0$
+gives
+\begin{equation*}
+ \theta(x, y_0, z) \Ge \theta(x, y_0, z_0) + \theta(x_0, y_0, z) - \theta_i^0,
+\end{equation*}
+so the total decrease satisfies
+\begin{equation*}
+ \theta_i^0 - \theta(x, y, z)
+ \Le \bigl[\theta_i^0 - \theta(x, y_0, z_0)\bigr]_+
+   + \bigl[\theta_i^0 - \theta(x_0, y_0, z)\bigr]_+.
+\end{equation*}
+\Needspace{4\baselineskip}
+At the same time, Lemma~\ref{lem:floor} bounds the total decrease by
+$\delta_{\max} = \theta_i^0 - c_i(j, k)$. \begingroup\postdisplaypenalty=10000
+Because
+\begin{equation*}
+ \min(a_1 + a_2, \delta_{\max})
+ \Le \min(a_1, \delta_{\max}) + \min(a_2, \delta_{\max})
+ \qquad (a_1, a_2 \Ge 0),
+\end{equation*}
+we may truncate each summand at $\delta_{\max}$, yielding
+\eqref{eq:decrease}.\endgroup
+
+To prove \eqref{eq:increase}, hold $y$ fixed and rescale both adjacent sides
+$x, z$ by the factor $\max(x_0 / x, z_0 / z) \Le 1$. This stays inside the gap
+box, restores at least one adjacent side to its tight length, and cannot
+decrease $\theta$ because scaling both adjacent sides down has the same effect
+in the law of cosines as scaling the opposite side up. Suppose $z$ is restored
+to $z_0$ and $x$ becomes $x' \in [x_0, x]$. By \eqref{eq:angle-derivative}, the
+function $s \mapsto \theta(s, y, z_0)$ on $[x_0, x']$ attains its maximum at
+$x_0$ unless $x_0^2 + y^2 < z_0^2$, which by the proof of
+Lemma~\ref{lem:monotone} occurs only for $(i, j, k) = (3, 1, 3)$. In that case
+$x_0 < \sqrt{z_0^2 - y^2} \Le \sqrt{20}$, and the maximum is attained at
+$s_* = \min\bigl(x', \sqrt{z_0^2 - y^2}\bigr)$. On the rectangle $[x_0, s_*] \times [y_0, y]$, the area of the triangle with
+sides $(s, t, z_0)$ satisfies
+\begin{equation*}
+ A_s = \frac{s(t^2 + z_0^2 - s^2)}{8A} > 0, \qquad
+ (\theta_t)_s = -\frac{t}{2A^2} A_s < 0.
+\end{equation*}
+Hence the gain $\theta(s_*, t, z_0) - \theta(x_0, t, z_0)$ is nonincreasing in
+$t$; evaluating
+at $t = y_0$ and noting $s_* \Le \min(x, \sqrt{20})$ bounds this gain by
+$\rho^+_{ij;k}(h_{ij})$ via \eqref{eq:plus}. Restoring $x$ to $x_0$ is symmetric.
+
+Combining the single-side opposite increase with the two nonnegative endpoint
+terms gives
+\begin{equation*}
+ \theta_i - \theta_i^0
+ \Le \bigl(\theta(x_0, y, z_0) - \theta_i^0\bigr)
+   + \rho^+_{ij;k}(h_{ij}) + \rho^+_{ik;j}(h_{ki}).
+\end{equation*}
+Finally, Lemma~\ref{lem:floor} applied at the other two corners bounds
+$\theta_i - \theta_i^0$ by $\pi - c_j(i, k) - c_k(i, j) - \theta_i^0$, allowing
+us to truncate the first term at this value and obtain \eqref{eq:increase}.
+\end{proof}

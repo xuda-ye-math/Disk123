@@ -1,0 +1,7 @@
+'Independent.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.edge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.original_edge' depends on axioms: [propext, Classical.choice, Quot.sound]

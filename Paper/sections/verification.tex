@@ -1,0 +1,92 @@
+\section{Computation and formal verification in Lean~4}\label{sec:verification}
+
+The proof uses finite integer tables for the profiles $f_{ij;k}, \eta_{ij}$,
+corner shares $V_i^*$, and edge transfers $W$.
+
+\subsection{Construction of the rational coefficients}
+
+The gap profiles must satisfy upper bounds imposed by triangles in
+\eqref{eq:face} and lower bounds imposed by vertex fans in \eqref{eq:edge}. For
+any fixed triangle, \eqref{eq:face} is linear in the knot values of $f$ and
+$\eta$. For any fixed marked fan and gap $h$, the coefficient of $L_v$ in
+\eqref{eq:payment} is a fixed number in $[0, 1]$, and with $\chi$ fixed the
+balance $\Psi_v$ is affine in the corner shares $V_i^*$ and transfers $W$.
+Consequently, the left side of \eqref{eq:edge} is a nonnegative linear
+combination of positive parts of affine functions, which linearizes directly by
+introducing one nonnegative slack variable per positive part.
+
+We obtained candidate shares and transfers iteratively by solving a linear
+program built from sampled gaps and marked fans, adding violated constraints in
+successive rounds while enforcing the exact cancellations
+\eqref{eq:cancellation} symbolically. With the vertex data and the first
+thirteen rows of the gap profiles ($h \Le 3/5$) fixed, we fitted the remaining
+knots to the power-diagram support region: at sampled gaps, the fans provide
+lower bounds on $f_{ij;k} + f_{ij;l}$, while testing candidate profiles on a
+grid of triangles and along the boundary of \eqref{eq:radius} supplies violated
+triangle cuts. Finally, we rounded all parameters to multiples of $10^{-5}$
+and adjusted the integer vertex coefficients at the tightest constraints. None
+of the linear-programming steps enters the proof; only the resulting integer
+tables are used.
+
+\subsection{Standalone finite-certificate verification}
+
+The numerical supplement tabulates the complete data in human-readable form
+from which two integer arrays are reconstructed deterministically: the first
+consists of $41$ rows of $25$ integers, each beginning with the scaled knot
+index $5m = 100h$ ($0 \Le m \Le 40$) followed by the $18$ integers
+$10^5 f_{ij;k}(h)$ and the $6$ integers $10^5 \eta_{ij}(h)$; the second gives
+the $18$ scaled rational corner shares $10^5 V_i^*(j, k)$ of
+Table~\ref{tab:shares} followed by all $6{,}561$ entries of $10^5 W$ in
+lexicographic order of $(i, j, k, l, a, b, c, d)$.
+
+A standalone Python and C++20 verifier checks all rational identities,
+symmetries, angle floors, short-gap knot bounds, closed-walk potentials,
+triangle subdivisions, and shared-edge interval comparisons directly from these
+two arrays using the certified arithmetic and overflow bounds detailed in
+Appendix~\ref{app:arithmetic}. Tables~\ref{tab:boxes} and~\ref{tab:words}
+report the search counts from this implementation.
+
+\subsection{Formal verification in Lean~4}
+
+The entire proof, from the definitions of planar disk packings and Lebesgue
+measure to all main theorems, has been formalized in Lean~4 (\texttt{v4.34.1})
+with Mathlib (\texttt{v4.34.1}), in the spirit of the formal proof of the
+Kepler conjecture \citep{flyspeck}, removing dependence on floating-point
+libraries, C++ compilers, and custom verification scripts. The Lean package \texttt{disk123}
+comprises $689$ Lean source files ($106{,}827$ lines) organized into the
+libraries \texttt{Engine}, \texttt{Disk123}, \texttt{Certified}, and
+\texttt{Plans}.
+
+The public entry points \texttt{Disk123.Certified.euclidean} and
+\texttt{Disk123.Certified.strict\_limit} are stated using Mathlib definitions
+alone (complex plane $\C$, closed balls, interiors, pairwise disjointness, and
+two-dimensional Lebesgue measure): \texttt{euclidean} establishes both the
+upper bound and attainment of $7\pi/24$ for upper limits in origin-centered
+round windows, while \texttt{strict\_limit} establishes the same for ordinary
+limits in arbitrary moving round windows with pairwise disjoint closed disks
+using all three radii, with no hypothesis about external computations.
+Companion theorems verify moving round upper densities
+(\texttt{Disk123.Certified.round}), moving square bounds, the two-sided defect
+criterion \eqref{eq:two}, Theorem~\ref{thm:frequencies} (including mixed
+sequences of axis-aligned squares and disks in the theorem
+\texttt{Article.mixed}, after the rotation reduction of
+Section~\ref{sec:density}),
+Theorem~\ref{thm:periodic} with the period-area spectrum \eqref{eq:areas},
+Corollary~\ref{cor:binary}, and the binary $\{1, 3\}$ lower bound in
+Table~\ref{tab:subsets}.
+
+Inside Lean, the finite potential checks of Lemmas~\ref{lem:zero}
+and~\ref{lem:tail} are verified directly in the kernel, while the large box,
+word, and interval searches supporting Propositions~\ref{prop:face}
+and~\ref{prop:edge} are discharged purely within the kernel using $521$
+proof-plan modules (\texttt{Plans.Long}, \texttt{Plans.Words}, and
+\texttt{Plans.Bands}) built from the same two integer arrays, without invoking
+native evaluation (\texttt{native\_decide}). An executable kernel dependency
+audit over the checked environment verifies that the public Euclidean density
+theorem reaches all $521$ proof-plan modules, and that the combined dependency
+closures of the enumerated main and supplementary theorem groups contain no
+partial or unsafe declarations and depend only on Lean's three standard axioms:
+propositional extensionality (\texttt{propext}), choice
+(\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
+Explicit axiom checks on the article-correspondence companion theorems return
+the same three axioms.

@@ -1,0 +1,6 @@
+PASS 1 theorem(s), 124062 reachable declarations, 521 proof-plan modules.
+Only propext, Classical.choice and Quot.sound. No dependency on Computed.
+PASS 24 theorem(s), 124984 reachable declarations, 521 proof-plan modules.
+Only propext, Classical.choice and Quot.sound. No dependency on Computed.
+PASS 45 theorem(s), 124987 reachable declarations, 521 proof-plan modules.
+Only propext, Classical.choice and Quot.sound. No dependency on Computed.

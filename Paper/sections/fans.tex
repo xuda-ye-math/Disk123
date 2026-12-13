@@ -1,0 +1,606 @@
+\section{Excess redistribution and the shared-edge bound}\label{sec:fans}
+
+Corollary~\ref{cor:geometry} bounds the global excess below by the sum of tight
+excesses $E_0(T)$ and edge supplies $F_e(h_e)$. Because $E_0(123) < 0$
+by \eqref{eq:cancellation}, we must redistribute the tight excess across
+adjacent faces so that negative vertex balances occur only when the tight
+angles around a center fail to close to $2\pi$, and then absorb the resulting
+demands into the edge supplies $F_e(h_e)$ with margin $\varepsilon h_e$.
+
+\subsection{Corner shares, edge transfers, and vertex demands}
+
+To preserve the exact cancellation $2 E_0(123) + E_0(233) = 0$ without rounding
+loss, we retain the integer multiples of $\chi$ symbolically and assign
+rational lower allocations to the remaining tight excesses (exact on types
+$123$ and $233$, and with slack at least $\varepsilon$ on the eight exceptional
+types). Let $V_i^*(j, k)$ be the entries of Table~\ref{tab:shares} divided by
+$10^5$ (symmetric in the unordered pair $jk$). Define the \emph{corner share}
+$V_i(j, k)$ by setting
+\begin{equation*}
+ V_2(1, 3) = V_2^*(1, 3) + \chi, \qquad
+ V_2(3, 3) = V_2^*(3, 3) - 2\chi,
+\end{equation*}
+and $V_i(j, k) = V_i^*(j, k)$ for all remaining pairs.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$i$ & 11 & 12 & 13 & 22 & 23 & 33\\
+\midrule
+1 & 538 & $-1232$ & $-1852$ & $-1530$ & $-4971$ & $-8942$\\
+2 & 2589 & 949 & 4256 & 2166 & 298 & $-5222$\\
+3 & $-653$ & 715 & 475 & 5114 & 2611 & 4627\\
+\bottomrule
+\end{tabular}
+\caption{Rational parts $10^5 V_i^*(j, k)$ of the corner shares by central
+radius $i$ and unordered pair $jk$.}
+\label{tab:shares}
+\end{table}
+
+We further redistribute excess along every edge $e = ij$ by an antisymmetric
+transfer depending on eight surrounding radii; throughout this section, we use
+the same letters for vertices and their radii, keeping distinct vertices
+separate even when their radii agree. Let $k$ and $l$ be the two radii opposite
+$e$, and let $a, b, c, d$ be the radii opposite the four bounding sides
+$ik, il, jk, jl$, respectively, as illustrated in Figure~\ref{fig:edge}. We credit a rational transfer $W(i, j, k, l, a, b, c, d)$
+to endpoint $i$ and $-W(i, j, k, l, a, b, c, d)$ to endpoint $j$. The numerical
+supplement tabulates $10^5 W$ as six skew-symmetric matrices (one per unordered
+pair $kl$), with row index $iab$ and column index $jcd$, from which all $3^8$
+entries are recovered via the symmetries below.
+
+\Needspace{13\baselineskip}
+\begin{lemma}\label{lem:shares}
+For every triangle $T$ of radii $i, j, k$,
+\begin{equation}\label{eq:shares}
+ V_i(j, k) + V_j(k, i) + V_k(i, j) \Le E_0(ijk) - \varepsilon I(T).
+\end{equation}
+Furthermore, the transfer function satisfies the symmetries
+\begin{equation}\label{eq:transfer}
+ W(i, j, k, l, a, b, c, d) = W(i, j, l, k, b, a, d, c)
+ = -W(j, i, k, l, c, d, a, b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For type $123$, the rational numerators in Table~\ref{tab:shares} sum to
+$-4971 + 4256 + 715 = 0$, leaving exactly $\chi = E_0(123)$. For type $233$,
+they sum to $-5222 + 2 \cdot 2611 = 0$, leaving $-2\chi = E_0(233)$. On each of
+the eight exceptional types, all three shares are rational; comparing their sum
+against the certified lower bound for $E_0(ijk)$ computed at $m = 0$ in
+Lemma~\ref{lem:short} yields a minimum margin of
+\begin{equation*}
+ \frac{73719311}{600000000000} > \frac{1}{10000} = \varepsilon.
+\end{equation*}
+Both symmetries in \eqref{eq:transfer} are verified directly over all
+$3^8 = 6{,}561$ tuples.
+\end{proof}
+
+\input{figures/edge}
+
+Around any vertex $v$ of radius $i$ and degree $\ell \Ge 3$ in the
+triangulation, record two cyclic words $w = (w_0, \ldots, w_{\ell-1})$ and
+$u = (u_0, \ldots, u_{\ell-1})$ with indices taken modulo $\ell$, where $w_z$ is
+the radius of the $z$th neighbor in cyclic order and $u_z$ is the radius across
+the outer edge joining neighbors $z$ and $z + 1$. We call $(i, w, u)$ a \emph{fan}, and consider abstract fans with arbitrary
+cyclic words over $\{1, 2, 3\}$; an abstract fan is \emph{admissible} if
+\begin{equation}\label{eq:admissible}
+ \sum_{z=0}^{\ell-1} c_i(w_z, w_{z+1}) \Le 2\pi.
+\end{equation}
+By Lemmas~\ref{lem:mesh} and~\ref{lem:floor}, every geometric fan in our
+triangulation is admissible; since every angle floor $c_i(j, k)$ in
+Table~\ref{tab:floor} is at least $1/4$, every admissible fan satisfies
+$\ell \Le 25$.
+
+The radial edge from $v$ to neighbor $z$ carries the transfer
+\begin{equation}\label{eq:Wz}
+ W_z = W(i, w_z, w_{z-1}, w_{z+1}, w_{z-2}, w_{z+2}, u_{z-1}, u_z).
+\end{equation}
+Define the \emph{balance} $\Psi_v$ and the \emph{tight angle defect} $\Delta_v$
+of the fan at $v$ by
+\begin{equation}\label{eq:balance}
+ \Psi_v = \sum_{z=0}^{\ell-1} \bigl(V_i(w_z, w_{z+1}) + W_z\bigr), \qquad
+ \Delta_v = 2\pi - \sum_{z=0}^{\ell-1} \theta_i^0(w_z, w_{z+1}).
+\end{equation}
+By the first identity in \eqref{eq:transfer}, reversing the cyclic orientation
+of the fan preserves both $\Psi_v$ and $\Delta_v$. By the second identity, the
+two opposite transfers along every edge cancel when summed over all vertices in
+a period, so summing \eqref{eq:shares} yields
+\begin{equation}\label{eq:balances}
+ \sum_T E_0(T) \Ge \varepsilon M + \sum_v \Psi_v.
+\end{equation}
+
+As an illustration at a unit center ($i = 1$), the fan $w = 2323$, $u = 3333$
+occurring in the rectangular packing has four right angles ($\Delta_v = 0$),
+four corner shares $-4971/10^5$, and transfers $3442/10^5$ and $6500/10^5$
+twice each, so $\Psi_v = 0$ as well. By contrast, rearranging the same multiset
+of neighbors to $w = 2233$ with $u = 3333$ yields a negative balance
+$\Psi_v = -2078/10^5$, but its tight angle sum
+$\arccos(1/9) + \pi + \arccos(-1/8)$ strictly exceeds $2\pi$ ($\Delta_v < 0$),
+forcing positive gaps on incident edges to shrink the angles.
+
+To charge a negative balance to the edges capable of supplying the required
+angular change, define the vertex shortfall $L_v = [-\Psi_v]_+$. An edge
+$e = ij$ with opposite vertices $k, l$ affects the angle at a vertex $v$ only
+when $v \in \{i, j, k, l\}$. Let $g_{v,e}(h)$ be the single-edge angular
+response bound from Table~\ref{tab:changes} in the direction required by the
+sign of $\Delta_v$ (interchanging $i, j$ for the second endpoint and $k, l$ for
+the second opposite vertex, and setting $g_{v,e}(h) = 0$ whenever $\Delta_v = 0$
+or $v \notin \{i, j, k, l\}$).
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Role of $v$ & $\Delta_v < 0$ & $\Delta_v > 0$\\
+\midrule
+Endpoint $i$ & $\rho^-_{ij;k} + \rho^-_{ij;l}$ & $\rho^+_{ij;k} + \rho^+_{ij;l}$\\
+Opposite vertex $k$ & $0$ & $\vartheta_{ij;k}$\\
+\bottomrule
+\end{tabular}
+\caption{Single-edge angular response bounds $g_{v,e}(h)$ from
+\eqref{eq:decrease} and \eqref{eq:increase}, indexed by the role of $v$
+relative to edge $e = ij$ (with opposite vertices $k, l$) and the sign of
+$\Delta_v$. All functions are evaluated at $h$.}
+\label{tab:changes}
+\end{table}
+
+Assign to vertex $v$ on edge $e$ the nonnegative \emph{payment}
+\begin{equation}\label{eq:payment}
+ \psi_{v,e}(h) =
+ \begin{cases}
+  \min\bigl(L_v,\; L_v g_{v,e}(h) / |\Delta_v|\bigr), & \Delta_v \ne 0,\\
+  0, & \Delta_v = 0.
+ \end{cases}
+\end{equation}
+The same formula applies to any abstract fan once a neighbor is marked for the
+endpoint role or a consecutive pair is marked for the opposite role.
+
+\begin{lemma}\label{lem:demand}
+In every geometric fan with $\Delta_v \ne 0$,
+\begin{equation}\label{eq:demand}
+ \sum_e g_{v,e}(h_e) \Ge |\Delta_v|, \qquad
+ \Psi_v + \sum_e \psi_{v,e}(h_e) \Ge 0,
+\end{equation}
+where each sum ranges over the radial and opposite edges of one planar lift of
+the fan, counted once each.
+\end{lemma}
+
+\begin{proof}
+Let $\theta_z$ denote the interior angle at $v$ between neighbors $z$ and
+$z + 1$, and write $\theta_z^0 = \theta_i^0(w_z, w_{z+1})$. Because the actual
+angles around $v$ sum to $2\pi$ by Lemma~\ref{lem:mesh}, the net angle change
+$\sum_z (\theta_z - \theta_z^0)$ equals $\Delta_v$. If
+$\Delta_v > 0$, summing \eqref{eq:increase} of Lemma~\ref{lem:angles} over all
+incident faces counts each radial edge twice (once from each incident face) and
+each opposite edge once; if $\Delta_v < 0$, summing \eqref{eq:decrease}
+involves only the radial edges. In both cases this yields the first inequality
+of \eqref{eq:demand}.
+
+Dividing that inequality by $|\Delta_v|$ shows that the nonnegative ratios
+$g_{v,e}(h_e)/|\Delta_v|$ sum to at least $1$. Truncating each ratio at $1$
+preserves the sum being at least $1$, since either no term is truncated or a
+single truncated term already contributes $1$. Multiplying by $L_v$ gives
+$\sum_e \psi_{v,e}(h_e) \Ge L_v \Ge -\Psi_v$, which establishes the second
+bound.
+\end{proof}
+
+\subsection{Zero-defect balances, tail bounds, and outer-word minimization}
+
+Controlling the vertex payments in \eqref{eq:payment} requires showing that
+every fan with $\Delta_v = 0$ already satisfies $\Psi_v \Ge 0$, and then
+obtaining tight upper bounds on $L_v$ and $L_v/|\Delta_v|$ over all admissible
+fans with $\Delta_v \ne 0$ and $\Psi_v < 0$.
+
+Fix a central radius $i \in \{1, 2, 3\}$. Consider the directed graph on the
+$3^5 = 243$ five-letter states $(a, k, j, l, c) \in \{1, 2, 3\}^5$ with one arc
+for each $7$-tuple $(j, k, l, a, b, c, d) \in \{1, 2, 3\}^7$,
+\begin{equation}\label{eq:arc}
+ (a, k, j, l, c) \longrightarrow (k, j, l, b, d).
+\end{equation}
+Traversing the successive $7$-tuples in \eqref{eq:Wz} around any fan traces a
+closed walk in this digraph, because the four consecutive neighbors and outer
+letter entering the target state match the initial state of the next step. Suppose every arc $s \to t$ carries a weight bounded below by $m(s, t)$, and
+vertex potentials $\mu$ satisfy
+\begin{equation}\label{eq:potential}
+ \mu(t) - \mu(s) \Le m(s, t).
+\end{equation}
+Then every closed walk has nonnegative total weight, since the potential
+differences telescope around any cycle. In each application
+below, Bellman--Ford relaxation (at most $243$ passes) produces explicit
+integer potentials $\mu$ whose feasibility \eqref{eq:potential} is verified
+directly on every arc.
+
+\begin{lemma}\label{lem:zero}
+Every abstract fan with $|\Delta_v| \Le 10^{-7}$ satisfies $\Psi_v \Ge 0$.
+\end{lemma}
+
+\begin{proof}
+Let $m_{jk}$ denote the multiplicity of the unordered adjacent pair $jk$ in the
+cyclic word $w$. Table~\ref{tab:micro} lists lower bounds $b_{i,jk}$ in
+microradians for $\theta_i^0(j, k)$, verified by comparing
+$\mathrm{cs}_9(b_{i,jk}/10^6)$ and $\mathrm{cs}_8((b_{i,jk} + 1)/10^6)$
+against \eqref{eq:tight} via \eqref{eq:cosine}; adding $1$ gives an upper bound.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$i$ & 11 & 12 & 13 & 22 & 23 & 33\\
+\midrule
+1 & 1047197 & 1230959 & 1318116 & 1459455 & 1570796 & 1696124\\
+2 & 679673 & 841068 & 927295 & 1047197 & 1159279 & 1287002\\
+3 & 505360 & 643501 & 722734 & 823033 & 927295 & 1047197\\
+\bottomrule
+\end{tabular}
+\caption{Lower endpoints $b_{i,jk}$ in microradians for the tight angle
+$\theta_i^0(j, k)$ by central radius $i$ and unordered neighbor pair $jk$.}
+\label{tab:micro}
+\end{table}
+
+Using $3.141592 < \pi < 3.141593$, the condition $|\Delta_v| \Le 10^{-7}$
+forces $m = (m_{jk})$ to obey
+\begin{equation*}
+ \sum_{jk} b_{i,jk} m_{jk} \Le 6283186.1, \qquad
+ \sum_{jk} (b_{i,jk} + 1) m_{jk} \Ge 6283183.9.
+\end{equation*}
+In particular, $\sum_{jk} m_{jk}$ is at most $6$, $9$, or $12$ for
+$i = 1, 2, 3$, respectively. Exhaustive enumeration over all nonnegative
+integer vectors with sum at most $6$, $9$, or $12$ shows that only the pair
+sets and linear relations listed in Table~\ref{tab:replace} can satisfy both
+inequalities.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}clclr@{}}
+\toprule
+$i$ & Allowed pairs & Count relation & Replacements & Arcs\\
+\midrule
+1 & $11, 23$ & None & $538, -4971$ & 27\\
+2 & $13, 22, 33$ & $m_{13} = 2m_{33}$ & $1645, 2166, 0$ & 126\\
+3 & $12, 23, 33$ & $m_{12} = m_{23}$ & $3326, 0, 4627$ & 261\\
+\bottomrule
+\end{tabular}
+\caption{Admissible neighbor-pair subsets and count relations for
+$|\Delta_v| \Le 10^{-7}$, together with sum-preserving integer replacements for
+$10^5 V_i(j, k)$ and the number of retained arcs in \eqref{eq:arc}.}
+\label{tab:replace}
+\end{table}
+
+Because of the linear count relations in Table~\ref{tab:replace}, replacing
+$10^5 V_i(j, k)$ by the tabulated integers leaves the cyclic sum
+$10^5 \sum_z V_i(w_z, w_{z+1})$ unchanged: for $i = 2$, the $\chi$
+terms cancel identically ($m_{13}\chi - 2m_{33}\chi = 0$) and
+$2 \cdot 4256 - 5222 = 2 \cdot 1645$, while for $i = 3$ we use
+$715 + 2611 = 3326$. Restricting \eqref{eq:arc} to arcs whose four
+consecutive pairs $ak, kj, jl, lb$ all belong to the allowed subset, and
+assigning each arc its replacement share for $jl$ plus
+$10^5 W(i, j, k, l, a, b, c, d)$, we verify \eqref{eq:potential} on all
+retained arcs, proving $10^5 \Psi_v \Ge 0$.
+\end{proof}
+
+Before enumerating all remaining words with negative balance, we cut off the
+tail of very large negative angle defects at radii $i = 2, 3$ by a single
+closed-walk potential argument.
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:tail}
+Set $(\beta_2, K_2) = (0.056, 7)$ and $(\beta_3, K_3) = (0.051, 4)$. For
+$i \in \{2, 3\}$, every abstract fan with $\Delta_v < -K_i$ satisfies
+\begin{equation}\label{eq:tail}
+ \frac{L_v}{|\Delta_v|} \Le \beta_i\bigl(1 + 2\pi / K_i\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assign to every arc of the full $243$-state digraph \eqref{eq:arc} the weight
+\begin{equation*}
+ V_i(j, l) + W(i, j, k, l, a, b, c, d) + \beta_i \theta_i^0(j, l),
+\end{equation*}
+converted to a certified integer lower bound at scale $10^{-10}$ by keeping the
+rational shares and transfers exact while rounding the signed $\chi$ term and
+$\beta_i \theta_i^0(j, l)$ downward via Appendix~\ref{app:arithmetic}. Checking
+the potential inequality \eqref{eq:potential} across all $2{,}187$ arcs for each
+$i \in \{2, 3\}$ proves that every closed walk has nonnegative total weight,
+which reads $\Psi_v + \beta_i(2\pi - \Delta_v) \Ge 0$. Taking positive parts
+of $-\Psi_v$ and dividing by $|\Delta_v| > K_i$ yields \eqref{eq:tail}.
+\end{proof}
+
+When $\Delta_v < -K_i$, an opposite vertex demands zero by
+Table~\ref{tab:changes}, while an endpoint demand is controlled directly by
+\eqref{eq:tail} inside \eqref{eq:payment}.
+
+For every fan outside Lemma~\ref{lem:tail}, the tight angle defect $\Delta_v$
+depends solely on the inner cyclic word $w$, whereas the balance $\Psi_v$ also
+depends on the outer word $u$. To minimize $\Psi_v$ exactly over all
+unspecified letters of $u$, fix $i$ and $w$ of length $\ell \Ge 3$, let $s$ be
+the total integer coefficient of $\chi$ across the corner shares
+$V_i(w_z, w_{z+1})$, and at each position $z \pmod{\ell}$ write
+$(a, k, j, l, b) = (w_{z-2}, w_{z-1}, w_z, w_{z+1}, w_{z+2})$. Define
+$3 \times 3$ matrices $\mathbf{M}_z$ indexed by $\{1, 2, 3\}$ and the
+min-plus matrix product $\otimes$ by
+\begin{equation*}
+ \mathbf{M}_z(c, d) = V_i^*(j, l) + W(i, j, k, l, a, b, c, d), \qquad
+ (\mathbf{A} \otimes \mathbf{B})(p, q) = \min_{r \in \{1, 2, 3\}}
+ \bigl(\mathbf{A}(p, r) + \mathbf{B}(r, q)\bigr),
+\end{equation*}
+whose identity has $0$ on the diagonal and $+\infty$ off the diagonal.
+
+\begin{lemma}\label{lem:matrices}
+For fixed $i$ and $w$, the minimum of $\Psi_v$ over all outer words $u$ equals
+$s\chi$ plus the least diagonal entry of
+$\mathbf{M}_0 \otimes \cdots \otimes \mathbf{M}_{\ell-1}$. If four consecutive
+outer letters $u_{z-2}, u_{z-1}, u_z, u_{z+1}$ are prescribed to equal
+$e_0, c, d, f_0$, then the minimum of $\Psi_v$ over the remaining letters of
+$u$ (taken as $+\infty$ when the prescription is inconsistent at $\ell = 3$) is
+\begin{equation}\label{eq:four}
+ s\chi + \mathbf{M}_{z-1}(e_0, c) + \mathbf{M}_z(c, d)
+   + \mathbf{M}_{z+1}(d, f_0)
+   + \bigl(\mathbf{M}_{z+2} \otimes \cdots \otimes \mathbf{M}_{z+\ell-2}\bigr)(f_0, e_0),
+\end{equation}
+where the final product has $\ell - 3$ factors.
+\end{lemma}
+
+\begin{proof}
+At step $z$, the transfer \eqref{eq:Wz} depends on the outer word only through
+the adjacent pair $(u_{z-1}, u_z)$, so $\mathbf{M}_z(u_{z-1}, u_z)$ is
+precisely the rational contribution of position $z$ to \eqref{eq:balance}.
+Unrolling the cyclic word along an open path of $q - p + 1$ steps with
+independent boundary states $r_1, r_2$, induction on the path length shows that
+$(\mathbf{M}_{p} \otimes \cdots \otimes \mathbf{M}_{q})(r_1, r_2)$ is the
+minimum rational cost of assigning the intermediate states between $r_1$ and
+$r_2$. Taking the minimum diagonal entry of the full $\ell$-factor product
+identifies the two endpoints and closes the cycle. Fixing $(u_{z-2}, u_{z-1}, u_z, u_{z+1})$
+determines the three steps $z - 1, z, z + 1$ and leaves a path of $\ell - 3$
+steps from $f_0$ back to $e_0$; for $\ell = 3$ the empty product is the
+min-plus identity, enforcing $e_0 = f_0$. Adding the $u$-independent term
+$s\chi$ gives both formulas.
+\end{proof}
+
+We now capture every admissible inner word $w$ outside Lemma~\ref{lem:tail} by
+an exhaustive prefix tree. Each word is generated starting from a minimal
+letter $w_0 \in \{1, 2, 3\}$ and appending only letters at least $w_0$. A
+prefix is pruned as soon as the certified lower sum of angle floors
+$c_i(w_z, w_{z+1})$ over its fixed adjacent pairs exceeds $2\pi$, or (for
+$i \in \{2, 3\}$) as soon as the certified lower sum of tight angles
+$\theta_i^0(w_z, w_{z+1})$ exceeds $2\pi + K_i$. Because every omitted angle is
+positive, no admissible word outside Lemma~\ref{lem:tail} can be pruned. At
+every length $\ell \Ge 3$, closure is tested by adding the wraparound pair
+$(w_{\ell-1}, w_0)$ and retaining only the lexicographically least cyclic
+rotation (keeping both orientations). By \eqref{eq:admissible}, $\ell \Le 25$, so this finite tree visits all
+required words.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$i$ & Words & $\Delta_v < 0$ & Interval contains $0$ & $\Delta_v > 0$\\
+\midrule
+1 & 4,216 & 4,174 & 2 & 40\\
+2 & 177,156 & 176,909 & 3 & 244\\
+3 & 320,312 & 318,832 & 4 & 1,476\\
+\bottomrule
+\end{tabular}
+\caption{Closed inner words retained by the angle-floor and tail tests, counted
+up to cyclic rotation and grouped by the sign of the certified interval for
+$\Delta_v$ prior to balance filtering.}
+\label{tab:words}
+\end{table}
+
+For each retained word in Table~\ref{tab:words}, we compute a certified
+interval for $\Delta_v$ and the unrestricted minimum balance from
+Lemma~\ref{lem:matrices} (combining the exact coefficient $s$ before rounding
+$s\chi$ downward). On all nine words whose defect interval contains zero, the
+certified lower balance is nonnegative, so they contribute zero payment without
+needing to resolve whether $\Delta_v = 0$. For each remaining word with negative unrestricted lower balance, we evaluate
+\eqref{eq:four} at every marked position for all $3^4$ assignments to the four
+consecutive outer letters. Letting $\Psi_*$ denote the resulting certified lower bound on
+$\Psi_v$ and $\Delta_* > 0$ the certified lower bound on $|\Delta_v|$, we
+record the upward-rounded pair (in units of $10^{-10}$)
+\begin{equation}\label{eq:pair}
+ \bigl([-\Psi_*]_+,\; [-\Psi_*]_+ / \Delta_*\bigr),
+\end{equation}
+which bounds $(L_v, L_v / |\Delta_v|)$ simultaneously from above for every
+completion of the prescribed local letters. We omit zero shortfalls and omit
+positive-defect endpoint records unless $i = 3$, $j = 1$, and at least one
+opposite radius is $3$, since all other positive endpoint responses vanish by
+\eqref{eq:plus}.
+
+\subsection{Compatible four-fan matching and the edge bound}
+
+Returning to the four vertices $i, j, k, l$ around an edge $e = ij$ in
+Figure~\ref{fig:edge}, observe that the four fans overlap not only on the eight
+circled radii $(i, j, k, l, a, b, c, d)$, but also on four pairs of further
+neighboring radii. Across the two sides $ia$ and $ka$ of triangle $ika$, record
+the two opposite radii in that order as the pair $\mathcal{A} \in \{1, 2, 3\}^2$;
+define $\mathcal{B}, \mathcal{C}, \mathcal{D}$ analogously across $(ib, lb)$,
+$(jc, kc)$, and $(jd, ld)$.
+
+Orienting the fan at endpoint $i$ so that $j$ lies between $k$ and $l$ at mark
+$z$, the local words read
+\begin{equation*}
+ (w_{z-2}, w_{z-1}, w_z, w_{z+1}, w_{z+2}) = (a, k, j, l, b), \qquad
+ (u_{z-1}, u_z) = (c, d),
+\end{equation*}
+and the shared labels are $\mathcal{A} = (w_{z-3}, u_{z-2})$ and
+$\mathcal{B} = (w_{z+3}, u_{z+1})$. At the opposite vertex $k$, marking the
+consecutive pair $(i, j)$ at $(z, z + 1)$ gives
+\begin{equation*}
+ (w_{z-1}, w_z, w_{z+1}, w_{z+2}) = (a, i, j, c), \qquad u_z = l,
+\end{equation*}
+with shared labels $\mathcal{A} = (u_{z-1}, w_{z-2})$ and
+$\mathcal{C} = (u_{z+1}, w_{z+3})$. Table~\ref{tab:matching} summarizes these
+readings.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Center & Prescribed radii & Shared labels\\
+\midrule
+$i$ & $(i, j, k, l, a, b, c, d)$ & $\mathcal{A}, \mathcal{B}$\\
+$j$ & $(j, i, k, l, c, d, a, b)$ & $\mathcal{C}, \mathcal{D}$\\
+$k$ & $(k, a, i, j, c, l)$     & $\mathcal{A}, \mathcal{C}$\\
+$l$ & $(l, b, i, j, d, k)$     & $\mathcal{B}, \mathcal{D}$\\
+\bottomrule
+\end{tabular}
+\caption{Local radii and shared label pairs read at a marked edge $e = ij$ in
+each of the four incident fans.}
+\label{tab:matching}
+\end{table}
+
+We call four marked abstract fans \emph{compatible} if their prescribed radii
+and shared labels match according to Table~\ref{tab:matching}. By
+Lemma~\ref{lem:mesh}, the four geometric fans around any edge of the
+triangulation are always compatible (even if some outer vertices coincide in
+the plane): the predecessor of $k$ around $i$ is the vertex $a$ across $ik$
+from $j$, which is simultaneously the predecessor of $i$ around $k$, and
+crossing $ia$ and $ka$ yields the exact same ordered pair $\mathcal{A}$ in both
+fans; reversing a cyclic orientation leaves balances unchanged by
+\eqref{eq:transfer}.
+
+Independent maximization over the four fans can exceed the available edge
+supply. Consider the radius list
+$(i, j, k, l, a, b, c, d) = (1, 1, 1, 1, 3, 3, 3, 3)$ at gap $h = 1/10$. By
+\eqref{eq:F}, the available edge budget after reserving $\varepsilon h$ is
+$2 \cdot 0.05044 - 0.00001 = 0.10087$. Take the admissible abstract fans
+$w = 11331$, $u = 31113$ at both endpoints $i, j$, and $w = 1133$, $u = 1212$
+at both opposite vertices $k, l$ (each marked at position $0$). These four fans
+agree on all eight circled radii. Setting $t_0 = \pi/3$,
+$\beta_0 = \arccos(1/4)$, and $\gamma_0 = \arccos(-1/8)$, the two endpoints
+have balance $-0.11070$ with defect $4t_0 - 2\beta_0 - \gamma_0 < 0$, while the
+two opposite vertices have balance $-0.12590$ with defect
+$5t_0 - 2\beta_0 - \gamma_0 > 0$. All four response terms in
+Table~\ref{tab:changes} equal $g = 2\bigl(t_0 - \arccos(21/40)\bigr)$ because
+the apex-angle increase equals twice the base-angle decrease, and neither
+truncation in \eqref{eq:payment} is active. Summing the four payments gives
+\begin{equation*}
+ 2g \biggl(\frac{0.11070}{2\beta_0 + \gamma_0 - 4t_0}
+   + \frac{0.12590}{5t_0 - 2\beta_0 - \gamma_0}\biggr) > 0.10602 > 0.10087.
+\end{equation*}
+However, these fans are incompatible: $\mathcal{A} = (3, 1)$ at $i$ whereas
+$\mathcal{A} = (2, 3)$ at $k$.
+
+The shared labels give the required bound for this edge. At either endpoint,
+the five prescribed consecutive neighbors read $31113$ centered at the mark, ruling out
+$\ell = 3$, forcing $1131$ at $\ell = 4$ (which has $\Delta_v > 0$ and zero
+endpoint demand), and forcing $11331$ at $\ell = 5$. For $\ell \Ge 6$, the two
+prescribed radius-$3$ neighbors are separated in both directions, so at least
+four angles are at least $\beta_0$ and the remaining $\ell - 4$ are at least
+$t_0$; since the least transfer at $i = 1$ is $-8347/10^5$, Table~\ref{tab:shares}
+yields
+\begin{equation*}
+ 10^5 \Psi_v \Ge 2 \cdot 538 - 2 \cdot 1852 - (\ell - 4)8942 - 8347\ell
+ = 33140 - 17289\ell,
+\end{equation*}
+bounding the endpoint payment by
+\begin{equation*}
+ \frac{(17289\ell - 33140)g}{10^5\bigl((\ell - 6)t_0 + 4(\beta_0 - t_0)\bigr)}
+ < 0.03794 \qquad (\ell \Ge 6).
+\end{equation*} At an opposite vertex, $\ell \Ge 5$ forces tight angle
+sum at least $4\beta_0 + (\ell - 4)t_0 > 2\pi$ and zero demand, leaving only
+$113$ and $1133$. Enumerating the $27 + 9 + 27$ valid outer words shows that an
+endpoint payment stays below $0.04491$ in general and below $0.03959$ unless
+both its labels equal $(3, 1)$, while an opposite payment stays below $0.00812$
+in general and below $0.00040$ when both labels equal $(3, 1)$. If all four labels equal $(3, 1)$, the total payment is bounded by the first
+inequality below; otherwise at least one endpoint takes the smaller bound,
+giving the second:
+\begin{align*}
+ 2(0.04491 + 0.00040) &= 0.09062 < 0.10087, \\
+ 0.03959 + 0.04491 + 2(0.00812) &= 0.10074 < 0.10087.
+\end{align*}
+
+To verify the shared-edge bound uniformly across all $h \in (0, 2)$, we divide
+by $h$ and work on closed subintervals $[a_*, b_*] \subset [0, 2]$ contained
+within a single linear-interpolation segment of $F_e$, evaluating all
+normalized bounds over $h \in [a_*, b_*] \cap (0, 2)$. On such a subinterval, $F_e(h)/h$ has the form $p_0 + q_0 / h$, so its infimum
+over $[a_*, b_*] \cap (0, 2)$ equals the smaller endpoint value of its
+continuous extension on $[a_*, b_*]$, or the value at $b_*$ alone when
+$a_* = 0$ since $F_e(0) = 0$. For a recorded upper pair $(l_*, r_*)$ from \eqref{eq:pair} and
+an upper bound $G$ on $g_{v,e}(h)/h$ over $[a_*, b_*] \cap (0, 2)$, equation
+\eqref{eq:payment} implies
+\begin{equation}\label{eq:normalized}
+ \frac{\psi_{v,e}(h)}{h} \Le \min\bigl(l_* / a_*,\; r_* G\bigr),
+\end{equation}
+omitting the first entry when $a_* = 0$. To construct $G$, bound $\varrho(h)/h$ for each summand $\varrho$ of $g_{v,e}$
+from above by two methods and take the smaller result: when $a_* > 0$, monotonicity (Lemma~\ref{lem:monotone}) gives
+$\varrho(h)/h \Le \varrho(b_*)/a_*$; additionally, because each $\varrho$ is
+continuous and piecewise smooth on $[0, 2)$, if $m_* \Ge 0$ bounds its right
+derivative from above on $[a_*, b_*] \cap (0, 2)$, then integration gives
+\begin{equation*}
+ \frac{\varrho(h)}{h} \Le \frac{\varrho(a_*) + (h - a_*) m_*}{h},
+\end{equation*}
+whose supremum over $[a_*, b_*] \cap (0, 2)$ equals the larger endpoint value
+of its continuous extension on $[a_*, b_*]$ (reducing to $m_*$ when $a_* = 0$).
+By \eqref{eq:angle-derivative}, the derivatives of the nonconstant branches of
+$\rho^-$, $\rho^+$, and $\vartheta$ at $x = i + j + h$, $y = j + k$,
+$z = i + k$ are
+\begin{equation*}
+ \frac{x^2 + y^2 - z^2}{4xA}, \qquad
+ -\frac{x^2 + y^2 - z^2}{4xA}, \qquad
+ \frac{x}{2A},
+\end{equation*}
+respectively, while all remaining branches are constant. Taking the positive
+part of an interval upper endpoint yields a valid slope bound $m_*$ whenever
+the area enclosure stays strictly positive; otherwise we use $\varrho(b_*)/a_*$
+alone, since $a_* > 0$ wherever $A$ can vanish.
+
+\begin{proposition}\label{prop:edge}
+For every quadruple of compatible admissible fans around an edge $e$ and every
+$h \in [0, 2)$,
+\begin{equation}\label{eq:edge}
+ \psi_{i,e}(h) + \psi_{j,e}(h) + \psi_{k,e}(h) + \psi_{l,e}(h)
+ \Le F_e(h) - \varepsilon h.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At $h = 0$ every term vanishes. For $h \in (0, 2)$, we certify
+$\sum_{v \in \{i,j,k,l\}} \psi_{v,e}(h)/h \Le F_e(h)/h - \varepsilon$ across
+all $3^8$ radius lists and all $40$ linear-interpolation segments of $[0, 2]$.
+
+For each radius list and shared-label pair in Table~\ref{tab:matching}, we
+collect the upper pairs \eqref{eq:pair} from the word catalog separately for
+endpoints of each defect sign and for opposite vertices of positive defect. At
+an opposite mark, we also minimize over the first of the four prescribed outer
+letters in \eqref{eq:four}, since it enters neither the radius list nor the
+shared labels. Because \eqref{eq:normalized} is nondecreasing in both entries, any pair dominated coordinatewise by another is discarded. We take the maximum of \eqref{eq:normalized} over each surviving Pareto list
+(with an empty list contributing $0$). At endpoints we take the larger of the
+two defect signs and include the label-independent tail bound
+$\beta_i(1 + 2\pi / K_i) G$ from Lemma~\ref{lem:tail} for negative endpoint
+defects at $i \in \{2, 3\}$. This yields certified upper bounds
+$p_i(\mathcal{A}, \mathcal{B})$, $p_j(\mathcal{C}, \mathcal{D})$,
+$p_k(\mathcal{A}, \mathcal{C})$, and $p_l(\mathcal{B}, \mathcal{D})$ for
+$\psi_{v,e}(h)/h$ on $[a_*, b_*] \cap (0, 2)$.
+
+To bound the compatible sum efficiently, we first check the unconstrained sum
+of the four label-wise maxima. Whenever this loose sum fails to clear
+$F_e(h)/h - \varepsilon$, we evaluate the exact compatible maximum
+\begin{equation*}
+ \max_{\mathcal{A}, \mathcal{D}} \Bigl(
+   \max_{\mathcal{B}} \bigl(p_i(\mathcal{A}, \mathcal{B})
+     + p_l(\mathcal{B}, \mathcal{D})\bigr)
+   + \max_{\mathcal{C}} \bigl(p_j(\mathcal{C}, \mathcal{D})
+     + p_k(\mathcal{A}, \mathcal{C})\bigr)\Bigr),
+\end{equation*}
+which exploits the conditional independence of $\mathcal{B}$ and $\mathcal{C}$
+given $(\mathcal{A}, \mathcal{D})$. If the upward-rounded compatible maximum
+(in units of $10^{-10}$) still exceeds the downward-rounded lower bound for
+$F_e(h)/h - \varepsilon$, the subinterval $[a_*, b_*]$ is bisected and both
+halves are tested recursively.
+
+Grouping lists by $(i, j, k, l)$, the verification visits $5{,}228$
+subintervals and performs $264{,}848$ list-interval comparisons (of which
+$15{,}870$ invoke the shared-label coupling), terminating at maximum bisection depth~$5$. The smallest certified margin between the lower bound on $F_e(h)/h$ and the
+upper payment sum is \mbox{$1{,}015{,}620 \times 10^{-10}$}, strictly exceeding
+$\varepsilon = 10^{-4}$.
+Multiplying by $h$ proves \eqref{eq:edge}.
+\end{proof}

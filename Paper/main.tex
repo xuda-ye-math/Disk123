@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{graphicx,booktabs,array,tabularx}
+\usepackage{amsthm}
+\usepackage{needspace}
+\usepackage{authblk}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\definecolor{darkgreen}{RGB}{0,98,63}
+\definecolor{ink}{RGB}{27,45,60}
+\definecolor{largefill}{RGB}{181,213,235}
+\definecolor{mediumfill}{RGB}{251,205,131}
+\definecolor{smallfill}{RGB}{102,190,165}
+\definecolor{accent}{RGB}{161,42,58}
+\usepackage[colorlinks=true,linkcolor=red,citecolor=darkgreen,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Maximum Density of Disk Packings with Radii 1, 2 and 3},
+  pdfauthor={Xuda Ye}
+}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\newcommand{\doi}[1]{\mbox{doi:~\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ind}{\mathbf 1}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Maximum Density of Disk Packings with Radii 1, 2 and 3}
+\author{Xuda Ye}
+\affil{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the maximum upper density of a packing of the Euclidean plane by
+disks of radii $1$, $2$, and $3$ is $7\pi/24$, with no restriction on the
+proportions of the three sizes, and that the same value is attained as an
+ordinary limit even when all closed disks are pairwise disjoint. Along any
+sequence of squares or disks whose areas tend to infinity and whose covered
+fractions tend to $7\pi/24$, the number of centers of each radius per unit area
+converges to $1/48$. We also
+classify all doubly periodic maximizers up to rigid motion by periodic sign
+sequences encoding the shifts between successive rows of alternating large and
+medium disks.
+
+\medskip
+\noindent\textbf{Keywords:} disk packing, unequal radii, packing density, power diagram, rigidity, formal verification.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 52C15, 05B40, 68U05, 68V20.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/rows}
+\input{sections/diagram}
+\input{sections/triangles}
+\input{sections/fans}
+\input{sections/density}
+\input{sections/periods}
+\input{sections/verification}
+
+\appendix
+\input{sections/arithmetic}
+
+\bibliographystyle{plainnat}
+\Needspace{6\baselineskip}
+{\small\setlength{\RaggedRightRightskip}{0pt plus 4em}\RaggedRight\setlength{\bibsep}{1.5pt plus 0.5pt}\bibliography{references}}
+\end{document}

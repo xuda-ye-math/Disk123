@@ -1,0 +1,43 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.87,color=ink,font=\small,line cap=round]
+  \foreach \x/\y in {-1.6/0,1.6/0,0/1.2,0/-3}{
+    \draw[fill=smallfill!45,line width=.4pt] (\x,\y) circle[radius=1cm];
+  }
+  \draw[thick] (-1.6,0) -- (0,1.2) -- (1.6,0) -- (0,-3) -- cycle;
+  \draw[thick] (-1.6,0) -- (1.6,0);
+  \draw[densely dashed] (0,1.2) -- (0,-3);
+  \foreach \x/\y in {-1.6/0,1.6/0,0/1.2,0/-3}{
+    \fill (\x,\y) circle[radius=1.6pt];
+  }
+  \node at (-.30,.53) {$T$};
+  \node at (-.49,-1.02) {$T'$};
+  \node[above] at (.86,0) {$e$};
+  \draw[accent,very thick] (0,{-7/15}) -- (0,{-161/150});
+  \fill[accent] (0,{-7/15}) circle[radius=1.8pt]
+    node[right=1pt] {$\omega_T$};
+  \fill[accent] (0,{-161/150}) circle[radius=1.8pt]
+    node[right=2pt] {$\omega_{T'}$};
+  \begin{scope}[shift={(7.15,1.0)}]
+    \draw[ink!65] (-2.7,0) -- (2.7,0) node[right] {$e$};
+    \draw[ink!65,densely dashed] (0,.67) -- (0,-4.9);
+    \draw[accent,line width=1pt] (0,{-4*7/15}) -- (0,{-4*161/150});
+    \foreach \h/\side in {-70/-1,-161/1}{
+      \draw[dotted] (0,{4*\h/150}) -- ({1.65*\side},{4*\h/150});
+      \fill[accent] (0,{4*\h/150}) circle[radius=2pt];
+    }
+    \node[right=2pt] at (0,{-4*7/15}) {$\omega_T$};
+    \node[left=2pt] at (0,{-4*161/150}) {$\omega_{T'}$};
+    \draw[-{Latex[length=4pt]}] (-1.65,0) -- (-1.65,{-4*7/15})
+      node[midway,left=2pt] {$H_{T,e}$};
+    \draw[-{Latex[length=4pt]}] (1.65,0) -- (1.65,{-4*161/150})
+      node[midway,right=2pt] {$H_{T',e}$};
+    \node[above=1pt] at (0,.67) {Equal-power line};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two triangles of unit disk centers and an enlargement along the
+equal-power line. The arrows measure the vertical distances from the common
+side to the levels of the two tie points. Each face takes its own side of $e$
+as positive.}
+\label{fig:height}
+\end{figure}

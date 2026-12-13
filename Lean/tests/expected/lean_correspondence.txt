@@ -1,0 +1,3 @@
+PASS 109 rows, 295 Lean links, 287 declarations, 204 theorems.
+PASS 125119 reachable declarations, 521 proof-plan modules.
+Only propext, Classical.choice and Quot.sound. No dependency on Computed.

@@ -1,0 +1,34 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=.84cm,color=ink,font=\small,line join=round,
+  inner/.style={circle,draw=ink,fill=white,minimum size=14pt,inner sep=1pt},
+  outer/.style={circle,fill=ink,inner sep=1.3pt}]
+  \coordinate (i) at (-1.45,0);
+  \coordinate (j) at ( 1.45,0);
+  \coordinate (k) at (0,2.1);
+  \coordinate (l) at (0,-2.1);
+  \fill[largefill!60] (i) -- (k) -- (j) -- (l) -- cycle;
+  \foreach \v/\w/\r/\x/\y/\pair/\pos/\vert in {
+    i/k/a/-1/1/A/left/above,i/l/b/-1/-1/B/left/below,
+    j/k/c/1/1/C/right/above,j/l/d/1/-1/D/right/below}{
+    \coordinate (\r) at ({3.2*\x},{1.85*\y});
+    \coordinate (p) at ({4.25*\x},{.42*\y});
+    \coordinate (q) at ({1.85*\x},{3.45*\y});
+    \fill[mediumfill!45] (\v) -- (\r) -- (\w) -- cycle;
+    \draw[semithick] (\v) -- (\r) -- (\w);
+    \draw[ink!75,densely dashed] (\v) -- (p) -- (\r) -- (q) -- (\w);
+    \node[outer,label={\pos:$\mathcal{\pair}_1$}] at (p) {};
+    \node[outer,label={\vert:$\mathcal{\pair}_2$}] at (q) {};
+    \node[inner] at (\r) {$\r$};
+  }
+  \draw[semithick] (i) -- (k) -- (j) -- (l) -- cycle;
+  \draw[accent,line width=1.3pt] (i) -- (j)
+    node[midway,above,text=ink] {$e$};
+  \foreach \v in {i,j,k,l}{\node[inner] at (\v) {$\v$};}
+\end{tikzpicture}
+\caption{The two faces at $e=ij$ and the four triangles across their
+other sides. The eight circled letters are radii. The entries of
+$\mathcal A$ are the radii across $ia$ and $ka$ from triangle $ika$,
+and likewise at $b,c,d$.}
+\label{fig:edge}
+\end{figure}

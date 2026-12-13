@@ -1,0 +1,334 @@
+\section{Power-diagram triangulation}\label{sec:diagram}
+
+Because distinct disks in a packing $P$ have disjoint interiors and radii at
+least $1$, the open unit disks centered at the disk centers are pairwise
+disjoint. Consequently, every bounded subset of $\R^2$ contains only finitely
+many centers, and every bounded window intersects only finitely many disks of
+$P$. In particular, $P$ is countable, $U(P)$ is measurable, and since circle
+boundaries have planar measure zero, the covered area $|W \cap U(P)|$ in any
+bounded measurable window $W$ equals the sum of the areas $|W \cap B(p_i, r_i)|$
+over the disks meeting $W$.
+
+A packing is \emph{saturated} if no disk of radius $1$ can be added without
+overlapping the interior of an existing disk; equivalently, every point
+$q \in \R^2$ satisfies $\norm{q - p_i} < r_i + 1$ for at least one disk
+$(p_i, r_i) \in P$. Throughout this section we fix a saturated packing $P$ that
+is periodic under $L\Z^2$ for some $L > 40$. All geometric objects are
+constructed in $\R^2$; in sums per period, centers are represented in
+$[0, L)^2$, while edges and faces are counted once per $L\Z^2$-orbit.
+
+\subsection{Power cells and tie-breaking}
+
+Attach to each disk center $p_i$ of radius $r_i$ the base weight
+$w_i = (r_i + 1)^2$. Following \citet{power}, define its power function
+$\varphi_i$ and power cell $\mathcal{V}_i$ by
+\begin{equation}\label{eq:cells}
+ \varphi_i(q) = \norm{q - p_i}^2 - w_i, \qquad
+ \mathcal{V}_i = \bigl\{q \in \R^2 : \varphi_i(q) \Le \varphi_j(q)
+ \text{ for all } j\bigr\}.
+\end{equation}
+We say that a set of centers \emph{ties} at $q$ if their power functions attain
+the common minimum $\min_j \varphi_j(q)$ simultaneously. To resolve vertices
+where four or more cells meet, we introduce perturbed weights
+$\widetilde{w}_i = w_i + \xi_i$ with $0 < \xi_i < 1$, constant along each
+$L\Z^2$-orbit, and write $\widetilde{\varphi}_i$ and $\widetilde{\mathcal{V}}_i$
+for the corresponding auxiliary power functions and cells.
+
+\begin{lemma}\label{lem:cells}
+Every cell $\mathcal{V}_i$ and every auxiliary cell $\widetilde{\mathcal{V}}_i$
+is a bounded convex polygon containing $p_i$ in its interior. Moreover,
+$\mathcal{V}_i$ lies in the open disk of radius $r_i + 1$ about $p_i$, and
+$\widetilde{\mathcal{V}}_i$ lies in the open disk of radius $5$ about $p_i$.
+\end{lemma}
+
+\begin{proof}
+By local finiteness and boundedness of the weights, the minimum
+$\min_j \varphi_j(q)$ is attained at every $q \in \R^2$. By saturation, this
+minimum is strictly negative, so any $q \in \mathcal{V}_i$ satisfies
+$\norm{q - p_i}^2 < w_i = (r_i + 1)^2$. The same argument gives
+$\norm{q - p_i}^2 < w_i + \xi_i < 17 < 25$ for every
+$q \in \widetilde{\mathcal{V}}_i$, proving both containment claims.
+
+Fix $i$ and set $u = q - p_i$ and $d_j = p_j - p_i$. The defining inequality
+$\widetilde{\varphi}_i(q) \Le \widetilde{\varphi}_j(q)$ takes the linear form
+$2 u \cdot d_j \Le a_{ij}$, where separation $\norm{d_j} \Ge r_i + r_j$ and
+$|\xi_i - \xi_j| < 1$ give
+\begin{equation}\label{eq:boundary}
+ a_{ij} = \norm{d_j}^2 + \widetilde{w}_i - \widetilde{w}_j
+ > 2r_i^2 + 2r_i + 2(r_i - 1)r_j - 1 \Ge 2r_i^2 + 1 \qquad (j \ne i).
+\end{equation}
+The same strict lower bound holds for the unperturbed weights. Every point on
+the circle $\norm{u} = 5$ violates some inequality $2u \cdot d_j \Le a_{ij}$
+strictly; by compactness of the circle, finitely many such open half-planes
+already exclude it, and convexity then forces the intersection of the
+corresponding closed half-planes to lie inside the open disk $\norm{u} < 5$.
+Adjoining the finitely many constraints from all centers within distance $10$
+of $p_i$ yields a bounded convex polygon. Inside $\norm{u} < 5$, saturation
+guarantees a center at distance less than $5$ from $q$ with negative auxiliary
+power, whereas every center with $\norm{d_j} \Ge 10$ lies at distance greater
+than $5$ from $q$ and therefore has positive auxiliary power there. Hence the
+finite intersection coincides with $\widetilde{\mathcal{V}}_i$, and since
+$a_{ij} > 0$ for all $j \ne i$, the origin $u = 0$ lies strictly inside every
+defining half-plane. The proof for $\mathcal{V}_i$ is identical.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:perturb}
+The periodic increments $\xi_i \in (0, 1)$ can be chosen so that at most three
+auxiliary cells meet at any point of $\R^2$, and every triple of centers that
+ties for the auxiliary weights also ties for the original weights, possibly at
+a different point.
+\end{lemma}
+
+\begin{proof}
+Begin with the uniform shift $\xi_i = 1/2$, which preserves all power
+comparisons and therefore keeps the tie structure identical to that of the
+original weights. By Lemma~\ref{lem:cells}, any centers participating in an
+auxiliary tie lie at pairwise distance strictly less than $10$. Since $L > 40$,
+centers in such a tuple belong to distinct $L\Z^2$-orbits, and only finitely
+many triples and quadruples occur up to translation by $L\Z^2$.
+
+First observe that three collinear centers can never tie for either the
+original or the auxiliary weights. Indeed, if $p_k = (1 - t)p_i + t p_j$ with $t \in (0, 1)$, then the quadratic
+and linear terms in $q$ cancel in the identity
+\begin{equation*}
+ \widetilde{\varphi}_k(q) - (1 - t)\widetilde{\varphi}_i(q)
+ - t\widetilde{\varphi}_j(q)
+ = \widetilde{\varphi}_k(p_k) - (1 - t)\widetilde{\varphi}_i(p_k)
+ - t\widetilde{\varphi}_j(p_k).
+\end{equation*}
+A common tie would force this constant to vanish, contradicting
+$\widetilde{\varphi}_k(p_k) < \min\bigl(\widetilde{\varphi}_i(p_k), \widetilde{\varphi}_j(p_k)\bigr)$
+from Lemma~\ref{lem:cells}.
+
+Consider the finitely many noncollinear triples $(p_i, p_j, p_k)$ of pairwise
+distance less than $10$, up to $L\Z^2$-translation. Subtracting the defining
+equations in \eqref{eq:cells} shows that the unique point $q$ of equal
+auxiliary power depends affinely on $(\xi_i, \xi_j, \xi_k)$. If such a triple
+fails to tie at $\xi \equiv 1/2$, some disk $(p_m, r_m) \in P$ has center $p_m$
+satisfying $\widetilde{\varphi}_m(q) < \widetilde{\varphi}_i(q)$. Because the
+quadratic term $\norm{q}^2$ cancels, $\widetilde{\varphi}_m(q) - \widetilde{\varphi}_i(q)$
+depends affinely on $\xi$, so this strict inequality persists on an open
+neighborhood of $\xi \equiv 1/2$. Intersecting these finitely many open
+neighborhoods yields an open set of admissible increments on which no
+non-tying triple can acquire a new tie. Within this open set, fix any surviving
+triple $(p_i, p_j, p_k)$ and any fourth center $p_m$ within distance $10$ of
+all three centers. Its $L\Z^2$-orbit is distinct from theirs because $L > 40$,
+so its increment varies independently and equating its power to that of the
+triple at the equal-power point cuts out a proper affine hyperplane. Choosing
+$(\xi_i)$ in the open neighborhood outside these finitely many hyperplanes
+excludes all quadruple ties while keeping every surviving triple tied at the
+original weights. The same construction works near any small positive common
+shift in place of $1/2$.
+\end{proof}
+
+Fix a choice of increments satisfying Lemma~\ref{lem:perturb}. Define the dual
+graph on the disk centers by connecting distinct centers $p_i$ and $p_j$
+whenever $\widetilde{\mathcal{V}}_i \cap \widetilde{\mathcal{V}}_j \ne \emptyset$, and
+taking as triangular faces the triples of centers that tie for the auxiliary
+weights. An oriented edge is called a \emph{dart}, and we write $J$ for dart
+reversal.
+
+\begin{lemma}\label{lem:mesh}
+Around every center $p_i$, the rays to its neighbors have distinct directions.
+Every dart has a unique face on its left, whose third vertex is the next
+neighbor counterclockwise around the initial center of the dart. Each vertex
+has degree at least $3$, and the face angles around it sum to $2\pi$.
+\end{lemma}
+
+\begin{proof}
+Every ray emitted from $p_i$ meets the boundary of the bounded polygon
+$\widetilde{\mathcal{V}}_i$, so $p_i$ has at least one neighbor. Consider a
+dart from $p_i$ to $p_j$, pick a point $q = p_i + u$ on the common boundary
+$\widetilde{\mathcal{V}}_i \cap \widetilde{\mathcal{V}}_j$, and move along the
+equal-power line in the counterclockwise normal direction
+$v = (-d_{j,2}, d_{j,1})$ to $d_j = p_j - p_i$. In the finite system $2u \cdot d_k \Le a_{ik}$ of \eqref{eq:boundary} (with
+$d_k = p_k - p_i$), the maximal parameter $t$ staying inside
+$\widetilde{\mathcal{V}}_i$ is
+\begin{equation*}
+ t_{\max} = \min_{v \cdot d_k > 0} \frac{a_{ik} - 2u \cdot d_k}{2 v \cdot d_k}.
+\end{equation*}
+Boundedness of $\widetilde{\mathcal{V}}_i$ ensures that the index set is
+nonempty. At the endpoint $q + t_{\max} v$, a third cell
+$\widetilde{\mathcal{V}}_k$ becomes active with $[d_j, d_k] = v \cdot d_k > 0$,
+and Lemma~\ref{lem:perturb} guarantees that $p_k$ is unique. Every left tie
+along this equal-power line must coincide with this unique upper endpoint,
+giving a unique left face $(p_i, p_j, p_k)$; moving along $-v$ gives a unique
+right face.
+
+Any vector $d_m$ lying in the closed positive cone spanned by $d_j$ and $d_k$
+is a nonnegative linear combination of $d_j$ and $d_k$, so the affine function $q' \mapsto 2(q' - p_i) \cdot d_m$ attains its maximum
+over $\widetilde{\mathcal{V}}_i$ at the vertex $q + t_{\max} v$ where both $d_j$
+and $d_k$ are tight. If another neighbor $p_m$ lay in that closed sector, its
+constraint, which is active somewhere on $\widetilde{\mathcal{V}}_i$, would
+also be active at $q + t_{\max} v$, producing four cells at one point and
+contradicting Lemma~\ref{lem:perturb}. This rules out both an intervening neighbor inside the
+sector and a second neighbor along the rays of $d_j$ or $d_k$. Hence successive
+neighbors around $p_i$ have distinct directions separated by angles strictly
+between $0$ and $\pi$ that sum to $2\pi$, which in particular forces degree at
+least $3$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:contact}
+Every pair of mutually tangent disks in $P$ is joined by an edge of the
+selected triangulation.
+\end{lemma}
+
+\begin{proof}
+Suppose $\norm{p_i - p_j} = r_i + r_j =: \ell$, and set
+$t = a_{ij} / (2\ell^2)$. From \eqref{eq:boundary} and
+$a_{ij} + a_{ji} = 2\ell^2$ we obtain $0 < t < 1$. At the point
+$q = (1 - t)p_i + t p_j$, the auxiliary powers of $p_i$ and $p_j$ coincide.
+For any other center $p_k$, the affine identity for power differences together
+with \eqref{eq:boundary} yields
+\begin{equation*}
+ \widetilde{\varphi}_k(q) - \widetilde{\varphi}_i(q)
+ = (1 - t)a_{ik} + t a_{jk} - 2t(1 - t)\ell^2
+ \Ge 1 + 2\bigl((1 - t)r_i - t r_j\bigr)^2 > 0,
+\end{equation*}
+showing that $q \in \widetilde{\mathcal{V}}_i \cap \widetilde{\mathcal{V}}_j$.
+\end{proof}
+
+\subsection{Exact area on the period torus}
+
+Let $\nu$ map each dart $\vec{e}$ to the next outward dart counterclockwise
+around the same initial center, and set $\phi = \nu^{-1} J$. By
+Lemma~\ref{lem:mesh}, $\phi(\vec{e})$ is the next dart along the positively
+oriented boundary of the left face $T_{\vec{e}}$ of $\vec{e}$, so $\phi^3$ is
+the identity. Because every edge has length strictly less than $10$ and $L > 40$, no two
+neighbors of a vertex belong to the same $L\Z^2$-orbit, and $J$, $\nu$, and
+$\phi$ induce permutations of the finite set of darts modulo $L\Z^2$,
+preserving the local cyclic orders and face incidences.
+
+\begin{proposition}\label{prop:area}
+The areas of the selected triangles, counted once per $L\Z^2$-period, sum to
+$L^2$. If there are $n$ centers per period, then there are $2n$ faces and $3n$
+unoriented edges per period.
+\end{proposition}
+
+\begin{proof}
+We first check that distinct triangles in $\R^2$ have disjoint interiors. Let
+$q$ be the auxiliary tie point of a triangle $T$, let $\lambda_T$ be the common
+auxiliary power at $q$, and define the affine function
+\begin{equation*}
+ \ell_T(x) = 2q \cdot x - \norm{q}^2 + \lambda_T.
+\end{equation*}
+By \eqref{eq:cells}, we have $\ell_T(p_i) \Le \norm{p_i}^2 - \widetilde{w}_i$
+for every center $p_i$, with equality if and only if $p_i$ is one of the three
+vertices of $T$. For any distinct triangle $T'$, it follows that
+$\ell_{T'} \Le \ell_T$ at all three vertices of $T$, with strict inequality at
+some vertex. Taking positive barycentric coordinates gives
+$\ell_{T'}(x) < \ell_T(x)$ throughout the interior of $T$; reversing the roles
+of $T$ and $T'$ proves that the open triangles are disjoint.
+
+Write $A(T_{\vec{e}})$ for the area of the face to the left of a dart
+$\vec{e}$. Since each face is counted by three darts, integrating over
+$[0, L)^2$ the sum of the indicator functions of all open triangles in $\R^2$,
+grouped into $L\Z^2$-orbits so that each orbit contributes its triangle's exact
+area to the period integral, yields
+\begin{equation}\label{eq:area-range}
+ 0 < \sum_{\vec{e}} A(T_{\vec{e}}) \Le 3L^2,
+\end{equation}
+where positivity holds because saturation rules out an empty packing. To
+establish equality on the right, it suffices to prove that
+$\sum_{\vec{e}} A(T_{\vec{e}})$ is an integer multiple of $3L^2$.
+
+For each dart $\vec{e}$ modulo $L\Z^2$, let $p_{\vec{e}} \in [0, L)^2$ denote
+the representative of its initial center, and write its geometric displacement
+vector as
+\begin{equation*}
+ v_{\vec{e}} = p_{\phi(\vec{e})} - p_{\vec{e}} + L u_{\vec{e}},
+ \qquad u_{\vec{e}} \in \Z^2.
+\end{equation*}
+Reversal negates crossing vectors ($u_{J\vec{e}} = -u_{\vec{e}}$), and those
+around any face sum to zero. Define
+\begin{equation*}
+ g_{\vec{e}} = [p_{\vec{e}} + p_{\phi(\vec{e})}, v_{\vec{e}}]
+   - [p_{\vec{e}}, p_{\phi(\vec{e})}],
+\end{equation*}
+so that expanding the determinant $2A(T_{\vec{e}}) = [v_{\vec{e}}, v_{\phi(\vec{e})}]$
+gives
+\begin{equation*}
+ 2A(T_{\vec{e}}) = L^2 [u_{\vec{e}}, u_{\phi(\vec{e})}]
+   + g_{\vec{e}} + g_{\phi(\vec{e})} + g_{\phi^2(\vec{e})}.
+\end{equation*}
+Indeed, labeling the three vertices of one triangle cyclically by
+$j = 0, 1, 2$ and putting $s_j = p_{j+1} - p_j$, the constant and linear terms
+in $L$ in the sum of the three $g$-terms simplify via $u_2 = -u_0 - u_1$ to
+\begin{equation*}
+ \sum_{j=0}^{2} [p_j, p_{j+1}] = [s_0, s_1], \qquad
+ \sum_{j=0}^{2} [p_j + p_{j+1}, u_j] = [u_0, s_1] + [s_0, u_1].
+\end{equation*}
+Because $g_{J\vec{e}} = -g_{\vec{e}}$, summing over all darts per period
+cancels the $g$-terms completely and leaves
+\begin{equation*}
+ 2 \sum_{\vec{e}} A(T_{\vec{e}}) = L^2 N_*, \qquad
+ N_* = \sum_{\vec{e}} [u_{\vec{e}}, u_{\phi(\vec{e})}].
+\end{equation*}
+
+Each $3$-cycle of $\phi$ contributes three equal integers to $N_*$, so $3$
+divides $N_*$. For parity, define $\psi_*(x) = x_1 x_2$ on $\Z^2$; whenever
+$x + y + z = 0$ we have the identity
+\begin{equation*}
+ [x, y] = 2x_1 y_2 + \psi_*(x) + \psi_*(y) - \psi_*(z).
+\end{equation*}
+Summing this over all darts gives $N_* \equiv \sum_{\vec{e}} \psi_*(u_{\vec{e}}) \pmod 2$.
+Since $\psi_*(-u_{\vec{e}}) = \psi_*(u_{\vec{e}})$, dart reversal pairs equal
+terms modulo $2$, so $N_*$ is even. Thus $6 \mid N_*$, and
+\eqref{eq:area-range} forces $N_* = 6$. Dividing the dart sum by $3$ gives
+$\sum_T A(T) = L^2$. Finally, the total interior angle over all faces per
+period is both $\pi$ times the number of faces and $2\pi n$ by
+Lemma~\ref{lem:mesh}, giving $2n$ faces and hence $3n$ unoriented edges.
+\end{proof}
+
+Since edges have length less than $10$, the closed triangles form a locally
+finite family. Any point left uncovered would admit an open neighborhood
+disjoint from all triangles, contradicting Proposition~\ref{prop:area}, while the strict inequality $\ell_T(p_k) < \norm{p_k}^2 - \widetilde{w}_k$ from
+the proof of Proposition~\ref{prop:area} for every non-vertex $p_k$, combined
+with the collinearity inequality from the proof of Lemma~\ref{lem:perturb},
+prevents any extra center from lying on an edge of $T$. Hence the selected triangles form a genuine triangulation of
+$\R^2$.
+
+\subsection{Gaps and signed heights}
+
+For each face $T$, Lemma~\ref{lem:perturb} guarantees a tie point $\omega_T$ of
+its three centers for the \emph{original} unperturbed weights $w_i$. Given an
+edge $e$ incident to $T$ with endpoint radii $i$ and $j$, define its \emph{gap}
+to be $h_e = |e| - i - j$ (where $|e|$ denotes Euclidean edge length), and let
+$H_{T,e}$ be the signed distance from $\omega_T$ to the line through $e$, taken
+positive on the side containing the third vertex of $T$.
+
+\begin{lemma}\label{lem:height}
+For every unoriented edge $e$ with incident faces $T$ and $T'$,
+\begin{equation}\label{eq:heights}
+ 0 \Le h_e < 2, \qquad H_{T,e} + H_{T',e} \Ge 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Separation of the two endpoint disks gives $h_e \Ge 0$. By Lemma~\ref{lem:cells},
+the original tie point $\omega_T$ lies at distances strictly less than $i + 1$
+and $j + 1$ from the two endpoints of $e$, so the triangle inequality gives
+$|e| < i + j + 2$, hence $h_e < 2$.
+
+To prove the height inequality, rotate and translate so that $e$ lies on the
+horizontal axis with $T$ in the upper half-plane and $T'$ in the lower
+half-plane. Both tie points $\omega_T$ and $\omega_{T'}$ lie on the same
+vertical equal-power line of the two endpoints of $e$. The power inequality
+from the third vertex of $T$ constrains the vertical coordinate along this line
+from above and is tight at $\omega_T$; since $\omega_{T'}$ obeys the same
+constraint, its vertical coordinate is at most that of $\omega_T$. Because
+$H_{T,e}$ is the vertical coordinate of $\omega_T$ while $H_{T',e}$ is the
+negative vertical coordinate of $\omega_{T'}$, subtracting yields
+$H_{T,e} + H_{T',e} \Ge 0$, including the degenerate case
+$\omega_T = \omega_{T'}$.
+\end{proof}
+
+Negative signed heights already arise when all disks have radius $1$. In
+Figure~\ref{fig:height}, four unit centers lie at $(\pm 8/5, 0)$, $(0, 6/5)$,
+and $(0, -3)$. Their original tie points are the ordinary circumcenters, both with circumradius
+below $2$, yet their signed heights relative to the upper and lower faces are
+$-7/15$ and $161/150$.
+
+\input{figures/height}

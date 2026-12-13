@@ -1,0 +1,32 @@
+# Local archive
+.Lean/
+
+# Lean build artifacts
+Lean/.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+*.prof
+
+# Python caches
+__pycache__/
+*.pyc
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.thm
+*.toc
+Paper/*.log
+Paper/figures/*.log
+
+# OS / editor metadata
+.DS_Store
+.directory

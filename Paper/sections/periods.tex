@@ -1,0 +1,288 @@
+\section{Classification of doubly periodic maximizers}\label{sec:periods}
+
+In a doubly periodic packing, the period lattice need not be a square grid. To
+apply our square-window stability bounds, we average the local vertex defect
+over all lattice translates of a given disk inside a large square, isolating a
+defect-free copy whose entire contact star is preserved without interference
+from boundary trimming or unit-disk completion.
+
+\subsection{Uniform periodic limits and exact contacts}
+
+\begin{lemma}\label{lem:period-limit}
+Let $P$ be a packing with linearly independent periods $u, v \in \R^2$, let
+$\Omega = \{s u + t v : s, t \in [0, 1)\}$ be their half-open fundamental
+parallelogram, and set $d_P = |\Omega \cap U(P)| / |\Omega|$ and
+$K_0 = 2(\norm{u} + \norm{v})$. For every $c \in \R^2$ and every $L > K_0$,
+\begin{equation*}
+ d_P (L - K_0)^2 \Le |Q(c, L) \cap U(P)| \Le d_P (L + K_0)^2.
+\end{equation*}
+In particular, $\delta_P(W) \to d_P$ uniformly over all moving square and round
+windows as $|W| \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Tile $\R^2$ by the lattice translates $\Omega + m u + n v$ ($m, n \in \Z$).
+Each tile has diameter at most $\norm{u} + \norm{v} = K_0/2$ and covered
+fraction $d_P$. The tiles wholly contained in $Q(c, L)$ cover its concentric
+subsquare of side $L - K_0$, whereas the tiles intersecting $Q(c, L)$ are
+contained in its concentric supersquare of side $L + K_0$. Summing covered
+areas over these two collections proves both inequalities. Dividing by $L^2$
+yields uniform convergence to $d_P$ on moving squares, and the square-tiling
+transfer of Section~\ref{sec:density} extends the same uniform limit to moving
+disks.
+\end{proof}
+
+Call a positively oriented triple of pairwise tangent disks of type $123$ or
+$233$ a \emph{good corner}. A packing $P$ is \emph{perfect} if every disk in
+$P$ is the first vertex of at least one good corner and every ordered pair of
+mutually tangent disks in $P$ is the first two vertices of a good corner.
+
+\begin{lemma}\label{lem:perfect}
+Every doubly periodic packing of upper density $D$ is perfect.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:period-limit}, the covered fraction of $P$ tends to $D$ along
+the squares $Q(0, L)$ as $L \to \infty$, regardless of which window family
+witnessed the upper density. Fix a disk $a \in P$ with center $p_a$, and for each $L > 40$ trim $Q(0, L)$,
+complete the periodic packing as in Lemma~\ref{lem:completion}, and select a
+triangulation as in Lemma~\ref{lem:perturb}. At each center $v$ per period, define
+$\widetilde{\zeta}_v$ to be $\zeta_v$ from \eqref{eq:Q} plus the number of
+neighbors of $v$ that were added during completion. Since every added disk has
+degree at most $25$ by \eqref{eq:admissible}, Proposition~\ref{prop:defects}
+gives
+\begin{equation*}
+ \sum_v \widetilde{\zeta}_v \Le 3M + 6000\Gamma + 25b = o(L^2).
+\end{equation*}
+
+Fix two independent periods $v_1, v_2$ of $P$ and let $\Omega, K_0$ be as in
+Lemma~\ref{lem:period-limit}. Each half-open lattice tile contains exactly one center of the form
+$p_a + m v_1 + n v_2$ with $m, n \in \Z$. Applying the inner-square covering argument to $[13, L - 13]^2$ shows
+that, for $L > 26 + K_0$, at least $(L - 26 - K_0)^2 / |\Omega|$ copies of $a$
+have centers inside $[13, L - 13]^2$. Every such copy survives trimming, and
+the average of $\widetilde{\zeta}_v$ over these $\Theta(L^2)$ copies tends to
+$0$ as $L \to \infty$.
+
+Translating any such copy back to $a$, all disks of $P$ whose centers lie
+within distance $10$ of the center of $a$ form a fixed finite set. Choose
+$\delta_0 \in (0, 1]$ strictly smaller than every positive gap between two
+disks in this finite set (taking $\delta_0 = 1$ if no positive gaps occur), and
+pick $L$ large enough that some copy $a'$ in $[13, L - 13]^2$ has
+$\widetilde{\zeta}_{a'} < \delta_0$. Because $\delta_0 \Le 1$, the copy $a'$
+has no added neighbor in the completed triangulation, every face incident to
+$a'$ has type $123$ or $233$, and every edge of every such face has gap
+strictly below $\delta_0 / 1000 < \delta_0$. By \eqref{eq:heights}, every
+incident edge has length strictly less than $8$, so all neighbors of $a'$ in
+its lift lie inside $[5, L - 5]^2$ and belong to the original packing $P$; by
+choice of $\delta_0$, all gaps on all faces incident to $a'$ vanish identically.
+
+By Lemma~\ref{lem:mesh}, the star of $a'$ is nonempty, so $a'$ starts at least
+one good corner. Moreover, every disk of $P$ tangent to $a'$ has center within
+distance $6$ of $a'$ and therefore lies wholly inside $[4, L - 4]^2$, surviving
+trimming; by Lemma~\ref{lem:contact} this contact is a selected edge, and by
+Lemma~\ref{lem:mesh} it carries a left face in the star of $a'$. Translating
+back to $a$ verifies both perfection conditions at $a$.
+\end{proof}
+
+\subsection{Contact rhombi, bond turns, and row embedding}
+
+For the remainder of this section we work in a nonempty perfect packing $P$,
+identifying $\R^2$ with $\C$ so that rotations act by complex multiplication.
+Define a \emph{bond} $e$ to be an ordered pair of mutually tangent disks of
+radii $2$ and $3$ (in either order), with starting center $a(e) \in \C$ and
+displacement $x(e) \in \C$ (of modulus $5$).
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:rhombus}
+For any bond $e$ with starting center $a$ and displacement $x$, define
+\begin{equation}\label{eq:turn}
+ y_\pm = x \frac{\pm 7 + 24\ii}{25}.
+\end{equation}
+Exactly one of $y_+$ and $y_-$ is the displacement of a bond starting at $a$.
+Writing $y$ for that displacement, the four centers $a$, $a + x$, $a + y$,
+and $a + x + y$ form a rhombus with diagonals of lengths $6$ and $8$ whose
+opposite vertices carry equal radii; whenever the endpoints of the short
+diagonal have radius $2$, its midpoint is the center of a unit disk in $P$.
+\end{lemma}
+
+\begin{proof}
+By perfection, $e$ extends to a good corner on its left. If the third disk has
+radius $1$, applying perfection to the opposite sides of both contacts with
+this unit disk produces two more good corners around the unit disk; each must
+have type $123$ and right angle $\pi/2$ at the unit center. The two resulting
+centers are therefore the reflections of $a$ and $a + x$ through the unit
+center, forming a rhombus of diagonals $2 \cdot 3 = 6$ (joining the two medium
+centers) and $2 \cdot 4 = 8$ (joining the two large centers).
+
+If instead the third disk has radius $3$, then $e$ runs from a medium disk to a
+large disk (or vice versa), and the good corner has type $233$. Applying
+perfection on the opposite side of the contact between the two large disks
+yields a second $233$ triangle of sides $(5, 5, 6)$ sharing that side. Together
+they form a rhombus whose short diagonal joins the large centers at distance
+$6$ and whose long diagonal joins the medium centers at distance
+$2\sqrt{25 - 9} = 8$ (Figure~\ref{fig:rhombi}).
+
+In either case, the second bond $y$ starting at $a$ satisfies $\norm{y} = 5$,
+$x \cdot y = \pm 7$, and $[x, y] = 24$, which uniquely characterizes
+\eqref{eq:turn}. Finally, the two candidate endpoints $a + y_+$ and $a + y_-$
+are separated by only $14/5 < 4$, whereas distinct disks of radii at least $2$
+have centers at distance at least $4$; hence $y$ is unique.
+\end{proof}
+
+\input{figures/rhombi}
+
+Let $\mathcal{R}$ map each bond $e$ to the unique left-turn bond of
+Lemma~\ref{lem:rhombus} starting at $a(e)$, and let $J$ denote bond reversal,
+with composition acting from right to left.
+
+\begin{lemma}\label{lem:turns}
+The permutations $\mathcal{R}$ and $J$ on the set of bonds satisfy
+\begin{equation}\label{eq:turns}
+ \mathcal{R}^4 = J^2 = (\mathcal{R} J)^4 = 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Bond reversal satisfies $J^2 = 1$. To prove $\mathcal{R}^4 = 1$, put
+$\gamma_+ = (7 + 24\ii)/25$ and $\gamma_- = (-7 + 24\ii)/25$. If the first $j$
+applications of $\mathcal{R}$ to a bond $e$ multiply its displacement $k$ times
+by $\gamma_+$ and $j - k$ times by $\gamma_-$, then the squared distance
+between the endpoints of $e$ and $\mathcal{R}^j e$ is
+\begin{equation*}
+ \norm{x(\mathcal{R}^j e) - x(e)}^2
+ = 50\bigl(1 - \operatorname{Re}(\gamma_+^k \gamma_-^{j-k})\bigr).
+\end{equation*}
+Because both endpoints carry disks of the same radius (either $2$ or $3$), this
+squared distance must be either $0$ or at least $16$. At $j = 4$, the balanced
+choice $k = 2$ gives $0$ since $\gamma_+ \gamma_- = -1$, while $k \in \{1, 3\}$
+gives $196/25 \in (0, 16)$. Choosing $\gamma_-$ four times would already yield
+$7744/625 \in (0, 16)$ at $j = 3$, whereas choosing $\gamma_+$ four times
+followed by either $\gamma_+$ or $\gamma_-$ yields $224676/390625$ or
+$7744/625$ at $j = 5$, both in $(0, 16)$. Only $k = 2$ at $j = 4$ is possible,
+proving $\mathcal{R}^4 = 1$.
+
+For the third relation, label the four vertices of the rhombus of
+Lemma~\ref{lem:rhombus} as $p_0 = a$, $p_1 = a + x$, $p_2 = a + y$, and
+$p_3 = a + x + y$. Applying $J\mathcal{R}$ successively to $p_0 \to p_1$ yields
+the four-cycle
+\begin{equation*}
+ p_0 \to p_1 \;\longmapsto\; p_2 \to p_0 \;\longmapsto\;
+ p_3 \to p_2 \;\longmapsto\; p_1 \to p_3 \;\longmapsto\; p_0 \to p_1.
+\end{equation*}
+At each step, the other outgoing rhombus edge has determinant $24$ with the
+current displacement in the order $[x(e), x(\mathcal{R} e)]$;
+Lemma~\ref{lem:rhombus} therefore identifies it with $\mathcal{R} e$, and $J$
+reverses it to give the displayed successor. Thus $(J\mathcal{R})^4 = 1$, and
+conjugating by $J$ gives $(\mathcal{R} J)^4 = 1$.
+\end{proof}
+
+Write $y(e) = x(\mathcal{R} e)$ and define the two bond-shift permutations
+$\mathcal{H} = \mathcal{R}^2 J$ and $\mathcal{T} = \mathcal{R} J \mathcal{R}$.
+
+\begin{lemma}\label{lem:commute}
+The permutations $\mathcal{H}$ and $\mathcal{T}$ commute and satisfy
+\begin{align}
+ a(\mathcal{H} e) &= a(e) + x(e), &
+ a(\mathcal{T} e) &= a(e) + y(e), \label{eq:steps}\\
+ x(\mathcal{T} e) &= x(e), &
+ y(\mathcal{H} e) &= y(e). \label{eq:constant}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:turns}, $(\mathcal{R} J)^2 = J \mathcal{R}^{-1} J \mathcal{R}^{-1}$, so
+\begin{equation*}
+ \mathcal{H} \mathcal{T} = \mathcal{R} (\mathcal{R} J)^2 \mathcal{R}
+ = \mathcal{R} J \mathcal{R}^{-1} J = \mathcal{R} J \mathcal{R}^3 J
+ = \mathcal{T} \mathcal{H}.
+\end{equation*}
+The starting-center identities \eqref{eq:steps} follow directly from the
+definitions because $\mathcal{R}$ fixes the starting center while $J$ moves it
+to the endpoint. Applying $J$ to $\mathcal{R} e$ lands at $a + y$ with
+displacement $-y$; the rhombus of Lemma~\ref{lem:rhombus} provides a bond of
+displacement $x$ starting at $a + y$, and since $[-y, x] = [x, y] = 24$,
+uniqueness forces $x(\mathcal{T} e) = x(e)$. Finally, comparing
+$a(\mathcal{H} \mathcal{T} e) = a(\mathcal{T} \mathcal{H} e)$ via
+\eqref{eq:steps} gives $y(e) + x(\mathcal{T} e) = x(e) + y(\mathcal{H} e)$,
+proving $y(\mathcal{H} e) = y(e)$.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:straight}
+Every nonempty perfect packing contains a bond $e$ starting at a disk of radius
+$3$ such that $x(\mathcal{H}^m e) = x(e)$ for all $m \in \Z$.
+\end{lemma}
+
+\begin{proof}
+A good corner of either type contains a bond $e$ starting at a disk of radius
+$3$. Set $U_m = x(\mathcal{H}^m e)$ and $V_n = y(\mathcal{T}^n e)$ for
+$m, n \in \Z$. By Lemma~\ref{lem:commute}, $\mathcal{H}^m \mathcal{T}^n e$ and its left turn
+have displacements $U_m$ and $V_n$, so
+\begin{equation*}
+ [U_m, V_n] = 24, \qquad \norm{U_m} = \norm{V_n} = 5
+ \qquad (m, n \in \Z).
+\end{equation*}
+If all $U_m$ coincide, $e$ already satisfies the claim. Otherwise, two distinct
+vectors $U_{m_1} \ne U_{m_2}$ cannot be negatives of each other since both have
+determinant $+24$ with $V_0$; hence $U_{m_1}$ and $U_{m_2}$ are linearly
+independent, so the two equations $[U_{m_1}, V_n] = [U_{m_2}, V_n] = 24$ force
+all $V_n$ to be equal. Replacing $e$ by $\mathcal{R} e$ keeps the same radius-$3$ start, and since
+$\mathcal{R} \mathcal{T} = \mathcal{R}^2 J \mathcal{R} = \mathcal{H} \mathcal{R}$,
+we obtain
+\begin{equation*}
+ x(\mathcal{H}^m \mathcal{R} e) = x(\mathcal{R} \mathcal{T}^m e) = V_m = V_0
+ \qquad (m \in \Z).\qedhere
+\end{equation*}
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{proposition}\label{prop:embedding}
+Every nonempty perfect packing is a row pattern.
+\end{proposition}
+
+\begin{proof}
+Select $e$ by Lemma~\ref{lem:straight}, and apply a translation and rotation so
+that $a(e) = 0$ and $x(e) = (5, 0)$. Define the grid of centers
+$p_{m, n} = a(\mathcal{H}^m \mathcal{T}^n e)$ for $m, n \in \Z$. By
+\eqref{eq:steps}, \eqref{eq:constant}, and \eqref{eq:turn}, there exists a
+two-sided sequence of signs $\sigma_n \in \{-1, 1\}$ such that
+\begin{equation}\label{eq:grid}
+ p_{m+1, n} - p_{m, n} = (5, 0), \qquad
+ p_{m, n+1} - p_{m, n} = \bigl(\tfrac{7}{5}\sigma_n, \tfrac{24}{5}\bigr).
+\end{equation}
+Because every bond joins a radius-$2$ disk and a radius-$3$ disk, the center
+$p_{m, n}$ carries radius $3$ when $m + n$ is even and radius $2$ when $m + n$
+is odd. In fivefold coordinates, $p_{n, n}$ has coordinates $(o_n, 24n)$ with
+$o_0 = 0$ and $o_{n+1} - o_n = 25 + 7\sigma_n$ by \eqref{eq:grid}; hence
+$p_{n+2m, n}$ and $p_{n+2m+1, n}$ match the first two rows of \eqref{eq:rows}.
+
+To recover the unit disks, take any large center $p = p_{n+2m, n}$ on row $n$,
+and set $x = (5, 0)$ and $y = (\tfrac{7}{5}\sigma_n, \tfrac{24}{5})$. When
+$\sigma_n = 1$, the rhombus generated by the bond from $p$ to $p + x$ has short
+diagonal connecting the medium centers $p + x$ and $p + y$. When
+$\sigma_n = -1$, consider instead the bond from $p - x$ to $p$ (namely
+$\mathcal{H}^{n+2m-1}\mathcal{T}^n e$, shifted one step left): its displacement
+is $x$ and its left-turn displacement is $y$ by \eqref{eq:constant}, so the
+short diagonal of its rhombus connects the medium centers $p - x$ and $p + y$.
+In either case, Lemma~\ref{lem:rhombus} places a unit disk of $P$ at the
+midpoint of the short diagonal, at fivefold displacement $(16\sigma_n, 12)$
+from $p$. This reproduces the third row of \eqref{eq:rows}.
+
+Consequently, $P$ contains the entire row pattern determined by $(\sigma_n)$.
+Since no disk of radius $1$, $2$, or $3$ can be inserted into a row pattern by
+Proposition~\ref{prop:rows}, $P$ equals that row pattern.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+Any doubly periodic packing attaining upper density $D$ is nonempty, so
+Lemma~\ref{lem:perfect} and Proposition~\ref{prop:embedding} show that it is a
+row pattern, and Proposition~\ref{prop:periods} forces its sign sequence to
+have a positive period. Conversely, Propositions~\ref{prop:rows}
+and~\ref{prop:periods} ensure that every row pattern with a periodic sign
+sequence is doubly periodic and attains density $D$. The description of the
+period areas follows from \eqref{eq:areas}, and the examples after
+Proposition~\ref{prop:periods} show that every positive integer $p$ occurs as a
+least period. Finally, since every row pattern contains mutually tangent disks,
+no doubly periodic packing of pairwise disjoint closed disks can attain density
+$D$.
+\end{proof}

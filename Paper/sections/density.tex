@@ -1,0 +1,404 @@
+\section{Global density bound, stability, and frequencies}\label{sec:density}
+
+Assembling the local estimates of Sections~\ref{sec:triangles}
+and~\ref{sec:fans} over a saturated square period and transferring them to
+general moving windows yields Theorem~\ref{thm:density} and
+Corollary~\ref{cor:binary}. Local incidence counts then prove
+Theorem~\ref{thm:frequencies}, while a reverse defect bound characterizes
+convergence to $D$.
+
+\subsection{Periodic stability, square completion, and proof of Theorem~\ref{thm:density}}
+
+\begin{proposition}\label{prop:period-bound}
+For every saturated packing with periods $L\Z^2$ ($L > 40$) and every
+triangulation selected as in Lemma~\ref{lem:perturb}, the stability inequality
+\eqref{eq:target} holds:
+\begin{equation*}
+ DL^2 - \pi S \Ge \varepsilon(M + \Gamma).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+At every vertex $v$ per period, the sum $\Psi_v + \sum_e \psi_{v,e}(h_e)$ is
+nonnegative: for $\Delta_v \ne 0$ this is Lemma~\ref{lem:demand}, while for
+$\Delta_v = 0$ we have $\Psi_v \Ge 0$ by Lemma~\ref{lem:zero} and
+$\psi_{v,e} = 0$ by \eqref{eq:payment}. Along every unoriented edge $e$, the
+four incident geometric fans are compatible and admissible, so
+Proposition~\ref{prop:edge} applies. Combining \eqref{eq:sum-excess},
+Corollary~\ref{cor:geometry}, \eqref{eq:balances}, and \eqref{eq:edge} gives
+\begin{align*}
+ DL^2 - \pi S
+ &\Ge \sum_T E_0(T) + \sum_e F_e(h_e) \\
+ &\Ge \varepsilon M + \sum_v \Psi_v + \sum_e F_e(h_e) \\
+ &\Ge \varepsilon(M + \Gamma)
+   + \sum_v \biggl(\Psi_v + \sum_e \psi_{v,e}(h_e)\biggr),
+\end{align*}
+where the last step regroups the four payments on each edge $e$ to their
+respective vertices $i, j, k, l$, which belong to four distinct $L\Z^2$-orbits
+because edges have length less than $10$ and $L > 40$. Likewise, all vertices
+in the planar star of a center $v$ lie within distance $10$ of $v$, so every radial edge and every opposite edge of that star belongs to a distinct
+unoriented edge orbit, because $L > 40$ and $v$ has degree at least $3$.
+Dropping the nonnegative vertex sum yields \eqref{eq:target}.
+\end{proof}
+
+To apply Proposition~\ref{prop:period-bound} to an arbitrary packing $P$ on a
+square window $Q(c, L)$ with $L > 40$, translate $P$ and $Q(c, L)$ by $-c$ and
+retain precisely those disks wholly contained in $[0, L]^2$. Because their
+interiors lie inside the open square $(0, L)^2$, repeating them periodically by
+$L\Z^2$ produces a valid packing.
+
+\Needspace{9\baselineskip}
+\begin{lemma}\label{lem:completion}
+The periodic packing obtained by trimming $P$ to $Q(c, L)$ ($L > 40$) can be
+made saturated by adding finitely many $L\Z^2$-orbits of unit disks. Writing
+$b$ for the number of added orbits and $S$ for the sum of squared radii per
+period after completion, we have
+\begin{equation}\label{eq:trim}
+ 0 \Le |Q(c, L) \cap U(P)| - \pi(S - b) \Le 24L,
+\end{equation}
+and at most $24L/\pi$ centers of $P$ lying in $Q(c, L)$ were discarded.
+\end{lemma}
+
+\begin{proof}
+For any $L\Z^2$-periodic packing, intersecting all translates of a single orbit
+with $[0, L)^2$ and translating the pieces back partitions one disk up to null
+sets. Hence the covered area in $[0, L)^2$ equals $\pi$ times the sum of
+squared radii over one representative per orbit, which bounds the total number
+of orbits by $L^2/\pi$. Whenever a unit disk fits into the periodic packing,
+all its $L\Z^2$-translates also fit because distinct translates are separated
+by at least $L > 2$. Each added orbit raises the integer count by $1$, so the
+completion terminates in finitely many steps.
+
+Every disk of $P$ retained in the trimmed packing contributes its full area
+$\pi r^2$ to $|Q(c, L) \cap U(P)|$, accounting for $\pi(S - b)$ and giving the
+lower inequality in \eqref{eq:trim}. Every disk of $P$ that meets $Q(c, L)$
+without lying inside it has diameter at most $6$, so its intersection with
+$Q(c, L)$ is contained in four boundary strips of width $6$ and total area at
+most $24L$, giving the upper inequality. Finally, any discarded disk whose
+center lies in $Q(c, L)$ has its center within distance $3$ of a side; its open
+unit disk therefore lies inside one of four rectangles along the sides of
+length $L + 2$ and width $5$ (with inward normal coordinate in $[-1, 4]$).
+Since these open unit disks are disjoint and $20(L + 2) \Le 24L$ for $L > 40$,
+at most $24L/\pi$ such centers are discarded.
+\end{proof}
+
+Throughout the remainder of this section, a \emph{completion} of a trimmed
+square adds only $L\Z^2$-orbits of unit disks until saturation, as in
+Lemma~\ref{lem:completion}, and a \emph{triangulation} of the completed packing
+is always one selected as in Lemma~\ref{lem:perturb}. \begingroup\postdisplaypenalty=10000
+Combining
+Proposition~\ref{prop:period-bound} with \eqref{eq:trim} gives, for every
+packing $P$, every $c \in \R^2$, every $L > 40$, and every such completion and
+triangulation,
+\begin{equation}\label{eq:window-defect}
+ DL^2 - |Q(c, L) \cap U(P)| \Ge \pi b + \varepsilon(M + \Gamma) - 24L.
+\end{equation}
+In particular, $\delta_P(Q(c, L)) \Le D + 24/L$ uniformly in
+$P$ and $c$.\endgroup
+
+Uniform square estimates transfer directly to moving round windows. Tile $\R^2$
+by axis-aligned squares of side $s > 0$. For $R > \sqrt{2} s$, the tiles
+intersecting $B(c, R)$ lie inside $B(c, R + \sqrt{2} s)$, while the tiles
+contained in $B(c, R)$ cover $B(c, R - \sqrt{2} s)$. If every tile has covered
+fraction at most $a_+$, then
+\begin{equation*}
+ \delta_P\bigl(B(c, R)\bigr) \Le a_+ \bigl(1 + \sqrt{2}s / R\bigr)^2.
+\end{equation*}
+Analogously, if every tile has covered fraction at least $a_- \Ge 0$, then
+$\delta_P(B(c, R)) \Ge a_- (1 - \sqrt{2} s / R)^2$. Choosing $s = \sqrt{R}$
+and letting $R \to \infty$ yields both the uniform round upper bound $D$ from
+\eqref{eq:window-defect} and the transfer of any uniform square limit to all
+moving round windows.
+
+To handle strict packings with pairwise disjoint closed disks, we remove all
+contacts simultaneously by a bounded coordinate displacement.
+
+\begin{lemma}\label{lem:strict}
+For every packing $P$ there exists a packing $P'$ of pairwise disjoint closed
+disks with the same multiset of radii such that, for every $c \in \R^2$ and
+every $L > 40$,
+\begin{equation*}
+ \bigl||Q(c, L) \cap U(P)| - |Q(c, L) \cap U(P')|\bigr| \Le 36L.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Define $P'$ by mapping each center $(x, y)$ to
+$(x + \arctan x, y + \arctan y)$ while keeping its radius unchanged. Strict
+monotonicity of $\arctan$ increases every nonzero coordinate difference in
+absolute value and preserves zero differences, so all pairwise center distances
+strictly increase and the closed disks become pairwise disjoint, with every
+coordinate shifting by less than $\pi/2 < 2$.
+
+Consider the inner square obtained by removing a strip of width $9$ from each
+side of $Q(c, L)$. If a disk of $P$ intersects this inner square, its center
+lies within distance $3$ of the inner square, its displaced center shifts by at
+most $2$ in each coordinate, and its radius is at most $3$; since
+$3 + 2 + 3 < 9$, the displaced disk lies entirely inside $Q(c, L)$. Summing
+areas over these disks shows that $|Q(c, L) \cap U(P')|$ is at least the
+covered area of $P$ inside the inner square, which differs from
+$|Q(c, L) \cap U(P)|$ by at most $L^2 - (L - 18)^2 \Le 36L$. Reversing the
+roles of $P$ and $P'$ yields the opposite inequality with the same bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]
+The uniform bound $\delta_P(Q(c, L)) \Le D + 24/L$ from
+\eqref{eq:window-defect} and the square-tiling transfer establish the upper
+bound $D$ for both moving squares and moving disks. By
+Proposition~\ref{prop:rows}, any fixed row pattern uses all three radii and
+achieves covered fraction converging to $D$ uniformly in all moving square
+windows. Applying Lemma~\ref{lem:strict} to this row pattern yields a packing
+$P'$ of pairwise disjoint closed disks using all three sizes whose covered
+fraction in every square $Q(c, L)$ differs by at most $36/L$; hence $P'$ has
+ordinary limit $D$ in all moving square windows and, by the tiling transfer, in
+all moving round windows as well.
+\end{proof}
+
+\begin{corollary}\label{cor:binary}
+If a packing $P$ uses only radii $1$ and $3$, then its upper density in any
+family of moving square or round windows satisfies
+\begin{equation*}
+ \limsup \delta_P(W) \Le \frac{45000\pi}{45000\pi + 1} D < D.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Trimming and completing $Q(c, L)$ ($L > 40$) adds only unit disks, so the
+completed periodic packing contains no disk of radius $2$. Every face of its
+triangulation is therefore exceptional, giving $M = 2n$ by
+Proposition~\ref{prop:area}, where $n$ is the number of centers per period.
+Because $S \Le 9n$, Proposition~\ref{prop:period-bound} yields
+\begin{equation*}
+ DL^2 \Ge \pi S + \frac{2n}{10000}
+   \Ge \biggl(\pi + \frac{1}{45000}\biggr) S.
+\end{equation*}
+Combining this with $|Q(c, L) \cap U(P)| \Le \pi S + 24L$ from \eqref{eq:trim}
+gives $\delta_P(Q(c, L)) \Le \frac{45000\pi}{45000\pi + 1} D + 24/L$. Passing
+to the upper limit and applying the tiling transfer for round windows proves
+the corollary.
+\end{proof}
+
+\subsection{Local incidences and two-sided defect bounds}
+
+Inequality \eqref{eq:window-defect} implies that any sequence of large squares
+whose covered fraction approaches $D$ must have $(b + M + \Gamma)/L^2 \to 0$.
+We now establish the converse bound and extract precise quantitative control
+over the numbers of centers of each radius.
+
+For a saturated $L\Z^2$-periodic packing and its triangulation, define the
+local face defect $\zeta_T$, the vertex defect $\zeta_v$, and the total defect
+$\zeta_*$ by
+\begin{equation}\label{eq:Q}
+ \zeta_T = I(T) + 1000 \sum_{e \subset T} h_e, \qquad
+ \zeta_v = \sum_{T \ni v} \zeta_T, \qquad
+ \zeta_* = \sum_v \zeta_v = 3M + 6000\Gamma,
+\end{equation}
+where the last identity counts three vertices per face and two faces per edge.
+Let $a_v$ denote the number of faces of type $123$ incident to $v$.
+
+\begin{lemma}\label{lem:incidence}
+If $\zeta_v < 1$, then the counts of incident faces of types $(123, 233)$ at
+$v$ are $(4, 0)$, $(4, 2)$, and $(4, 4)$ for radii $r_v = 1, 2, 3$,
+respectively. Consequently, at every vertex $v$,
+\begin{equation}\label{eq:incidence}
+ |a_v - 4| \Le 21 \zeta_v, \qquad a_v \Ge 4 - 4 \zeta_v.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose $\zeta_v < 1$. Then every face incident to $v$ has type $123$ or $233$,
+and every edge of every such face has gap at most $\tau = 1/1000$. Retain the
+tight lengths $x_0, y_0, z_0$ from Section~\ref{sec:triangles} and put
+$q_0 = \cos\theta_i^0$ at the corner of radius $i$. Direct evaluation shows
+that $x_0 - q_0 z_0 \Ge 0$ and $z_0 - q_0 x_0 \Ge 0$ for every corner of a
+$123$ or $233$ triangle. With gaps $h_1, h_2, h_3 \in [0, \tau]$ ($h_2$ opposite corner $i$), the law of
+cosines gives
+\begin{align*}
+ 2(x_0 + h_1)(z_0 + h_3)(\cos\theta_i - q_0)
+ &= 2(x_0 - q_0 z_0) h_1 + 2(z_0 - q_0 x_0) h_3 \\
+ &\quad + h_1^2 + h_3^2 - 2 q_0 h_1 h_3 - 2 y_0 h_2 - h_2^2.
+\end{align*}
+Since $0 \Le h_1^2 + h_3^2 - 2 q_0 h_1 h_3 \Le (h_1 + h_3)^2$, we obtain the
+explicit bracket
+\begin{equation*}
+ q_0 - \frac{2 y_0 \tau + \tau^2}{2 x_0 z_0}
+ \Le \cos\theta_i \Le
+ q_0 + \frac{2(1 - q_0)(x_0 + z_0)\tau + 4\tau^2}{2 x_0 z_0}.
+\end{equation*}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$i$ & 123 & 233\\
+\midrule
+1 & $[31404, 31425]$ & --\\
+2 & $[18540, 18553]$ & $[25734, 25746]$\\
+3 & $[12845, 12895]$ & $[18525, 18570]$\\
+\bottomrule
+\end{tabular}
+\caption{Certified intervals for $20000 \theta_i$ in types $123$ and $233$ when
+all gaps are at most $1/1000$ (a dash marks the inapplicable entry).}
+\label{tab:incidence}
+\end{table}
+
+Dividing the endpoints of Table~\ref{tab:incidence} by $20000$ and checking the
+cosine Taylor bounds $\mathrm{cs}_7$ (at left endpoints) and $\mathrm{cs}_6$
+(at right endpoints) from \eqref{eq:cosine} certifies each listed angle
+interval. In these units, $2\pi \cdot 20000$ lies strictly between $125663$ and
+$125664$. Since $11 \cdot 12845 > 125664$, at most $10$ faces can meet $v$.
+Testing all pairs of nonnegative counts summing to at most $10$, with the $233$
+count fixed at $0$ when $i = 1$, against the condition that the sum of lower
+endpoints is at most $125663$ and the sum of upper endpoints is at least
+$125664$ leaves uniquely $(4, 0)$, $(4, 2)$, and $(4, 4)$ for $i = 1, 2, 3$. When $\zeta_v \Ge 1$, \eqref{eq:incidence} follows immediately from
+$0 \Le a_v \Le 25$.
+\end{proof}
+
+Writing $n_r$ for the number of centers of radius $r$ per period and
+$n = n_1 + n_2 + n_3$, the incidence identity $a_v = 4$ at vertices of small
+defect controls the difference between $14 n_r$ and $S = \sum_v r_v^2$.
+
+\begin{lemma}\label{lem:proportions}
+For every $r \in \{1, 2, 3\}$,
+\begin{equation*}
+ 4|14 n_r - S| \Le 273 \zeta_*, \qquad 14n - 3S \Le 205 \zeta_*.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Define $\varpi_r(i) = 14\,\ind_{\{i=r\}} - i^2$ for $i \in \{1, 2, 3\}$. On every $123$ face, the three corner values sum to $14 - (1 + 4 + 9) = 0$, so
+summing over all $123$ faces gives $\sum_v a_v \varpi_r(r_v) = 0$. Since
+$|\varpi_r(i)| \Le 13$, \eqref{eq:incidence} gives
+\begin{equation*}
+ 4|14 n_r - S| = \biggl|\sum_v (4 - a_v) \varpi_r(r_v)\biggr|
+ \Le 13 \cdot 21 \sum_v \zeta_v = 273 \zeta_*.
+\end{equation*}
+Summing the first inequality over $r \in \{1, 2, 3\}$ and using
+$3 \cdot 273 / 4 = 204.75 < 205$ yields the second bound.
+\end{proof}
+
+\begin{lemma}\label{lem:reverse}
+For every saturated $L\Z^2$-periodic packing ($L > 40$),
+\begin{equation}\label{eq:reverse}
+ DL^2 - \pi S \Le 1000 \zeta_* \Le 6000000(M + \Gamma).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each triangle $T$, set $A_* = 12 - 6\,\ind_{\{T \text{ has type } 123\}}$. We
+first show that $A(T) \Le A_* + 1000 \zeta_T$. In Heron's product
+$16 A^2 = (x + y + z)(-x + y + z)(x - y + z)(x + y - z)$, each of the four
+factors lies in $[0, 24]$ for both the tight and actual side lengths, and
+changes by at most $\sum_{e \subset T} h_e$ between them. Adjusting one factor
+at a time gives $16(A^2 - A_0^2) \Le 4 \cdot 24^3 \sum_{e \subset T} h_e$. For
+types $123$ and $233$, \eqref{eq:tight} gives $A_0 = 6 = A_*$ and
+$A_0 = 12 = A_*$, respectively; for any exceptional type,
+$16 A_0^2 \Le 16 \cdot 27 \cdot 9 < 10^5$. Thus
+$16(A^2 - A_*^2) \Le 10^5 \zeta_T$ by \eqref{eq:Q}. Whenever $A > A_*$,
+dividing by $16(A + A_*) \Ge 192$ gives $A - A_* \Le 1000 \zeta_T$.
+
+Summing this area bound over all $6n$ triangle corners per period (counting
+each face three times) and applying Proposition~\ref{prop:area} together with
+$a_v \Ge 4 - 4\zeta_v$ from \eqref{eq:incidence}, we find
+\begin{equation*}
+ 3L^2 \Le 72n - 6 \sum_v a_v + 1000 \zeta_* \Le 48n + 1024 \zeta_*.
+\end{equation*}
+Substituting $L^2 \Le 16n + \tfrac{1024}{3}\zeta_*$ into $DL^2 - \pi S$ and
+invoking $14n - 3S \Le 205 \zeta_*$ from Lemma~\ref{lem:proportions} gives
+\begin{equation*}
+ DL^2 - \pi S
+ \Le \pi\biggl(\frac{7}{24} \cdot \frac{16 \cdot 205}{14}
+   + \frac{7 \cdot 1024}{72}\biggr) \zeta_*
+ = \pi\biggl(\frac{205}{3} + \frac{7 \cdot 1024}{72}\biggr) \zeta_*
+ \Le 1000 \zeta_*.
+\end{equation*}
+Substituting $\zeta_* = 3M + 6000\Gamma \Le 6000(M + \Gamma)$ yields
+\eqref{eq:reverse}.
+\end{proof}
+
+\begin{proposition}\label{prop:defects}
+For every packing $P$, every $c \in \R^2$, every $L > 40$, and every completion
+and triangulation (as in Lemmas~\ref{lem:perturb} and~\ref{lem:completion}) of
+the trimmed square $Q(c, L)$,
+\begin{equation}\label{eq:two}
+ \pi b + \frac{M + \Gamma}{10000} - 24L
+ \Le DL^2 - |Q(c, L) \cap U(P)|
+ \Le \pi b + 6000000(M + \Gamma).
+\end{equation}
+Consequently, along any sequence of packings $P_m$ and squares $Q(c_m, L_m)$
+with $L_m \to \infty$ (and arbitrary choices of completions and triangulations
+as above), $\delta_{P_m}(Q(c_m, L_m)) \to D$ if and only if
+$(b + M + \Gamma)/L_m^2 \to 0$.
+\end{proposition}
+
+\begin{proof}
+The left inequality is \eqref{eq:window-defect}, and the right inequality
+combines \eqref{eq:trim} with Lemma~\ref{lem:reverse}. Dividing \eqref{eq:two}
+by $L_m^2$ and using nonnegativity of $b, M, \Gamma$ yields the equivalence.
+\end{proof}
+
+For a fixed packing $P$ and any choice of completion and triangulation as in
+Lemmas~\ref{lem:perturb} and~\ref{lem:completion} at each $L > 40$, the same
+bounds give the upper-density criterion
+\begin{equation*}
+ \limsup_{L \to \infty} \delta_P(Q(0, L)) = D
+ \quad\Longleftrightarrow\quad
+ \liminf_{L \to \infty} \frac{b + M + \Gamma}{L^2} = 0.
+\end{equation*}
+
+\subsection{Center frequencies in moving windows}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frequencies}]
+Rotating each pair $(P_m, W_m)$ if necessary, suppose first that all windows
+$W_m = Q(c_m, L_m)$ are axis-aligned squares with $L_m \to \infty$. Discarding finitely many terms, assume $L_m > 40$ and choose
+a completion and triangulation for each $Q(c_m, L_m)$. By
+Proposition~\ref{prop:defects},
+$b + M + \Gamma = o(L_m^2)$, so $\zeta_* = o(L_m^2)$ by \eqref{eq:Q} and
+$S / L_m^2 \to D / \pi = 7/24$ by \eqref{eq:trim}. Lemma~\ref{lem:proportions}
+then gives $n_r / L_m^2 \to 1/48$ for each $r \in \{1, 2, 3\}$. Since
+$N_r(P_m, Q(c_m, L_m))$ differs from $n_r$ by at most $b + 24L_m/\pi$ by
+Lemma~\ref{lem:completion}, it follows that $N_r(P_m, Q(c_m, L_m))/L_m^2 \to 1/48$.
+
+Next, fix $r \in \{1, 2, 3\}$ and any tolerance $\epsilon_0 > 0$. We claim that
+there exist $s_0 > 40$ and $\delta_0 > 0$ such that for every packing $P$ and
+every square $Q(c, s)$ of side $s \Ge s_0$ with
+$\delta_P(Q(c, s)) \Ge D - \delta_0$, we have
+$|N_r(P, Q(c, s))/s^2 - 1/48| \Le \epsilon_0$. Otherwise, there would exist a
+sequence of packings and squares of sides $s_k \Ge k$ with covered fractions at
+least $D - 1/k$ whose normalized center counts stay more than $\epsilon_0$ away
+from $1/48$; since \eqref{eq:window-defect} bounds their covered fractions
+above by $D + 24/s_k$, their covered fractions would tend to $D$, contradicting
+the square case already proved.
+
+Now consider a sequence of closed disks $W_m = B(c_m, R_m)$ with
+$R_m \to \infty$ and $\delta_{P_m}(B(c_m, R_m)) \to D$. For all sufficiently
+large $m$, we have $s_m = \sqrt{R_m} > 40$; let $\mathcal{Q}_m$ be the
+collection of closed tiles in an axis-aligned square grid of side $s_m$ that
+intersect $B(c_m, R_m)$. The total area
+$|\mathcal{Q}_m| s_m^2$ lies between $\pi R_m^2$ and
+$\pi(R_m + \sqrt{2} s_m)^2$. Because $\bigcup \mathcal{Q}_m$ covers
+$B(c_m, R_m)$ and every tile has covered fraction at most $D + 24/s_m$ by
+\eqref{eq:window-defect}, the average covered fraction over $\mathcal{Q}_m$
+converges to $D$. Consequently, the fraction of tiles in $\mathcal{Q}_m$ whose
+covered fraction falls below $D - \delta_0$ tends to $0$. On all remaining
+tiles, once $s_m \Ge s_0$, the center count per unit area differs from $1/48$
+by at most $\epsilon_0$, while even on exceptional tiles the disjoint open unit
+disks bound the count per unit area by $(s_m + 2)^2 / (\pi s_m^2) = O(1)$.
+
+Summing tile counts over $\mathcal{Q}_m$ overcounts centers lying on shared
+grid lines and includes centers outside $B(c_m, R_m)$. Within each tile, the
+open unit disks around centers on the boundary lie in a boundary strip of area
+$O(s_m)$, contributing $O(s_m)$ boundary centers per tile and $O(R_m^2 / s_m)$
+in total. Similarly, centers in $\bigcup \mathcal{Q}_m \setminus B(c_m, R_m)$
+have their open unit disks inside the annulus
+$B(c_m, R_m + \sqrt{2} s_m + 1) \setminus B(c_m, R_m - 1)$, whose area is
+$O(R_m s_m) = o(R_m^2)$. Dividing by $\pi R_m^2$ therefore gives
+\begin{equation*}
+ \limsup_{m \to \infty} \biggl|\frac{N_r(P_m, B(c_m, R_m))}{\pi R_m^2}
+   - \frac{1}{48}\biggr| \Le \epsilon_0.
+\end{equation*}
+Letting $\epsilon_0 \to 0$ proves the theorem for round windows. Each infinite
+subsequence of a fixed shape converges to $1/48$, so the theorem holds for
+arbitrary sequences combining both shapes.
+\end{proof}

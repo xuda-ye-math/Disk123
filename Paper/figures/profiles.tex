@@ -1,0 +1,39 @@
+\begin{figure}[hbp]
+\centering
+\input{figures/profile-data}
+\tikzset{
+  unitcurve/.style={draw=ink,line width=.9pt},
+  mediumcurve/.style={draw=blue!78!black,line width=.95pt,dash pattern=on 4pt off 2pt},
+  largecurve/.style={draw=accent,line width=1.15pt,dash pattern=on .7pt off 1.9pt,line cap=round},
+  heightcurve/.style={draw=darkgreen,line width=.9pt,dash pattern=on 6pt off 2pt on 1pt off 2pt}
+}
+\newcommand{\profilepanel}[2]{%
+\begin{tikzpicture}[x=3.14cm,y=4.25cm,color=ink,font=\footnotesize]
+  \foreach \y in {0.2,0.4,0.6,0.8}{
+    \draw[ink!18] (0,\y) -- (2,\y);
+    \node[left] at (0,\y) {$\y$};
+  }
+  \draw[ink!35,densely dashed] (.6,0) -- (.6,.86);
+  \draw[ink!45] (0,.86) -- (0,0) -- (2,0);
+  \foreach \x in {0,0.6,1,1.5,2}{
+    \draw (\x,0) -- (\x,-.022) node[below] {$\x$};
+  }
+  \node[right,inner sep=2pt] at (2.05,0) {$h$};
+  \node[above] at (1,.88) {#1};
+  #2
+\end{tikzpicture}}
+\profilepanel{(a) Endpoints $2,3$}{\plotTwoThree}\hfill
+\profilepanel{(b) Endpoints $3,3$}{\plotThreeThree}
+
+\smallskip
+\begin{tikzpicture}[color=ink,font=\footnotesize]
+  \draw[unitcurve] (0,0) -- (.75,0) node[right,text=ink] {$f_{ij;1}$};
+  \draw[mediumcurve] (2.4,0) -- (3.15,0) node[right,text=ink] {$f_{ij;2}$};
+  \draw[largecurve] (4.8,0) -- (5.55,0) node[right,text=ink] {$f_{ij;3}$};
+  \draw[heightcurve] (7.2,0) -- (7.95,0) node[right,text=ink] {$\eta_{ij}$};
+\end{tikzpicture}
+\caption{Piecewise linear functions of the gap $h$ for two endpoint
+pairs. The vertical dashed lines mark $h=3/5$. Each polygonal line
+joins the 41 tabulated values.}
+\label{fig:profiles}
+\end{figure}

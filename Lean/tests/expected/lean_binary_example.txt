@@ -1,0 +1,2 @@
+'BinaryExample.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryExample.strict_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
